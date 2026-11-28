@@ -3,9 +3,10 @@
     "url": "https://github.com/matthewlovestocode/biolibs/issues"
   },
   "dependencies": {
-    "@biolibs/core": "^1.0.0"
+    "@biolibs/core": "^1.0.0",
+    "@biolibs/seqio": "^1.1.2"
   },
-  "description": "NCBI E-utilities client, verified against Biopython: efetch, esearch, esummary, elink, epost, einfo, espell and ecitmatch build the same requests, with the same rate limit and retries (Bio.Entrez)",
+  "description": "NCBI E-utilities client, verified against Biopython: efetch, esearch, esummary, elink, epost, einfo, espell and ecitmatch build the same requests, with the same rate limit and retries, and read and parse turn the XML that comes back into lists and dictionaries by its DTD (Bio.Entrez, Bio.Entrez.Parser)",
   "engines": {
     "node": ">=20"
   },
@@ -30,7 +31,9 @@
     "e-utilities",
     "eutils",
     "genbank",
-    "pubmed"
+    "pubmed",
+    "xml",
+    "dtd"
   ],
   "license": "MIT",
   "main": "dist/index.js",

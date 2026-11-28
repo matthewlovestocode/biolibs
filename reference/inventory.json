@@ -2183,6 +2183,87 @@
    "read": "(source, validate=True, escape=False, ignore_errors=False)"
   }
  },
+ "Bio.Entrez.Parser": {
+  "classes": {
+   "NoneElement": {
+    "__init__": "(self, tag, attributes, key)",
+    "__repr__": "(self)",
+    "__eq__": "(self, other)"
+   },
+   "IntegerElement": {
+    "__new__": "(cls, value, *args, **kwargs)",
+    "__init__": "(self, value, tag, attributes, key)",
+    "__repr__": "(self)"
+   },
+   "StringElement": {
+    "__new__": "(cls, value, *args, **kwargs)",
+    "__init__": "(self, value, tag, attributes, key)",
+    "__repr__": "(self)"
+   },
+   "ListElement": {
+    "__init__": "(self, tag, attributes, allowed_tags, key=None)",
+    "__repr__": "(self)",
+    "store": "(self, value)"
+   },
+   "DictionaryElement": {
+    "__init__": "(self, tag, attrs, allowed_tags, repeated_tags=None, key=None)",
+    "__repr__": "(self)",
+    "store": "(self, value)"
+   },
+   "OrderedListElement": {
+    "__init__": "(self, tag, attributes, allowed_tags, first_tag, key=None)",
+    "__repr__": "(self)",
+    "store": "(self, value)"
+   },
+   "ErrorElement": {
+    "__new__": "(cls, value, *args, **kwargs)",
+    "__init__": "(self, value, tag)",
+    "__repr__": "(self)"
+   },
+   "NotXMLError": {
+    "__init__": "(self, message)",
+    "__str__": "(self)"
+   },
+   "CorruptedXMLError": {
+    "__init__": "(self, message)",
+    "__str__": "(self)"
+   },
+   "ValidationError": {
+    "__init__": "(self, name)",
+    "__str__": "(self)"
+   },
+   "DataHandler": {
+    "__init__": "(self, validate, escape, ignore_errors)",
+    "read": "(self, source)",
+    "parse": "(self, source)",
+    "xmlDeclHandler": "(self, version, encoding, standalone)",
+    "handleMissingDocumentDefinition": "(self, tag, attrs)",
+    "startNamespaceDeclHandler": "(self, prefix, uri)",
+    "endNamespaceDeclHandler": "(self, prefix)",
+    "schemaHandler": "(self, name, attrs)",
+    "startElementHandler": "(self, tag, attrs)",
+    "startRawElementHandler": "(self, name, attrs)",
+    "startSkipElementHandler": "(self, name, attrs)",
+    "endStringElementHandler": "(self, tag)",
+    "endRawElementHandler": "(self, name)",
+    "endSkipElementHandler": "(self, name)",
+    "endErrorElementHandler": "(self, tag)",
+    "endElementHandler": "(self, name)",
+    "endIntegerElementHandler": "(self, tag)",
+    "characterDataHandlerRaw": "(self, content)",
+    "characterDataHandlerEscape": "(self, content)",
+    "skipCharacterDataHandler": "(self, content)",
+    "parse_xsd": "(self, root)",
+    "elementDecl": "(self, name, model)",
+    "open_dtd_file": "(self, filename)",
+    "open_xsd_file": "(self, filename)",
+    "save_dtd_file": "(self, filename, text)",
+    "save_xsd_file": "(self, filename, text)",
+    "verify_security": "(self, url, verify_hostname=True)",
+    "externalEntityRefHandler": "(self, context, base, systemId, publicId)"
+   }
+  }
+ },
  "Bio.PDB.PDBList": {
   "classes": {
    "PDBList": {

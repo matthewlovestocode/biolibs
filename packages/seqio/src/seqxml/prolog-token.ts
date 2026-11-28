@@ -85,12 +85,20 @@ export function nextPrologToken(s: string, from: number): PrologToken {
         return end === -1 ? token("unclosed", s.length) : token("comment", end + 3);
       }
       if (s.startsWith("<![", i)) return token("misplaced", i + 3);
-      // `<!` and a name is a declaration: the name has to finish, and then be followed by something that may
-      // follow it, or expat points at whatever is there instead.
+      // `<!-` must go on to be a comment.
+      if (s[i + 2] === "-") return i + 3 >= s.length ? token("unclosed", s.length) : token("invalid", i + 4, i + 3);
+      // `<!` and a keyword is a declaration. The keyword is ASCII letters and nothing else, and it has to be
+      // followed by white space — or by a `%` that is not itself followed by white space — or expat points at
+      // whatever is there instead.
       let j = i + 2;
-      while (j < s.length && isNameChar(s[j]!)) j++;
+      while (j < s.length && /[A-Za-z_]/.test(s[j]!)) j++;
       if (j >= s.length) return token("unclosed", s.length);
-      if (!TERMINATOR.has(s[j]!)) return token("invalid", j + 1, j);
+      const after = s[j]!;
+      if (j === i + 2 || !" \t\r\n%".includes(after)) return token("invalid", j + 1, j);
+      if (after === "%") {
+        if (j + 1 >= s.length) return token("unclosed", s.length);
+        if (" \t\r\n%".includes(s[j + 1]!)) return token("invalid", j + 1, j);
+      }
       return token("misplaced", j);
     }
     if (next === "?") {
@@ -120,7 +128,7 @@ export function nextPrologToken(s: string, from: number): PrologToken {
     // follow a name.
     let j = i + 1;
     while (j < s.length && isNameChar(s[j]!)) j++;
-    if (j === i + 1) return token("unclosed", s.length);
+    if (j === i + 1) return j >= s.length ? token("unclosed", s.length) : token("invalid", j + 1, j);
     if (j < s.length && !TERMINATOR.has(s[j]!)) return token("invalid", j + 1, j);
     return token("misplaced", j);
   }

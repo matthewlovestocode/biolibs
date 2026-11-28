@@ -15,7 +15,7 @@ biolibs is a set of small, dependency-free TypeScript libraries for bioinformati
 | `@biolibs/nexus` | `Bio.Nexus`: NEXUS reader/writer and editor, `Tree`/`Node`/`Chain`, `StandardData`, `StepMatrix`, `combine`, `consensus`. Powers the `nexus` format in `seqio` | [nexus.md](nexus.md) |
 | `@biolibs/svdsuperimposer` | `Bio.SVDSuperimposer`: least-squares superposition of two point sets | [svdsuperimposer.md](svdsuperimposer.md) |
 | `@biolibs/blast` | `Bio.Blast`: `qblast`, NCBI's remote BLAST over HTTP — submit a search, wait, fetch the results. Reading BLAST XML (`Bio.Blast.parse`) is not ported; `align` already reads its tabular output | [blast.md](blast.md) |
-| `@biolibs/entrez` | `Bio.Entrez`: the eight NCBI E-utilities, with the requests, rate limit and retries Biopython uses. Fetches text for `seqio` to parse; `read` and `parse` not ported | [entrez.md](entrez.md) |
+| `@biolibs/entrez` | `Bio.Entrez`: the eight NCBI E-utilities, with the requests, rate limit and retries Biopython uses, and `read` and `parse` with the `Bio.Entrez.Parser` behind them — NCBI's XML read by its DTD, over a stand-in for expat. Fetches text for `seqio` to parse | [entrez.md](entrez.md) |
 | `@biolibs/opencloning` | `pydna.opencloning_models`: a cloning plan in the OpenCloning data model — written, sent, and checked by replaying every step. Steps it cannot run are carried as data | [opencloning.md](opencloning.md) |
 | `@biolibs/assembly2` | `pydna.assembly2`, `pydna.primer`: the assembly engine — Gibson, In-Fusion, fusion PCR, in-vivo assembly, ligation, Golden Gate and PCR, with the provenance each product carries. Recombination is not ported | [assembly2.md](assembly2.md) |
 | `@biolibs/pdblist` | `Bio.PDB.PDBList`: structure and assembly files fetched from the Protein Data Bank and unpacked, and the archive's lists of entries. Returns files for `pdb` to parse; the methods that keep a copy on disk are not applicable | [pdblist.md](pdblist.md) |
@@ -81,7 +81,7 @@ core  <-- seq  <-- nexus  <-- seqio
   +---- motifs  (also uses seq, align)
   +---- gel
   +---- seqmap
-  +---- entrez  <-- pdblist
+  +---- entrez  <-- pdblist      (entrez also uses seqio, for its XML scanner)
 ```
 
 The bioengineering packages sit on top of the ports:

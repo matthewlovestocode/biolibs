@@ -5,9 +5,9 @@
  * than no example. Each `it` mirrors one section; the assertions are the outputs the README prints as
  * comments. Nothing here touches the network: where the README fetches, a stand-in replies.
  */
-import { EUTILS, EntrezRequest, HTTPError, type Transport, buildRequest, efetch, esearch, formatIds, quotePlus, settings, throttle,
-  urlencode } from "@biolibs/entrez";
-import { read } from "@biolibs/seqio";
+import { type DictionaryElement, EUTILS, EntrezRequest, ErrorElement, HTTPError, type ListElement, type Transport, ValidationError, buildRequest,
+  clearRegisteredSchemas, efetch, esearch, formatIds, parse, quotePlus, read, registerDtd, settings, throttle, urlencode } from "@biolibs/entrez";
+import { read as readSequence } from "@biolibs/seqio";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 const GENBANK = `LOCUS       EU490707                  12 bp    DNA     linear   PLN 26-JUL-2016
@@ -54,7 +54,7 @@ describe("README: fetching a record", () => {
     const handle = await efetch("nucleotide", { id: "EU490707", rettype: "gb", retmode: "text" });
     expect(handle.url).toBe(sentRequests[0]!.fullUrl);
     expect(handle.text).toBe(true);
-    expect(read(handle.readText(), "genbank").id).toBe("EU490707.1");
+    expect(readSequence(handle.readText(), "genbank").id).toBe("EU490707.1");
     expect(handle.read()).toBe(GENBANK);
     expect(handle.bytes).toBeInstanceOf(Uint8Array);
   });
@@ -69,6 +69,65 @@ describe("README: searching", () => {
     expect(sentRequests[0]!.fullUrl).toBe(
       `${EUTILS}esearch.fcgi?db=nucleotide&term=Opuntia%5Borgn%5D+AND+rpl16&retmax=5&idtype=acc&tool=biopython&email=a.n.other%40example.com`,
     );
+  });
+});
+
+const ESEARCH = `<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE eSearchResult PUBLIC "-//NLM//DTD esearch 20060628//EN" "https://eutils.ncbi.nlm.nih.gov/eutils/dtd/20060628/esearch.dtd">
+<eSearchResult><Count>3</Count><RetMax>3</RetMax><RetStart>0</RetStart><IdList>
+<Id>19304878</Id>
+<Id>18606172</Id>
+<Id>16403221</Id>
+</IdList></eSearchResult>
+`;
+const TAXA = `<?xml version="1.0" ?>
+<!DOCTYPE TaxaSet PUBLIC "-//NLM//DTD Taxon, 14th January 2002//EN" "https://www.ncbi.nlm.nih.gov/entrez/query/DTD/taxon.dtd">
+<TaxaSet><Taxon><TaxId>9615</TaxId><ScientificName>Canis lupus familiaris</ScientificName></Taxon>
+<Taxon><TaxId>9685</TaxId><ScientificName>Felis catus</ScientificName></Taxon></TaxaSet>
+`;
+
+describe("README: reading the XML back", () => {
+  afterEach(() => clearRegisteredSchemas());
+
+  it("reads a search result into a dictionary, each piece knowing its element", async () => {
+    settings.transport = replying(ESEARCH, "text/xml");
+    const handle = await esearch("pubmed", "biopython[title]", { retmax: 3 });
+    const record = read(handle) as DictionaryElement;
+    expect(record.get("Count")?.toString()).toBe("3");
+    expect((record.get("IdList") as ListElement).map(String)).toEqual(["19304878", "18606172", "16403221"]);
+    expect(record.repr()).toBe("{'Count': '3', 'RetMax': '3', 'RetStart': '0', 'IdList': ['19304878', '18606172', '16403221']}");
+    const ids = record.get("IdList") as ListElement;
+    expect(ids.tag).toBe("IdList");
+    expect(ids[0]!.tag).toBe("Id");
+    expect(ids[0]!.attributes).toEqual(new Map());
+  });
+
+  it("parses a list of records one at a time", async () => {
+    settings.transport = replying(TAXA, "text/xml");
+    const handle = await efetch("taxonomy", { id: "9615,9685", retmode: "xml" });
+    const names: string[] = [];
+    for (const record of parse(handle)) names.push(String((record as DictionaryElement).get("ScientificName")));
+    expect(names).toEqual(["Canis lupus familiaris", "Felis catus"]);
+  });
+
+  it("takes Biopython's three options", () => {
+    const bytes = (xml: string) => new TextEncoder().encode(xml);
+    const unknown = bytes(ESEARCH.replace("<Count>3</Count>", "<Count>3</Count><Novel>x &amp; y</Novel>"));
+    expect(() => read(unknown)).toThrow(ValidationError);
+    expect((read(unknown, { validate: false }) as DictionaryElement).has("Novel")).toBe(false);
+    const escaped = read(bytes(ESEARCH.replace("<Count>3</Count>", "<Count>3 &lt; 4</Count>")), { escape: true }) as DictionaryElement;
+    expect(escaped.get("Count")?.toString()).toBe("3 &lt; 4");
+    const failed = bytes(ESEARCH.replace("<Count>3</Count>", "<ERROR>Empty term</ERROR>"));
+    expect(() => read(failed)).toThrow("Empty term");
+    expect((read(failed, { ignoreErrors: true }) as DictionaryElement).get("ERROR")).toBeInstanceOf(ErrorElement);
+  });
+
+  it("reads a document whose DTD has been registered, and refuses one from elsewhere", () => {
+    const xml = '<?xml version="1.0"?><!DOCTYPE Result SYSTEM "https://www.ncbi.nlm.nih.gov/dtd/mine.dtd"><Result><Id>1</Id><Id>2</Id></Result>';
+    expect(() => read(new TextEncoder().encode(xml))).toThrow("Failed to access mine.dtd at https://www.ncbi.nlm.nih.gov/dtd/mine.dtd");
+    registerDtd("mine.dtd", "<!ELEMENT Result (Id*)> <!ELEMENT Id (#PCDATA)>");
+    expect(read(new TextEncoder().encode(xml)).repr()).toBe("['1', '2']");
+    expect(() => read(new TextEncoder().encode(xml.replace("https://", "http://")))).toThrow("Expected secure URL to NCBI, found 'http://www.ncbi.nlm.nih.gov/dtd/mine.dtd'");
   });
 });
 

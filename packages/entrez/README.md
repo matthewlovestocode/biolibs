@@ -1,8 +1,8 @@
 # @biolibs/entrez
 
 A client for NCBI's E-utilities — GenBank, PubMed, Protein, Taxonomy and the rest of Entrez — that sends
-the requests Biopython's `Bio.Entrez` sends. It is the one `@biolibs` package that touches the network,
-and it brings back text that the others parse.
+the requests Biopython's `Bio.Entrez` sends, and reads the XML that comes back the way `Entrez.read` and
+`Entrez.parse` read it. It is the one `@biolibs` package that touches the network.
 
 - **The eight E-utilities** — `efetch`, `esearch`, `esummary`, `elink`, `epost`, `einfo`, `espell`,
   `ecitmatch`, with Biopython's names and arguments
@@ -14,10 +14,12 @@ and it brings back text that the others parse.
   fetch a record with no server of its own
 - **One replaceable function touches the network** — swap `settings.transport` to route requests
   through a proxy, add caching, or test without a connection
-- **One dependency**, `@biolibs/core`
+- **The XML read back** — `read` and `parse` turn a reply into lists, dictionaries, strings and integers,
+  deciding which is which from the DTD the reply names, as Biopython does
+- **Every DTD Biopython ships**, 291 of them, inside the package: nothing is downloaded to read a reply
+- **Two dependencies**, `@biolibs/core` and `@biolibs/seqio`, whose XML scanner this builds on
 
-`Entrez.read` and `Entrez.parse`, which turn NCBI's XML replies into objects, are **not ported yet**.
-Sequence records come back as text for [`@biolibs/seqio`](../seqio); XML comes back as bytes.
+Sequence records come back as text for [`@biolibs/seqio`](../seqio); XML comes back as bytes for `read`.
 
 ## What is verified
 
@@ -27,9 +29,10 @@ the exception type *and* message where it raises. The tests replay those recordi
 
 | Upstream module | Items at parity | Checklist |
 |---|---|---|
-| `Bio.Entrez` | **8 / 10** | [Bio.Entrez.md](../../docs/parity/Bio.Entrez.md) |
+| `Bio.Entrez` | **10 / 10** | [Bio.Entrez.md](../../docs/parity/Bio.Entrez.md) |
+| `Bio.Entrez.Parser` | **53 / 53** | [Bio.Entrez.Parser.md](../../docs/parity/Bio.Entrez.Parser.md) |
 
-**1,092 tests over 1,092 recorded cases** against Biopython 1.88:
+The requests: **1,092 recorded cases** against Biopython 1.88.
 
 | Cases | What they record |
 |---|---|
@@ -41,10 +44,39 @@ the exception type *and* message where it raises. The tests replay those recordi
 | 24 | `_format_ids` |
 | 15 | `_update_ecitmatch_variables` |
 
+Reading the replies: **1,791 recorded cases** of `read` and `parse`, and under them **2,100 cases** of
+the XML parser they stand on.
+
+| Cases | What they record |
+|---|---|
+| 164 | a reply of each kind — `esearch`, `esummary`, `einfo`, `elink`, `epost`, `espell`, `egquery`, a PubMed article set with MathML, a taxonomy set, a JATS article, an XML Schema report — under every combination of `validate`, `escape` and `ignore_errors` |
+| 516 | what is not a good reply: not XML, no DTD, a DTD from somewhere it should not come from, a DTD that is not shipped, tags the DTD lacks, errors NCBI reports in the XML, malformed eSummary items, namespaces |
+| 1,019 | good replies broken one character at a time, or cut short |
+| 92 | long replies for `parse`, which reads 1,024 bytes at a time: which records are yielded before a late fault |
+| 291 | every DTD Biopython ships: what `elementDecl` decides each of its elements is |
+| 2,100 | the XML parser: every handler call real expat makes, in order, for documents and DTDs of every shape — 1,897 of them DTDs broken one character at a time, with the error and the line and column expat gives |
+| 291 | every shipped DTD again, through the XML parser: each element, attribute and entity declaration |
+
+Each case holds every element Biopython built — its tag, attributes, key and the tags it allows — and the
+`repr` of the whole, or the exception with its message. For `parse`, the records it yielded before
+failing are part of the answer.
+
 Where the claim stops:
 
-- **`read` and `parse` are not ported.** They are the two unverified items. Both depend on
-  `Bio.Entrez.Parser`, which interprets NCBI's DTD files.
+- **Nothing is downloaded while parsing.** Biopython fetches a DTD it does not have. `read` is not
+  asynchronous and cannot, so a reply naming a DTD that is not among the 291 fails as Biopython fails
+  with no network: `RuntimeError: Failed to access …`. Fetch it yourself and `registerDtd` it.
+- **Expat is stood in for, not ported.** Python's parser is expat, a C library. The stand-in is held to
+  the 2,100 recorded cases, which cover what Biopython uses of it. Two things it does not do: follow a
+  reference to an external *general* entity (NCBI's DTDs have none), and model expat's input buffer for
+  anything but `parse`'s 1,024-byte reads.
+- **Text is refused, as in Python.** `read` takes bytes or a handle. A string raises `StreamModeError`:
+  XML names its own encoding, and a string has already been decoded by someone who did not ask it.
+- **One order is chosen where Python's is random.** A dictionary element starts with an empty list for
+  each tag that may repeat, and Biopython makes them by walking a `frozenset` — so their order changes
+  from one Python process to the next. Here they are alphabetical. Every other key is in document order.
+- **DTD names are matched exactly.** On a Mac Biopython finds `eLink_101123.dtd` under any capitals,
+  because the file system does; on Linux it does not. This follows Linux.
 - **The network itself is not recorded.** `fetchTransport`, the default way of sending a request, is
   tested against a stand-in for `fetch`, not against Biopython: there is nothing reproducible to record.
   Everything up to the moment of sending, and everything done with the reply, is.
@@ -72,8 +104,8 @@ npm install @biolibs/entrez
 
 ```mermaid
 graph BT
-  entrez["@biolibs/entrez"] --> core["@biolibs/core<br/><i>Python errors, warnings, UTF-8</i>"]
-  entrez -.->|"text for"| seqio["@biolibs/seqio"]
+  entrez["@biolibs/entrez"] --> core["@biolibs/core<br/><i>Python errors, warnings, UTF-8, inflate</i>"]
+  entrez --> seqio["@biolibs/seqio<br/><i>the XML scanner; sequence text is for it too</i>"]
 ```
 
 ## Say who you are
@@ -121,8 +153,69 @@ const handle = await esearch("nucleotide", "Opuntia[orgn] AND rpl16", { retmax: 
 handle.readText();   // XML listing the matching identifiers
 ```
 
-The reply is XML. Until `Entrez.read` is ported, ask for JSON with `retmode: "json"` and use
-`JSON.parse`, or parse the XML yourself.
+The reply is XML, and `read` makes sense of it.
+
+## Reading the XML back
+
+`read` is Biopython's `Entrez.read`. Give it the handle, or the bytes:
+
+```ts
+import { type DictionaryElement, type ListElement, esearch, read } from "@biolibs/entrez";
+
+const handle = await esearch("pubmed", "biopython[title]", { retmax: 3 });
+const record = read(handle) as DictionaryElement;
+
+record.get("Count")?.toString();                     // "3"
+(record.get("IdList") as ListElement).map(String);   // ["19304878", "18606172", "16403221"]
+record.repr();
+// "{'Count': '3', 'RetMax': '3', 'RetStart': '0', 'IdList': ['19304878', '18606172', '16403221']}"
+```
+
+What comes back is ordinary data — a dictionary is a `Map`, a list is an `Array`, a string is a `String`
+— and each piece also remembers the element it came from:
+
+```ts
+const ids = record.get("IdList") as ListElement;
+ids.tag;                // "IdList"
+ids[0]!.tag;            // "Id"
+ids[0]!.attributes;     // Map(0) {}
+```
+
+Which element is a list and which a dictionary is not in the XML. It is in the DTD the reply names, and
+the package carries every DTD Biopython does. `repr()` gives what Python would print.
+
+`parse` is `Entrez.parse`, for a reply that is a list of records. It yields them one at a time:
+
+```ts
+import { type DictionaryElement, efetch, parse } from "@biolibs/entrez";
+
+const handle = await efetch("taxonomy", { id: "9615,9685", retmode: "xml" });
+const names: string[] = [];
+for (const record of parse(handle)) names.push(String((record as DictionaryElement).get("ScientificName")));
+names;   // ["Canis lupus familiaris", "Felis catus"]
+```
+
+Both take Biopython's three options, as an object:
+
+```ts
+read(handle, { validate: false });       // skip tags the DTD does not define, instead of ValidationError
+read(handle, { escape: true });          // & < > in text become &amp; &lt; &gt;
+read(handle, { ignoreErrors: true });    // keep an <ERROR> from NCBI as an ErrorElement, instead of RuntimeError
+```
+
+A reply that names a DTD the package does not have cannot be read until you supply it:
+
+```ts
+import { read, registerDtd } from "@biolibs/entrez";
+
+registerDtd("mine.dtd", "<!ELEMENT Result (Id*)> <!ELEMENT Id (#PCDATA)>");
+
+const xml = '<?xml version="1.0"?><!DOCTYPE Result SYSTEM "https://www.ncbi.nlm.nih.gov/dtd/mine.dtd"><Result><Id>1</Id><Id>2</Id></Result>';
+read(new TextEncoder().encode(xml)).repr();   // "['1', '2']"
+```
+
+Only a DTD at `https://…nlm.nih.gov/` is accepted, as in Biopython 1.88: a reply with an `http://`
+DOCTYPE, which older saved replies have, is refused with `ValueError: Expected secure URL to NCBI`.
 
 ## The request, without sending it
 
@@ -254,9 +347,10 @@ the tests run 206 cases of pacing and retrying in a few milliseconds.
 | `Entrez.ecitmatch(**kw)` | `ecitmatch(kw?)` | PubMed identifiers for citations |
 | `Entrez.email`, `tool`, `api_key` | `settings.email`, `tool`, `apiKey` | |
 | `Entrez.max_tries`, `sleep_between_tries` | `settings.maxTries`, `sleepBetweenTries` | |
-| `Entrez.read`, `Entrez.parse` | not ported | |
+| `Entrez.read(source, validate, escape, ignore_errors)` | `read(source, { validate, escape, ignoreErrors })` | not a promise: the reply is already in hand |
+| `Entrez.parse(source, …)` | `parse(source, { … })` | a generator |
 
-Each returns a promise. The request is built before the function returns, so a bad argument throws
+Each E-utility returns a promise. The request is built before the function returns, so a bad argument throws
 straight away, not when the promise is awaited.
 
 ## Testing
@@ -268,7 +362,9 @@ npx vitest run packages/entrez/test
 
 | File | What it checks |
 |---|---|
-| `test/entrez.test.ts` | the 1,092 recorded cases from Biopython 1.88 |
+| `test/entrez.test.ts` | the 1,092 recorded requests from Biopython 1.88 |
+| `test/entrez-parser.test.ts` | the 1,791 recorded cases of `read` and `parse`, and `elementDecl` on all 291 DTDs |
+| `test/expat.test.ts` | the 2,100 recorded cases of the XML parser against real expat, and all 291 DTDs through it |
 | `test/transport.test.ts` | `fetchTransport`, against a stand-in for `fetch` |
 | `test/readme.test.ts` | every code block in this file |
 

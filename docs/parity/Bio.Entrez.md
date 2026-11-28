@@ -8,5 +8,5 @@
 - [x] `esearch(db, term, **keywds)`
 - [x] `espell(**keywds)`
 - [x] `esummary(**keywds)`
-- [ ] `parse(source, validate=True, escape=False, ignore_errors=False)`
-- [ ] `read(source, validate=True, escape=False, ignore_errors=False)`
+- [x] `parse(source, validate=True, escape=False, ignore_errors=False)`
+- [x] `read(source, validate=True, escape=False, ignore_errors=False)`

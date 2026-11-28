@@ -35,6 +35,9 @@ Installing them does not change the pinned Biopython, which the golden files dep
 | `golden/isolate.py` | Runs each case in a forked child, so a segfault in Biopython's C code cannot take the run with it. A child that dies without answering is retried, a child whose code raised stops the generator with its traceback, and a case that cannot be run at all is printed. |
 | `golden/gen_seq_cases.py` | Runs ~22,000 `Bio.Seq` calls (results, exceptions with messages, warnings, state after mutation). |
 | `golden/gen_codon_cases.py` | Dumps every codon table registry, ambiguous lookups, and IUPAC constants. |
+| `gen_entrez_dtds.py` | Generates `packages/entrez/src/data/{dtds,xsds}.ts`: every DTD and XML Schema `Bio.Entrez` ships, deflated and base64-encoded, byte for byte. |
+| `golden/gen_expat_cases.py` | Records what real expat does — every handler call, in order, and the error with its line and column — for documents and DTDs of every shape, for the stand-in in `packages/entrez/src/expat` to be held to. |
+| `golden/gen_entrezparser_cases.py` | Runs `Entrez.read` and `Entrez.parse` with the network and the local DTD cache switched off, and records every element built, or the exception. It also wraps each method of `Bio.Entrez.Parser` to record which ones the cases reach, which is what ticks them in the checklist. |
 
 ## Regenerating
 
@@ -48,6 +51,14 @@ Golden JSON files live in `packages/<pkg>/test/golden/` and are committed, so th
 A regeneration must reproduce the committed files, and four of them did not. Each generator seeds its own
 `random.Random`, so the cases it builds are fixed; what varied was the answers, for three separate reasons, all of
 them now closed. Any new golden file should be checked against them, because none announces itself:
+
+**The library itself walks a set.** Not the generator's doing, and so not the generator's to fix by sorting its own
+sets: `Bio.Entrez.Parser.DictionaryElement` begins with an empty list for each tag that may repeat, and makes them by
+iterating a `frozenset` of tag names. The order of those keys in every dictionary it returns — and in every `repr` —
+is therefore different in each process. `gen_entrezparser_cases.py` puts them in alphabetical order before recording
+(`settle`), and the port creates them in that order. The same generator found a second thing that depends on where
+it is run: Biopython opens a DTD by file name, so a Mac's file system finds `eLink_101123.dtd` under any capitals
+and Linux's does not. The generator matches names exactly, and so does the port.
 
 **A set of strings decides something.** Python randomises string hashing per process, so a set iterates differently
 on every run. `gen_seqio_cases.py` picked the tag to rename out of `list(set(...))`, which is why the seqxml,

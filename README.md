@@ -35,13 +35,11 @@ cases rather than maintained by hand.
 
 | Upstream | Verified | Checklist |
 |---|---|---|
-| Biopython 1.88 | **2,465 / 2,467** | [docs/parity/](docs/parity/README.md) |
+| Biopython 1.88 | **2,520 / 2,520** | [docs/parity/](docs/parity/README.md) |
 | pydna 5.5.16 | **349 / 369** | [docs/parity-pydna/](docs/parity-pydna/README.md) |
 | seguid | **23 / 23** | [docs/parity-seguid/](docs/parity-seguid/README.md) |
 
-The two unverified Biopython items are `Entrez.read` and `Entrez.parse`, which turn NCBI's XML replies
-into objects by interpreting its DTD files; the requests themselves are ported and
-[`@biolibs/entrez`](packages/entrez) says exactly where that line falls. The one unverified pydna item is `Dseqrecord.write`, which takes a file name: nothing here touches a
+The one unverified pydna item is `Dseqrecord.write`, which takes a file name: nothing here touches a
 file system, and what it would have written is what `format` returns. Items that exist only
 because Python inherits them, and behaviour that is genuinely undefined upstream — where Biopython reads
 uninitialised memory, say — are marked rather than claimed; each checklist says which and why.
@@ -66,7 +64,7 @@ absent from the inventory the checklists are generated from until this was notic
 | [`@biolibs/nexus`](packages/nexus) | `Bio.Nexus` | 84 | the `Nexus` class with every block, `Tree`, `Node`, `StandardData`, `StepMatrix`, `combine`, `consensus` — `bootstrap` and `randomize` included, on `@biolibs/core`'s Mersenne Twister. [README](packages/nexus/README.md) |
 | [`@biolibs/seqtools`](packages/seqtools) | `Bio.SeqUtils` | 39 | GC content and skew, `nt_search`, `seq1`/`seq3`, molecular weight, six-frame translations, codon adaptation, checksums, `lcc`, `ProtParam`, `IsoelectricPoint`, `MeltingTemp`. [README](packages/seqtools/README.md) |
 | [`@biolibs/svdsuperimposer`](packages/svdsuperimposer) | `Bio.SVDSuperimposer` | 7 | least-squares superposition by SVD, in single or double precision, with no dependencies. [README](packages/svdsuperimposer/README.md) |
-| [`@biolibs/entrez`](packages/entrez) | `Bio.Entrez` | 8 / 10 | the eight NCBI E-utilities — `efetch`, `esearch`, `esummary`, `elink`, `epost`, `einfo`, `espell`, `ecitmatch` — building the same requests, with the same rate limit and retries. One of the four packages that reach a public service, through a single replaceable function. `Entrez.read` and `parse` are not ported. [README](packages/entrez/README.md) |
+| [`@biolibs/entrez`](packages/entrez) | `Bio.Entrez`, `Bio.Entrez.Parser` | 63 | the eight NCBI E-utilities — `efetch`, `esearch`, `esummary`, `elink`, `epost`, `einfo`, `espell`, `ecitmatch` — building the same requests, with the same rate limit and retries; and `read` and `parse`, which turn the XML that comes back into lists, dictionaries, strings and integers by reading its DTD. All 291 DTDs Biopython ships are in the package. One of the four packages that reach a public service, through a single replaceable function. [README](packages/entrez/README.md) |
 | [`@biolibs/pdblist`](packages/pdblist) | `Bio.PDB.PDBList` | 9 | structure files in five formats and biological assemblies, fetched from the Protein Data Bank and unpacked; the lists of entries, withdrawn entries, weekly changes and assemblies. Returns files, not paths; the methods that keep a copy on disk are not applicable. [README](packages/pdblist/README.md) |
 
 ## Ports of pydna and seguid

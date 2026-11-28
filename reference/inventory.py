@@ -47,6 +47,7 @@ PVec = importlib.import_module('Bio.PDB.vectors')
 PHeader = importlib.import_module('Bio.PDB.parse_pdb_header')  # `import ... as` would give the shadowing function
 PICo = importlib.import_module('Bio.PDB.internal_coords')
 PList = importlib.import_module('Bio.PDB.PDBList')  # the module, not the shadowing class
+EParser = importlib.import_module('Bio.Entrez.Parser')
 from Bio.Nexus import Nexus as NexusMod, Trees as TreesMod, Nodes as NodesMod, StandardData as StandardDataMod
 
 # Dunders that carry no Biopython meaning unless a class overrides them. `inspect.getmembers`
@@ -76,6 +77,11 @@ def members(cls):
 def _sig(m):
     try: return str(inspect.signature(m))
     except (TypeError, ValueError): return "?"
+
+def own(cls):
+    """The methods a class defines itself, constructor and string forms included, and nothing it inherits."""
+    keep = ("__init__", "__new__", "__repr__", "__str__", "__eq__")
+    return {n: _sig(m) for n, m in vars(cls).items() if callable(m) and (n in keep or not n.startswith("_"))}
 
 def funcs(mod, names=None):
     out = {}
@@ -123,9 +129,13 @@ inv = {
   "Bio.SeqUtils.IsoelectricPoint": {"classes": {"IsoelectricPoint": members(IsoelectricPoint.IsoelectricPoint)}},
   "Bio.SeqUtils.ProtParam": {"classes": {"ProteinAnalysis": members(ProtParam.ProteinAnalysis)}},
   "Bio.SeqUtils.MeltingTemp": {"functions": funcs(MeltingTemp)},
-  # The requests only: `read` and `parse` are listed because Biopython defines them, and stay unticked
-  # until Bio.Entrez.Parser is ported.
+  # The eight requests, and `read` and `parse`, which hand a reply to Bio.Entrez.Parser.
   "Bio.Entrez": {"functions": funcs(Entrez)},
+  # The parser behind `read` and `parse`. Its element classes inherit from `str`, `int`, `list` and `dict`, so
+  # only what each class defines itself is listed: the rest is Python's, not Biopython's.
+  "Bio.Entrez.Parser": {"classes": {n: own(getattr(EParser, n)) for n in (
+      "NoneElement", "IntegerElement", "StringElement", "ListElement", "DictionaryElement", "OrderedListElement",
+      "ErrorElement", "NotXMLError", "CorruptedXMLError", "ValidationError", "DataHandler")}},
   # Downloads from the Protein Data Bank. The methods that keep a copy of the archive on disk are listed
   # because Biopython defines them, and are marked not applicable: there is no disk to keep it on.
   "Bio.PDB.PDBList": {"classes": {"PDBList": members(PList.PDBList)}},

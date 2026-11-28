@@ -734,10 +734,24 @@ mmethods = {c["method"] for c in dm if "result" in c}
 mark("Bio.Align.analysis.calculate_dn_ds_matrix", "done" if {"NG86", "LWL85", "YN00", "ML"} <= mmethods else "partial")
 
 # Bio.Entrez: a function is done when the golden cases call it, with `_open` replaced so that what is
-# recorded is the request it builds. `read` and `parse` have no cases, and so stay unticked.
+# recorded is the request it builds.
 entrez = json.load(open(f"{here}/../packages/entrez/test/golden/entrez.json"))
 for fn in {c["fn"] for c in entrez["eutils"] if "value" in c or "exc" in c}:
     if fn in inv["Bio.Entrez"]["functions"]: mark(f"Bio.Entrez.{fn}")
+
+# Bio.Entrez.read and parse, and the parser behind them: `read` and `parse` are done when cases call them and
+# get an answer. The parser's own methods are driven by expat's callbacks, which no case can name, so the
+# generator wraps each one and records which were reached. `__new__` is reached whenever `__init__` is. The two
+# methods that save a downloaded DTD have nothing to be ported to: the port neither downloads nor has a disk.
+parser = json.load(open(f"{here}/../packages/entrez/test/golden/entrez-parser.json"))
+for fn in {c["fn"] for c in parser["cases"] if "value" in c or c.get("records")}:
+    if fn in inv["Bio.Entrez"]["functions"]: mark(f"Bio.Entrez.{fn}")
+called = set(parser["called"])
+for cls, ms in inv["Bio.Entrez.Parser"]["classes"].items():
+    for m in ms:
+        key = f"Bio.Entrez.Parser.{cls}.{m}"
+        if m in ("save_dtd_file", "save_xsd_file"): mark(key, "na")
+        elif f"{cls}.{m}" in called or (m == "__new__" and f"{cls}.__init__" in called): mark(key)
 
 # Bio.PDB.PDBList: a method is done when the golden cases call it, with the network replaced so that
 # what is recorded is the address it asks for, what it prints and what it would have left on disk.

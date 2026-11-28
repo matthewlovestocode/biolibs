@@ -95,7 +95,7 @@ export function parseString(text: string): DomDocument {
       else top.childNodes.push(new DomText(e.cdata ? CDATA_SECTION_NODE : TEXT_NODE, e.data));
     } else if (e.kind === "comment") {
       top.childNodes.push(new DomText(COMMENT_NODE, e.data));
-    } else {
+    } else if (e.kind === "pi") {
       top.childNodes.push(new DomText(PROCESSING_INSTRUCTION_NODE, e.data));
     }
   }

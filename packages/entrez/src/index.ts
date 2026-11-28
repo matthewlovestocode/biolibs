@@ -3,10 +3,8 @@
  * `@biolibs/entrez`: a client for NCBI's E-utilities, ported from Biopython's `Bio.Entrez`.
  *
  * It builds the same requests Biopython builds, spaces them out and retries them the same way, and
- * hands back the reply for `@biolibs/seqio` and the other parsers to read. It is the one package here
- * that touches the network, and it does so through a single replaceable function.
- *
- * `Entrez.read` and `Entrez.parse`, which turn NCBI's XML into objects, are not ported yet.
+ * hands back the reply: sequence text for `@biolibs/seqio` to read, and XML for `read` and `parse` here,
+ * which are `Entrez.read` and `Entrez.parse`. It touches the network through a single replaceable function.
  *
  * - `eutils.ts`: `efetch`, `esearch`, `epost`, `elink`, `einfo`, `esummary`, `espell`, `ecitmatch` —
  *   the eight E-utilities — and `updateEcitmatchVariables`
@@ -19,6 +17,10 @@
  * - `transport.ts`: `Transport`, `Reply`, `fetchTransport` — the only code that touches the network
  * - `settings.ts`: `settings` — email, tool, API key, retry policy, transport and clock
  * - `errors.ts`: `HTTPError`, `URLError`, `UnicodeEncodeError`, `UnicodeDecodeError`
+ * - `parser/`: `read`, `parse`, `DataHandler` and the element classes — `Bio.Entrez.Parser`
+ * - `expat/`: `ExpatParser`, `ExpatError` — the stand-in for Python's `xml.parsers.expat` the parser runs on
+ * - `bundled.ts`: `openDtdFile`, `registerDtd`, `registerXsd` — the DTDs Biopython ships, and any you add
+ * - `data/`: generated — those DTDs and schemas, deflated
  *
  * @example
  * ```ts
@@ -38,3 +40,6 @@ export * from "./request.js";
 export * from "./transport.js";
 export * from "./open.js";
 export * from "./eutils.js";
+export * from "./expat/index.js";
+export * from "./bundled.js";
+export * from "./parser/index.js";
