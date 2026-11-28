@@ -4,7 +4,7 @@
   },
   "dependencies": {
     "@biolibs/core": "^1.0.0",
-    "@biolibs/entrez": "^1.1.0",
+    "@biolibs/entrez": "^1.1.1",
     "@biolibs/align": "^1.0.0",
     "@biolibs/seq": "^1.0.0",
     "@biolibs/seqfeature": "^1.0.0",
@@ -51,5 +51,5 @@
   },
   "type": "module",
   "types": "dist/index.d.ts",
-  "version": "0.1.0"
+  "version": "1.1.0"
 }
