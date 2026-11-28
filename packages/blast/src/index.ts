@@ -1,6 +1,6 @@
 /**
  * @packageDocumentation
- * `@biolibs/blast`: NCBI's remote BLAST over HTTP — a port of `Bio.Blast`'s `qblast`.
+ * `@biolibs/blast`: NCBI's remote BLAST over HTTP, and its results read — a port of `Bio.Blast`.
  *
  * BLAST answers a question no aligner answers. An aligner is given two sequences and lines them up;
  * BLAST is given one and a database of millions, and finds the patches that resemble it. It is a
@@ -19,9 +19,9 @@
  * - `refpage.ts`: `readRefPage` — the ticket, out of the "please wait" page
  * - `qblast.ts`: `qblast`, `submit`, `collect` — the whole search, and its two halves on their own
  *
- * What it does **not** do: parse the results. BLAST XML comes back as text; `Bio.Blast.parse` has no
- * counterpart here yet. `@biolibs/align`'s tabular reader already reads BLAST's `-outfmt 7`, so a
- * search asking for `Tabular` can be read today.
+ * - `results/`: `parse`, `read`, `write`, `Records`, `Record`, `Hit`, `HSP` — BLAST's XML results, in
+ *   either format, read into records of hits of alignments and written back
+ * - `data/`: generated — Python's HTML entity tables and the lines Biopython's XML writers write
  *
  * @example
  * ```ts
@@ -37,3 +37,4 @@ export * from "./settings.js";
 export * from "./request.js";
 export * from "./refpage.js";
 export * from "./qblast.js";
+export * from "./results/index.js";

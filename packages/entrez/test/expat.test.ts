@@ -14,7 +14,9 @@ type Event = unknown[];
 interface Case { kind: string; xml: string; files: Record<string, string>; chunk: number | null; ext: boolean; events: Event[] }
 interface Bundled { name: string; count: number; sha1: string; error: Event | null }
 
-const golden = JSON.parse(readFileSync(new URL("./golden/expat.json", import.meta.url), "utf8")) as { cases: Case[]; bundled: Bundled[] };
+const golden = JSON.parse(readFileSync(new URL("./golden/expat.json", import.meta.url), "utf8")) as {
+  cases: Case[]; bundled: Bundled[]; after: { xml: string; calls: (Event | null)[] }[];
+};
 const latin1 = (text: string) => Uint8Array.from(text, (c) => c.charCodeAt(0));
 const listed = (m: ContentModel): unknown => [m[0], m[1], m[2], m[3].map(listed)];
 
@@ -77,6 +79,24 @@ describe("expat stand-in: parity with pyexpat", () => {
       }
     });
   }
+
+  it("refuses every call once the document is over", () => {
+    for (const { xml, calls } of golden.after) {
+      const bytes = latin1(xml);
+      const p = new ExpatParser();
+      p.setSource(bytes);
+      const got = [[bytes.length, true], [0, true], [0, false], [0, false]].map(([count, final]) => {
+        try {
+          p.Parse(count as number, final as boolean);
+          return null;
+        } catch (e) {
+          if (!(e instanceof ExpatError)) throw e;
+          return [e.reason, e.lineno, e.offset];
+        }
+      });
+      expect(got, xml).toEqual(calls);
+    }
+  });
 
   it(`every DTD Biopython ships (${golden.bundled.length})`, () => {
     for (const b of golden.bundled) {

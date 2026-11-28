@@ -4,9 +4,13 @@
   },
   "dependencies": {
     "@biolibs/core": "^1.0.0",
-    "@biolibs/entrez": "^1.0.0"
+    "@biolibs/entrez": "^1.1.0",
+    "@biolibs/align": "^1.0.0",
+    "@biolibs/seq": "^1.0.0",
+    "@biolibs/seqfeature": "^1.0.0",
+    "@biolibs/seqrecord": "^1.0.0"
   },
-  "description": "NCBI's remote BLAST over HTTP, verified against Biopython: qblast builds the same Put and Get requests, reads the same wait page, and follows the same polling rules (Bio.Blast)",
+  "description": "NCBI's BLAST, verified against Biopython: qblast runs a search over HTTP with the same requests and polling rules, and parse, read and write turn its XML results, in either format, into records of hits of HSPs and back (Bio.Blast)",
   "engines": {
     "node": ">=20"
   },
@@ -30,7 +34,9 @@
     "qblast",
     "ncbi",
     "sequence-search",
-    "homology"
+    "homology",
+    "blast-xml",
+    "alignment"
   ],
   "license": "MIT",
   "main": "dist/index.js",

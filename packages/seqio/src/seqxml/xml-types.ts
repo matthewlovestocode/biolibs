@@ -84,6 +84,8 @@ export interface XmlProblem {
   column: number;
   /** Byte offset at which an incremental parser notices it. */
   at: number;
+  /** Byte offset at which the token it is in starts, which is as far as an incremental parser has read until then. */
+  begin?: number;
   /** True when the input simply ended too early; such problems only surface when the parser is closed. */
   atEnd: boolean;
 }

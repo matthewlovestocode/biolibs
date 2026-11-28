@@ -48,6 +48,7 @@ PHeader = importlib.import_module('Bio.PDB.parse_pdb_header')  # `import ... as`
 PICo = importlib.import_module('Bio.PDB.internal_coords')
 PList = importlib.import_module('Bio.PDB.PDBList')  # the module, not the shadowing class
 EParser = importlib.import_module('Bio.Entrez.Parser')
+BlastMod = importlib.import_module('Bio.Blast')
 from Bio.Nexus import Nexus as NexusMod, Trees as TreesMod, Nodes as NodesMod, StandardData as StandardDataMod
 
 # Dunders that carry no Biopython meaning unless a class overrides them. `inspect.getmembers`
@@ -80,7 +81,7 @@ def _sig(m):
 
 def own(cls):
     """The methods a class defines itself, constructor and string forms included, and nothing it inherits."""
-    keep = ("__init__", "__new__", "__repr__", "__str__", "__eq__")
+    keep = ("__init__", "__new__", "__repr__", "__str__", "__eq__", "__getitem__", "__contains__", "__iter__", "__next__", "__enter__", "__exit__")
     return {n: _sig(m) for n, m in vars(cls).items() if callable(m) and (n in keep or not n.startswith("_"))}
 
 def funcs(mod, names=None):
@@ -136,6 +137,9 @@ inv = {
   "Bio.Entrez.Parser": {"classes": {n: own(getattr(EParser, n)) for n in (
       "NoneElement", "IntegerElement", "StringElement", "ListElement", "DictionaryElement", "OrderedListElement",
       "ErrorElement", "NotXMLError", "CorruptedXMLError", "ValidationError", "DataHandler")}},
+  # NCBI's BLAST: the search over HTTP, and its results read and written. As with Bio.Entrez.Parser, the result
+  # classes inherit from other classes (Alignment, Alignments, list, UserList), so only what each defines is listed.
+  "Bio.Blast": {"functions": funcs(BlastMod), "classes": {n: own(getattr(BlastMod, n)) for n in ("HSP", "Hit", "Record", "Records", "NotXMLError", "CorruptedXMLError")}},
   # Downloads from the Protein Data Bank. The methods that keep a copy of the archive on disk are listed
   # because Biopython defines them, and are marked not applicable: there is no disk to keep it on.
   "Bio.PDB.PDBList": {"classes": {"PDBList": members(PList.PDBList)}},

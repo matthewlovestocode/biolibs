@@ -65,6 +65,7 @@ for mod in ("Bio.SeqUtils", "Bio.SeqUtils.CheckSum", "Bio.SeqUtils.lcc", "Bio.Se
     section(mod, mod, inv[mod])
 section("Bio.Entrez", "Bio.Entrez", inv["Bio.Entrez"])
 section("Bio.Entrez.Parser", "Bio.Entrez.Parser", inv["Bio.Entrez.Parser"])
+section("Bio.Blast", "Bio.Blast", inv["Bio.Blast"])
 section("Bio.PDB.PDBList", "Bio.PDB.PDBList", inv["Bio.PDB.PDBList"])
 for mod in ("Bio.Nexus.Nexus", "Bio.Nexus.Trees", "Bio.Nexus.Nodes", "Bio.Nexus.StandardData", "Bio.PDB.Entity", "Bio.PDB.Atom", "Bio.PDB.Residue", "Bio.PDB.Chain", "Bio.PDB.Model", "Bio.PDB.Structure", "Bio.PDB.StructureBuilder", "Bio.PDB.PDBParser", "Bio.PDB.MMCIF2Dict", "Bio.PDB.MMCIFParser", "Bio.PDB.PDBIO", "Bio.PDB.mmcifio", "Bio.PDB.vectors", "Bio.PDB.Polypeptide", "Bio.PDB.Superimposer", "Bio.SVDSuperimposer", "Bio.PDB.NeighborSearch", "Bio.PDB.kdtrees", "Bio.PDB.Selection", "Bio.PDB.SASA", "Bio.PDB.internal_coords", "Bio.Restriction", "Bio.motifs", "Bio.motifs.matrix", "Bio.motifs.thresholds", "Bio.motifs.jaspar", "Bio.motifs.transfac", "Bio.motifs.clusterbuster", "Bio.motifs.alignace", "Bio.motifs.meme", "Bio.motifs.minimal", "Bio.motifs.mast", "Bio.motifs.xms", "Bio.motifs.pfm", "Bio.PDB.parse_pdb_header"):
     section(mod, mod, inv[mod])

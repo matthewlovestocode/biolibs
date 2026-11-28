@@ -753,6 +753,19 @@ for cls, ms in inv["Bio.Entrez.Parser"]["classes"].items():
         if m in ("save_dtd_file", "save_xsd_file"): mark(key, "na")
         elif f"{cls}.{m}" in called or (m == "__new__" and f"{cls}.__init__" in called): mark(key)
 
+# Bio.Blast: `qblast` is done when the request cases call it; `parse`, `read` and `write` when the result cases
+# call them and get an answer; and a method of the result classes when the generator, which wraps each one,
+# recorded it being reached.
+blast = json.load(open(f"{here}/../packages/blast/test/golden/blast.json"))
+if blast.get("searches"): mark("Bio.Blast.qblast")
+results = json.load(open(f"{here}/../packages/blast/test/golden/blast-parser.json"))
+for fn in {c["fn"] for c in results["cases"] if "exc" not in c}:
+    if fn in inv["Bio.Blast"]["functions"]: mark(f"Bio.Blast.{fn}")
+reached = set(results["called"])
+for cls, ms in inv["Bio.Blast"]["classes"].items():
+    for m in ms:
+        if f"{cls}.{m}" in reached: mark(f"Bio.Blast.{cls}.{m}")
+
 # Bio.PDB.PDBList: a method is done when the golden cases call it, with the network replaced so that
 # what is recorded is the address it asks for, what it prints and what it would have left on disk.
 # `__init__` is exercised by every one of them, with and without `server` and `verbose`. The methods

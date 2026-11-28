@@ -2,5 +2,5 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": { "rootDir": "src", "outDir": "dist" },
   "include": ["src"],
-  "references": [ { "path": "../core" }, { "path": "../entrez" } ]
+  "references": [ { "path": "../core" }, { "path": "../entrez" }, { "path": "../align" }, { "path": "../seq" }, { "path": "../seqfeature" }, { "path": "../seqrecord" } ]
 }

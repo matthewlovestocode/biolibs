@@ -65,6 +65,20 @@ def run(xml, files=None, chunk=None, ext=True):
             out.append(e)
     return out
 
+# Once a parser has been told the document is over it refuses every call, and after an error it repeats the error.
+def afterwards(xml):
+    p = expat.ParserCreate(namespace_separator=" ")
+    out = []
+    for data, final in ((xml, True), (b"", True), (b"", False), (b"x", False)):
+        try:
+            p.Parse(data, final)
+            out.append(None)
+        except expat.ExpatError as e:
+            out.append([expat.ErrorString(e.code), e.lineno, e.offset])
+    return out
+AFTER = [b"<a/>", b"<a>\n<b/></a>\n", b"<?xml version='1.0'?>\n<r>text</r>", b"<a>\r\n</a>\r\n\r\n", b"<a/>\n\n  "]
+after = [{"xml": xml.decode("latin-1"), "calls": afterwards(xml)} for xml in AFTER]
+
 cases = []
 skipped = []
 def doc(xml, files=None, chunk=None, ext=True, kind="doc"):
@@ -203,6 +217,12 @@ for n in range(100, 9000, 397):
     doc(H + "<r><a/><!--" + "x" * n + "--><b/><c k='" + "y" * (n // 2) + "'/><d/><![CDATA[" + "z" * (n * 2) + "]]><e/>" + "t" * n + "<f/></r>", chunk=1024, kind="deferral")
 for n in (1, 2, 3, 5, 64, 500):
     doc(H + "<r><a/><!--" + "x" * 3000 + "--><b/>" + "<c/>" * 700 + "</r>", chunk=n, kind="deferral")
+# A problem is reported where it is, but noticed only when the token it is in has been read to its end: a
+# mismatched end tag is blamed at its name and found at its ">". Which call fails depends on the second.
+for bad in ("<r><aaaaaaaa>text</bbbbbbbb></r>", "<r><a x='1' y='2' x='3' zzzzzzzzzzzz='4'/></r>", "<r><p:a qqqqqqqqqqqqqqqq='1'/></r>", "<r>text &undefinedentity; more</r>",
+            "<r><a xmlns:p='u v' bbbbbbbbbbbbbbbb='1'/></r>"):
+    for chunk in (3, 8, 13):
+        doc(H + bad, chunk=chunk, kind="deferral")
 doc("<r>a</r>")
 doc(H + "<r>a</r>", chunk=5)
 doc(H + D + "<r><s></r>", {"r.dtd": "<!ELEMENT r ANY>"}, chunk=8)
@@ -259,5 +279,5 @@ for name in sorted(os.listdir(DTD_DIR)):
                     "error": events[-1] if events[-1][0] == "ERR" else None})
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
-json.dump({"expat": list(expat.version_info), "cases": cases, "bundled": bundled}, open(OUT, "w"), ensure_ascii=True, separators=(",", ":"))
+json.dump({"expat": list(expat.version_info), "cases": cases, "bundled": bundled, "after": after}, open(OUT, "w"), ensure_ascii=True, separators=(",", ":"))
 print(len(cases), "cases,", len(skipped), "skipped for an unknown encoding,", len(bundled), "bundled DTDs ->", OUT)

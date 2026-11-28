@@ -2264,6 +2264,52 @@
    }
   }
  },
+ "Bio.Blast": {
+  "functions": {
+   "parse": "(source)",
+   "qblast": "(program, database, sequence, url_base='https://blast.ncbi.nlm.nih.gov/Blast.cgi', auto_format=None, composition_based_statistics=None, db_genetic_code=None, endpoints=None, entrez_query='(none)', expect=10.0, filter=None, gapcosts=None, genetic_code=None, hitlist_size=50, i_thresh=None, layout=None, lcase_mask=None, matrix_name=None, nucl_penalty=None, nucl_reward=None, other_advanced=None, perc_ident=None, phi_pattern=None, query_file=None, query_believe_defline=None, query_from=None, query_to=None, searchsp_eff=None, service=None, threshold=None, ungapped_alignment=None, word_size=None, short_query=None, alignments=500, alignment_view=None, descriptions=500, entrez_links_new_window=None, expect_low=None, expect_high=None, format_entrez_query=None, format_object=None, format_type='XML', ncbi_gi=None, results_file=None, show_overview=None, megablast=None, template_type=None, template_length=None, username='blast', password=None)",
+   "read": "(source)",
+   "write": "(records, destination, fmt='XML')"
+  },
+  "classes": {
+   "HSP": {
+    "__repr__": "(self)",
+    "__str__": "(self)"
+   },
+   "Hit": {
+    "__getitem__": "(self, key)",
+    "__repr__": "(self)",
+    "__str__": "(self)"
+   },
+   "Record": {
+    "__init__": "(self)",
+    "__repr__": "(self)",
+    "__str__": "(self)",
+    "__getitem__": "(self, key)",
+    "keys": "(self)",
+    "__contains__": "(self, key)",
+    "index": "(self, key)"
+   },
+   "Records": {
+    "__init__": "(self, source)",
+    "__enter__": "(self)",
+    "__exit__": "(self, exc_type, exc_value, exc_traceback)",
+    "__iter__": "(self)",
+    "__next__": "(self)",
+    "__getitem__": "(self, index)",
+    "__repr__": "(self)",
+    "__str__": "(self)"
+   },
+   "NotXMLError": {
+    "__init__": "(self, message)",
+    "__str__": "(self)"
+   },
+   "CorruptedXMLError": {
+    "__init__": "(self, message)",
+    "__str__": "(self)"
+   }
+  }
+ },
  "Bio.PDB.PDBList": {
   "classes": {
    "PDBList": {

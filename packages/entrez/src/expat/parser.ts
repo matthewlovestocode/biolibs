@@ -202,6 +202,8 @@ export class ExpatParser extends Handlers {
   /** Expat's input buffer, as far as its size and fill decide when it parses: capacity, read position, end. */
   private readonly buffer = { capacity: 0, ptr: 0, end: 0, lastRequest: 0 };
   private readonly scopes: [string, string][][] = [];
+  /** Set once a final `Parse` has succeeded: expat refuses every call after that. */
+  private finished = false;
 
   /**
    * Say what is to be parsed. Nothing is read until {@link ExpatParser.Parse} makes some of it available.
@@ -213,6 +215,7 @@ export class ExpatParser extends Handlers {
     this.pull.setDtd(this.dtd);
     this.pending = null;
     this.fed = this.unparsed = this.hadBefore = 0;
+    this.finished = false;
     Object.assign(this.buffer, { capacity: 0, ptr: 0, end: 0, lastRequest: 0 });
   }
 
@@ -269,6 +272,11 @@ export class ExpatParser extends Handlers {
   Parse(count: number, isFinal = false): void {
     const pull = this.pull;
     if (pull === null) return;
+    // A parser that has been told the document is over has nothing more to say to anyone, data or no data.
+    if (this.finished) {
+      const end = pull.problemAt("parsing finished", pull.text.length);
+      throw new ExpatError(end.reason, end.line, end.column);
+    }
     // Expat does nothing with no data unless it is told that was the end.
     if (count === 0 && !isFinal) return;
     if (count > 0) this.takeIntoBuffer(count);
@@ -289,14 +297,18 @@ export class ExpatParser extends Handlers {
       this.pending = null;
       this.dispatch(pull, event);
     }
-    // Character data is taken as it comes; any other token waits whole, from where it starts.
+    const problem = pull.problem;
     const waiting = this.pending;
-    const from = waiting !== null && "begin" in waiting && waiting.begin !== undefined ? Math.min(waiting.begin, this.fed) : this.fed;
+    if (problem !== null && waiting === null && (isFinal || (!problem.atEnd && problem.at <= this.fed))) throw new ExpatError(problem.reason, problem.line, problem.column);
+    // Character data is taken as it comes; any other token waits whole, from where it starts — and so does one
+    // there is something wrong with, until enough of it has arrived for that to be seen.
+    let from = this.fed;
+    if (waiting !== null && "begin" in waiting && waiting.begin !== undefined) from = Math.min(waiting.begin, this.fed);
+    else if (waiting === null && problem !== null && problem.begin !== undefined) from = Math.min(problem.begin, this.fed);
     this.hadBefore = from === this.unparsed ? haveNow : 0;
     b.ptr += from - this.unparsed;
     this.unparsed = from;
-    const problem = pull.problem;
-    if (problem !== null && this.pending === null && (isFinal || (!problem.atEnd && problem.at <= this.fed))) throw new ExpatError(problem.reason, problem.line, problem.column);
+    if (isFinal) this.finished = true;
   }
 
   /**

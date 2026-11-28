@@ -53,13 +53,20 @@ export class Scanner {
   private readonly openEntities = new Set<string>();
   /** How many elements were open when the entity being read began: it may not close any of them. */
   private floor = -1;
+  /**
+   * Where the token being checked ends, when a problem with it can only be noticed once all of it has been read.
+   * Expat blames a mismatched end tag at its name, but it has to have seen the whole tag to know.
+   */
+  private noticedAt: number | null = null;
 
   constructor(public s: string, private off: Uint32Array, private readonly namespaces = true, private readonly prolog = false, private readonly nsSeparator?: string) {}
 
   /** Raise a well-formedness problem at character index `at`. */
   fail(message: string, at = this.i, atEnd = false): never {
+    let begin: number | undefined = this.off[Math.min(this.tokenStart, this.s.length)];
     // Inside an entity's replacement text expat has only one position to give: the reference in the document.
     if (this.outer.length > 0) {
+      begin = undefined;
       const top = this.outer[0]!;
       this.s = top.s;
       this.off = top.off;
@@ -74,9 +81,10 @@ export class Scanner {
     const line = before.split("\n").length;
     const column = before.length - (before.lastIndexOf("\n") + 1);
     const size = this.off[this.s.length]!;
+    const noticed = this.noticedAt !== null && this.outer.length === 0 ? Math.max(at + 1, this.noticedAt) : at + 1;
     throw new Stop({
       message: `<unknown>:${line}:${column}: ${message}`, reason: message, line, column,
-      at: atEnd ? size : this.off[Math.min(at + 1, this.s.length)]!, atEnd,
+      at: atEnd ? size : this.off[Math.min(noticed, this.s.length)]!, atEnd, begin,
     });
   }
 
@@ -202,7 +210,10 @@ export class Scanner {
       const text = this.dtd.entities.get(body);
       // With an external subset or a parameter entity in play expat cannot tell an undeclared entity from one it
       // was never shown, so it lets the reference go and reports nothing for it.
-      if (text === undefined && !(this.dtd.hasParamEntityRefs && !this.dtd.standalone)) return this.fail("undefined entity", entityAt ?? this.tokenStart);
+      if (text === undefined && !(this.dtd.hasParamEntityRefs && !this.dtd.standalone)) {
+        if (!inAttribute) this.noticedAt = j + 1;
+        return this.fail("undefined entity", entityAt ?? this.tokenStart);
+      }
       this.i = j + 1;
       this.tokenStart = saved;
       if (text === null && !inAttribute && this.prolog) {
@@ -213,7 +224,10 @@ export class Scanner {
       if (text === undefined || text === null) return "";
       return inAttribute ? this.entityInAttribute(body, text, entityAt ?? amp) : this.entityInContent(body, text, amp);
     }
-    if (out === undefined) return this.fail("undefined entity", entityAt ?? this.tokenStart);
+    if (out === undefined) {
+      if (!inAttribute) this.noticedAt = j + 1;
+      return this.fail("undefined entity", entityAt ?? this.tokenStart);
+    }
     if (!isXmlChar(out.codePointAt(0)!)) return this.fail("reference to invalid character number");
     this.i = j + 1;
     this.tokenStart = saved;
@@ -314,6 +328,7 @@ export class Scanner {
   private startTag(): void {
     const qname = this.name();
     const raw: [string, string][] = [];
+    let duplicateAt: number | null = null;
     for (;;) {
       const hadSpace = isSpace(this.at());
       this.skipSpace();
@@ -327,13 +342,17 @@ export class Scanner {
       if (this.at() !== "=") return this.at() === "" ? this.eof() : this.fail("not well-formed (invalid token)");
       this.i++;
       this.skipSpace();
-      if (raw.some(([n]) => n === an)) return this.fail("duplicate attribute", nameAt);
+      // A repeated name is found when the attributes are gone through, which is after the whole tag has been read.
+      if (duplicateAt === null && raw.some(([n]) => n === an)) duplicateAt = nameAt;
       raw.push([an, this.attributeValue()]);
     }
     const empty = this.at() === "/";
     if (empty) { this.i++; if (this.at() === "") return this.eof(); }
     if (this.at() !== ">") return this.fail("not well-formed (invalid token)");
     this.i++;
+    // From here on the tag has been read, and anything wrong with it is noticed only now.
+    this.noticedAt = this.i;
+    if (duplicateAt !== null) return this.fail("duplicate attribute", duplicateAt);
 
     // What the DTD declared for this element: a type other than CDATA has its value tidied, and an attribute the
     // tag leaves out takes its default, after the ones that were written and in the order they were declared.
@@ -378,6 +397,7 @@ export class Scanner {
       attrs.push([expanded, v]);
     }
     if (name === null) return unbound();
+    this.noticedAt = null;
     const end = this.off[this.i]!;
     const begin = this.off[this.tokenStart]!;
     // Declarations in written order (what ElementTree's "start-ns" events report), default namespace as prefix "".
@@ -428,9 +448,11 @@ export class Scanner {
     if (this.i >= this.s.length) return this.eof();
     if (this.at() !== ">") return this.fail("not well-formed (invalid token)");
     this.i++;
+    this.noticedAt = this.i;
     // An end tag inside an entity's text may only close what that text opened.
     if (this.open.length <= this.floor) return this.fail("asynchronous entity");
     if (this.open.pop() !== qname) return this.fail("mismatched tag", nameStart);
+    this.noticedAt = null;
     this.events.push({ kind: "end", name: this.names.pop()!, end: this.off[this.i]!, begin: this.off[this.tokenStart]! });
     if (this.namespaces) this.scope.pop();
   }
