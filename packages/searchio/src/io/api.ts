@@ -6,6 +6,7 @@
 import { NotImplementedError, pyPercent, ValueError } from "@biolibs/core";
 import { BlastTabParser, BlastTabWriter, BlastXmlParser, BlastXmlWriter, type BlastTabOptions, type BlastXmlParserOptions, type BlastXmlWriterOptions } from "../blast/index.js";
 import { BlatPslParser, BlatPslWriter, type BlatPslParserOptions, type BlatPslWriterOptions } from "../blat/index.js";
+import { Hmmer2TextParser, Hmmer3DomtabParser, Hmmer3DomtabWriter, Hmmer3TabParser, Hmmer3TabWriter, Hmmer3TextParser } from "../hmmer/index.js";
 import { QueryResult } from "../model/index.js";
 import { asHandle, type Source, type WriteTarget } from "./handle.js";
 
@@ -26,12 +27,22 @@ const ITERATORS: { [format: string]: (source: Source, options: ParseOptions) => 
   "blast-tab": (source, options) => new BlastTabParser(asHandle(source), options),
   "blast-xml": (source, options) => new BlastXmlParser(source, options),
   "blat-psl": (source, options) => new BlatPslParser(asHandle(source), options),
+  "hmmer2-text": (source) => new Hmmer2TextParser(asHandle(source)),
+  "hmmer3-text": (source) => new Hmmer3TextParser(asHandle(source)),
+  "hmmer3-tab": (source) => new Hmmer3TabParser(asHandle(source)),
+  "hmmscan3-domtab": (source) => new Hmmer3DomtabParser(asHandle(source), true),
+  "hmmsearch3-domtab": (source) => new Hmmer3DomtabParser(asHandle(source), false),
+  "phmmer3-domtab": (source) => new Hmmer3DomtabParser(asHandle(source), false),
 };
 
 const WRITERS: { [format: string]: (target: WriteTarget, options: WriteOptions) => { writeFile(qresults: Iterable<QueryResult>): [number, number, number, number] } } = {
   "blast-tab": (target, options) => new BlastTabWriter(target, options),
   "blast-xml": (target, options) => new BlastXmlWriter(target, options),
   "blat-psl": (target, options) => new BlatPslWriter(target, options),
+  "hmmer3-tab": (target) => new Hmmer3TabWriter(target),
+  "hmmscan3-domtab": (target) => new Hmmer3DomtabWriter(target, true),
+  "hmmsearch3-domtab": (target) => new Hmmer3DomtabWriter(target, false),
+  "phmmer3-domtab": (target) => new Hmmer3DomtabWriter(target, false),
 };
 
 /** `get_processor`: the format's reader or writer, or Biopython's complaint about the format. */

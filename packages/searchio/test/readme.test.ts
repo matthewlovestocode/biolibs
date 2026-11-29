@@ -36,7 +36,7 @@ describe("README: reading and writing", () => {
     expect(out.getvalue().startsWith("# <UNKNOWN PROGRAM> ")).toBe(true);
     expect(out.getvalue()).toContain("\n# Query: q1 <unknown description>\n");
     expect(() => read(tab, "blast-tab")).toThrow("More than one query result found in handle");
-    expect(() => [...parse(tab, "hmmer3-text")]).toThrow("not ported");
+    expect(() => [...parse(tab, "exonerate-text")]).toThrow("not ported");
     expect(() => [...parse(tab, "nope")]).toThrow("Unknown format 'nope'");
     // Tabular output has less in it than XML needs: the writer says what it could not find.
     expect(() => convert(tab, "blast-tab", new TextSink(), "blast-xml")).toThrow("blast_id");
@@ -60,5 +60,17 @@ describe("README: BLAT", () => {
     const out = new TextSink();
     expect(write(qresult!, out, "blat-psl")).toEqual([1, 1, 1, 2]);
     expect(out.getvalue()).toBe(psl);
+  });
+});
+
+describe("README: HMMER", () => {
+  it("reads a domain table the way the program that wrote it meant it", async () => {
+    const { parse } = await import("@biolibs/searchio");
+    const row = "Globin               PF00042.17   108 seq1                 -            154     6e-21   74.6   0.3   1   1   6.7e-25   9.2e-21   74.0   0.2     1   107     7   112     7   113 0.97 Globin family\n";
+    const scan = [...parse(row, "hmmscan3-domtab")][0]!.get(0).get(0);
+    const search = [...parse(row, "hmmsearch3-domtab")][0]!.get(0).get(0);
+    expect([scan.hitStart, scan.hitEnd, scan.queryStart, scan.queryEnd]).toEqual([0, 107, 6, 112]);
+    expect([search.hitStart, search.hitEnd, search.queryStart, search.queryEnd]).toEqual([6, 112, 0, 107]);
+    expect(() => [...parse("Query:  q  [L=5]\n", "hmmer3-text")]).toThrow("Unexpected end of file");
   });
 });

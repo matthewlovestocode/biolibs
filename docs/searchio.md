@@ -3,7 +3,8 @@
 A TypeScript port of Biopython's `Bio.SearchIO`, in stages: **142 of 144 items** at parity
 ([checklist](parity/Bio.SearchIO.md)), verified against Biopython 1.88. The object model — `QueryResult`, `Hit`,
 `HSP`, `HSPFragment` — by **453 recorded programs of 31,962 steps**; `parse`, `read`, `write`, `convert` and
-`to_dict`, by **4,486 recorded cases** over BLAST's tabular and XML formats and **2,626** over BLAT's PSL.
+`to_dict`, by **4,486 recorded cases** over BLAST's tabular and XML formats, **2,626** over BLAT's PSL and
+**3,449** over HMMER's two tables and two reports.
 `index` and `index_db` are not ported, nor are the formats of the other tools.
 
 See [the package README](../packages/searchio/README.md) for the model, the functions, the mapping from Python,
@@ -56,8 +57,12 @@ Measuring the formats found one thing outside this package: `@biolibs/seqio`'s X
 document type declaration it has no use for, said of a declaration cut short only that a token was unclosed.
 Expat says three different things depending on where the cut falls, and the scanner now says them.
 
-Golden cases: `packages/searchio/test/golden/blast.json` and `blat.json`, built by
-`reference/golden/gen_searchio_blast_cases.py` and `gen_searchio_blat_cases.py`. What the generators share — how
+- **Readers that wait.** HMMER's text readers find their place by reading until a line they know turns up.
+  `hmmer/lines.ts` wraps the handle so that the ten-thousandth read of the end of a file is an error; Biopython
+  has no such limit and does not return.
+
+Golden cases: `packages/searchio/test/golden/blast.json`, `blat.json` and `hmmer.json`, built by
+`reference/golden/gen_searchio_blast_cases.py`, `gen_searchio_blat_cases.py` and `gen_searchio_hmmer_cases.py`. What the generators share — how
 a case is run and what is recorded of it — is `reference/golden/searchio_cases.py`, and what the tests share is
 `packages/searchio/test/replay.ts`: a new format needs its files made and little else.
 
@@ -84,4 +89,10 @@ packages/searchio/src/
   blat/
     psl-parser.ts   BlatPslParser, reorientStarts
     psl-writer.ts   BlatPslWriter
+  hmmer/
+    tab.ts      Hmmer3TabParser, Hmmer3TabWriter
+    domtab.ts   Hmmer3DomtabParser, Hmmer3DomtabWriter
+    text3.ts    Hmmer3TextParser
+    text2.ts    Hmmer2TextParser
+    lines.ts    Lines
 ```

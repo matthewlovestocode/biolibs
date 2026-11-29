@@ -14,7 +14,7 @@ import { describe, expect, it } from "vitest";
 
 export type Json = unknown;
 export interface Exc { type: string; msg: string }
-type Src = number | { base: number; edit: [string, number, string | number | null] };
+export type Src = number | { base: number; edit: [string, number, string | number | null] };
 export interface Case { kind: string; src: Src; fmt: string; opts: { [k: string]: Json }; [key: string]: Json }
 type Loose = { [name: string]: unknown };
 
@@ -22,8 +22,15 @@ type Loose = { [name: string]: unknown };
 export interface Golden { texts: string[]; cases: Case[] }
 let golden: Golden;
 
-/** The file a case is about. @param src - A text, or a text and what was done to one of its lines. @returns The file. */
-function textOf(src: Src): string {
+/**
+ * The file a case is about.
+ *
+ * @param src - A text, or a text and what was done to one of its lines.
+ * @param from - The golden file the case is from; the one being replayed when not given.
+ * @returns The file.
+ */
+export function textOf(src: Src, from: Golden = golden): string {
+  const golden = from;
   if (typeof src === "number") return golden.texts[src]!;
   const lines = golden.texts[src.base]!.split("\n");
   const [how, i, value] = src.edit;

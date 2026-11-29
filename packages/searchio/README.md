@@ -8,8 +8,8 @@ regions that matched. `Bio.SearchIO` reads them all into four classes, so that c
 tool's output works on another's.
 
 **The port is in stages.** The four classes are here, and so are `parse`, `read`, `write`, `convert`
-and `toDict` over three formats: BLAST's tabular and XML output, and BLAT's PSL. The other tools'
-formats are not ported yet, and neither is indexing.
+and `toDict` over nine of Biopython's nineteen formats: BLAST's tabular and XML output, BLAT's PSL,
+and HMMER's tables and reports. The other tools' formats are not ported yet, and neither is indexing.
 
 ## Reading and writing
 
@@ -43,6 +43,10 @@ A file is given as its contents — a string or bytes — and written to anythin
 | `blast-tab` (`-outfmt 6`, and `7` with comments) | yes | yes | `comments`, `fields` |
 | `blast-xml` (`-outfmt 5`) | yes | yes | `useRawQueryIds`, `useRawHitIds` |
 | `blat-psl` (PSL, and PSLX with `pslx`) | yes | yes | `pslx`; `header` when writing |
+| `hmmer3-tab` (HMMER 3 `--tblout`) | yes | yes | |
+| `hmmscan3-domtab`, `hmmsearch3-domtab`, `phmmer3-domtab` (`--domtblout`) | yes | yes | |
+| `hmmer3-text` (what `hmmscan`, `hmmsearch` and `phmmer` print) | yes | | |
+| `hmmer2-text` (what HMMER 2's `hmmpfam` and `hmmsearch` print) | yes | | |
 
 - **`fields`** are BLAST's own column names, as a list or as the space-separated string BLAST takes,
   `std` included. A commented file names its own columns; a plain one is assumed to have the default twelve.
@@ -53,9 +57,15 @@ A file is given as its contents — a string or bytes — and written to anythin
   from the far end, are turned round. A protein query against translated DNA is recognised as BLAT
   recognises it — its target blocks are three times as long — and gets a query strand of 0. The reader
   works out BLAT's score and percent identity as the BLAT web page does (`hsp.score`, `hsp.identPct`).
+- **HMMER's profile is the hit or the query.** `hmmscan` searches profiles with a sequence; `hmmsearch`
+  and `phmmer` search sequences with a profile. A report says which program wrote it. A domain table
+  does not, so there are three names for the one format, and the name decides which coordinates are the
+  hit's. The table of hits has no coordinates at all: each hit gets one HSP, for its best domain's scores.
+  Only the reports have the alignments, with HMMER's annotation lines in `fragment.alnAnnotation`
+  (`similarity`, `PP`, `CS`).
 - **XML needs more than a table has.** Results read from tabular output lack the search's parameters and
   BLAST's own ids, and the XML writer refuses them, naming the first thing it could not find.
-- **The other formats** Biopython reads are known by name: asking for `hmmer3-text` is a
+- **The other formats** Biopython reads are known by name: asking for `exonerate-text` is a
   `NotImplementedError`, and asking for something that is no format at all is Biopython's `ValueError`.
 
 This is BLAST output read into `Bio.SearchIO`'s model. [`@biolibs/blast`](../blast) reads the same XML
@@ -144,11 +154,17 @@ random run of blocks on a random strand, for DNA, translated and protein searche
 worked out from it; 836 cases read, 1,667 write — as PSL, PSLX and both BLAST formats, and BLAST
 results as PSL.
 
+**HMMER: 3,449 cases** (`reference/golden/gen_searchio_hmmer_cases.py`). One random search — queries,
+hits, domains, alignments — is laid out as each program lays it out: both HMMER 3 tables, the HMMER 3
+report for `hmmscan`, `hmmsearch` and `phmmer` with and without alignments and at three line widths,
+and the HMMER 2 report for `hmmpfam` and `hmmsearch`. 1,247 cases read; 1,989 write the tables, from
+every HMMER format and from BLAST's.
+
 Where the claim stops:
 
 - **`index` and `index_db` are not ported.** They are the two unticked items. The second keeps its
   index in SQLite.
-- **Three formats of nineteen.** The other tools' wait their turn.
+- **Nine formats of nineteen.** Exonerate's, Infernal's, FASTA's, HHsuite's and InterProScan's wait their turn.
 - **One number type.** Python writes `7` and `7.0` differently and JavaScript has one number for both.
   The XML writer writes a whole number as a float where the reader would have made it one (`evalue`,
   `bitscore`, the statistics); a float set by hand on an attribute that is normally an integer is
@@ -157,6 +173,9 @@ Where the claim stops:
   `RuntimeError` about its own file handling. The cases give it an open file, and the port takes text.
 - **Four tabular files Biopython never finishes reading** — commented, with a `# Fields:` line and no
   rows under it — are recorded as that and not run. The port stops at the end of the file.
+- **Eighteen HMMER 3 reports that stop short.** Biopython looks for the next line it knows by reading
+  until it finds it, and at the end of a truncated report reads nothing for ever. The port raises
+  `ValueError` ("Unexpected end of file") instead, and the tests check that it does.
 - **`QueryResult.absorb` is not run on a hit the result already holds.** In Biopython that never
   returns: it appends the hit's HSPs to the list it is walking. The port does the same, and neither is tested.
 

@@ -11,6 +11,7 @@
  * - `io/`: `parse`, `read`, `write`, `convert`, `toDict`
  * - `blast/`: BLAST's tabular and XML formats (`blast-tab`, `blast-xml`)
  * - `blat/`: BLAT's PSL and PSLX (`blat-psl`)
+ * - `hmmer/`: HMMER 3's tables and report, and HMMER 2's report (`hmmer3-tab`, the three `-domtab`s, `hmmer3-text`, `hmmer2-text`)
  *
  * The other tools' formats are not ported yet, and neither is indexing (`index`, `index_db`).
  *
@@ -27,3 +28,4 @@ export * from "./model/index.js";
 export * from "./io/index.js";
 export * from "./blast/index.js";
 export * from "./blat/index.js";
+export * from "./hmmer/index.js";

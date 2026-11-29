@@ -55,6 +55,9 @@ def dump(qresult, light=False):
                       "hsps": [{"vars": public(hsp), "str": str(hsp), "repr": repr(hsp),
                                 "frags": [{"props": probe(frag, FRAG_PROPS), "vars": public(frag), "str": str(frag)} for frag in hsp]} for hsp in hit]} for hit in qresult]}
 
+# How many seconds a reader is given before it is taken never to finish. A list, so that a generator can change it.
+PATIENCE = [5]
+
 class Hang(Exception):
     pass
 def alarm(*_):
@@ -99,7 +102,7 @@ def run_parse(text, fmt, opts, light=False):
     out = {"out": []}
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
-        signal.setitimer(signal.ITIMER_REAL, 5)
+        signal.setitimer(signal.ITIMER_REAL, PATIENCE[0])
         try:
             for qresult in SearchIO.parse(on_disk(text), fmt, **opts):
                 out["out"].append(dump(qresult, light))
