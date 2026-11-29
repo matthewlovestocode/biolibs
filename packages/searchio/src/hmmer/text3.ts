@@ -9,7 +9,7 @@ import { AssertionError, AttributeError, IndexError, pyFloat, pyInt, pyStrip, Un
 import { setAttr } from "../io/attrs.js";
 import type { TextHandle } from "../io/handle.js";
 import { HSP, HSPFragment, Hit, QueryResult } from "../model/index.js";
-import { Lines } from "./lines.js";
+import { Lines } from "../io/lines.js";
 
 // precompile regex patterns for faster processing
 // regex for program name capture

@@ -8,8 +8,8 @@ regions that matched. `Bio.SearchIO` reads them all into four classes, so that c
 tool's output works on another's.
 
 **The port is in stages.** The four classes are here, and so are `parse`, `read`, `write`, `convert`
-and `toDict` over twelve of Biopython's nineteen formats: BLAST's tabular and XML output, BLAT's PSL,
-HMMER's tables and reports, and Exonerate's alignments. The other tools' formats are not ported yet, and neither is indexing.
+and `toDict` over sixteen of Biopython's eighteen formats (nineteen names): everything but Infernal's
+two. The other tools' formats are not ported yet, and neither is indexing.
 
 ## Reading and writing
 
@@ -49,6 +49,9 @@ A file is given as its contents — a string or bytes — and written to anythin
 | `hmmer2-text` (what HMMER 2's `hmmpfam` and `hmmsearch` print) | yes | | |
 | `exonerate-text` (the alignments Exonerate prints) | yes | | |
 | `exonerate-vulgar`, `exonerate-cigar` (its `vulgar:` and `cigar:` lines) | yes | | |
+| `fasta-m10` (the FASTA programs' `-m 10` output) | yes | | |
+| `hhsuite2-text`, `hhsuite3-text` (what `hhsearch` and `hhblits` print) | yes | | |
+| `interproscan-xml` (InterProScan 5's XML) | yes | | |
 
 - **`fields`** are BLAST's own column names, as a list or as the space-separated string BLAST takes,
   `std` included. A commented file names its own columns; a plain one is assumed to have the default twelve.
@@ -73,6 +76,15 @@ A file is given as its contents — a string or bytes — and written to anythin
   an intron splits are `hsp.querySplitCodons` and `hsp.hitSplitCodons`. The `vulgar:` reader works the
   same blocks out from the line's steps (kept as `hsp.vulgarComp`); the `cigar:` reader keeps the
   steps as text and makes one fragment of the whole alignment.
+- **FASTA shows more than it aligned.** `-m 10` prints each sequence with some of what lies either
+  side of the alignment, and the positions that say how much; the reader trims it. Percent identity
+  and similarity are fractions in the file and percentages on the HSP (`identPct`, `posPct`).
+- **HHsuite has one query to a file**, and each numbered match is an HSP; matches to the same
+  template are one hit. The probability HHsuite gives is `hsp.prob`.
+- **InterProScan's hits are signatures.** Each match of a protein to a member database's signature is
+  a hit, its locations the HSPs; the InterPro entry and its GO terms and pathways are `hit.dbxrefs`,
+  and the kind of match and the database are in `hit.attributes`. Every fragment's query is the whole
+  protein sequence, as in Biopython.
 - **XML needs more than a table has.** Results read from tabular output lack the search's parameters and
   BLAST's own ids, and the XML writer refuses them, naming the first thing it could not find.
 - **The other formats** Biopython reads are known by name: asking for `infernal-text` is a
@@ -176,11 +188,14 @@ left unaligned (`ner`), for a protein over DNA with frameshifts and split codons
 `protein2genome`) and for two coding sequences (`coding2coding`) — and each reader is given the file
 whole and in parts. 1,966 cases read.
 
+**FASTA, HHsuite and InterProScan: 1,136, 547 and 674 cases** (`gen_searchio_fasta_cases.py`,
+`gen_searchio_hhsuite_cases.py`, `gen_searchio_interproscan_cases.py`), made and spoiled the same way.
+
 Where the claim stops:
 
 - **`index` and `index_db` are not ported.** They are the two unticked items. The second keeps its
   index in SQLite.
-- **Twelve formats of nineteen.** Infernal's, FASTA's, HHsuite's and InterProScan's wait their turn.
+- **Infernal's two formats** (`infernal-tab`, `infernal-text`) are the ones not ported yet.
 - **One number type.** Python writes `7` and `7.0` differently and JavaScript has one number for both.
   The XML writer writes a whole number as a float where the reader would have made it one (`evalue`,
   `bitscore`, the statistics); a float set by hand on an attribute that is normally an integer is
@@ -192,6 +207,11 @@ Where the claim stops:
 - **Eighteen HMMER 3 reports that stop short.** Biopython looks for the next line it knows by reading
   until it finds it, and at the end of a truncated report reads nothing for ever. The port raises
   `ValueError` ("Unexpected end of file") instead, and the tests check that it does.
+- **Twenty-four FASTA files that stop short** are the same story as HMMER's: Biopython reads the end
+  for ever, the port raises `ValueError`.
+- **InterProScan's namespace is used as a pattern.** Biopython builds a regular expression from the
+  document's namespace to name the kind of each match. A namespace with characters that mean something
+  in a pattern is not covered by the cases.
 - **A hundred and one Exonerate files with nothing in them for the reader asked** — `vulgar:` lines
   given to the `cigar:` reader, say. Biopython goes on looking for ever. The port yields nothing, and
   the tests check that it does.

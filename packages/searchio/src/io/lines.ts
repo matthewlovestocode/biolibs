@@ -1,6 +1,6 @@
-/** Reading a report a line at a time, for the readers of HMMER's text output. */
+/** Reading a report a line at a time, for the readers of text output that look ahead for a line they know. */
 import { pyStrip, ValueError } from "@biolibs/core";
-import type { TextHandle } from "../io/handle.js";
+import type { TextHandle } from "./handle.js";
 
 /** How many times the end of a file may be read before a reader is taken to be going round in circles. */
 const PATIENCE = 10000;

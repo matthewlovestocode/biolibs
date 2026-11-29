@@ -217,6 +217,28 @@ def todict_case(lines, fmt, opts, key=None):
     patiently(case, run)
     cases.append(case)
 
+def spoil(rng, doc, fmts, words, subs=80, cuts=15, opts=None):
+    """A file with one line gone, one word changed for one of `words`, or cut short: each read by each of `fmts`."""
+    opts = opts or {}
+    for fmt in fmts:
+        parse_case(doc, fmt, opts, light=True)
+        for i in range(len(doc) - 1):
+            parse_case(doc, fmt, opts, edit=("del", i, None), light=True)
+    for _ in range(subs):
+        i = rng.randrange(len(doc) - 1)
+        parts = doc[i].split(" ")
+        full = [j for j, w in enumerate(parts) if w]
+        if not full:
+            continue
+        j = rng.choice(full)
+        parts[j] = rng.choice(list(words) + [parts[j] + "1", parts[j][:-1], parts[j] + " " + parts[j], "", parts[j].lower(), parts[j].upper()])
+        for fmt in fmts:
+            parse_case(doc, fmt, opts, edit=("sub", i, " ".join(parts)), light=True)
+    for _ in range(cuts):
+        i = rng.randrange(len(doc) - 1)
+        for fmt in fmts:
+            parse_case(doc, fmt, opts, edit=("cut", i, rng.randrange(len(doc[i]) + 1)), light=True)
+
 def finish(out):
     """Write the golden file, and say what is in it."""
     json.dump({"biopython": Bio.__version__, "used": sorted(USED), "texts": texts, "cases": cases}, open(out, "w"), ensure_ascii=True, separators=(",", ":"))

@@ -8,6 +8,9 @@ import { BlastTabParser, BlastTabWriter, BlastXmlParser, BlastXmlWriter, type Bl
 import { BlatPslParser, BlatPslWriter, type BlatPslParserOptions, type BlatPslWriterOptions } from "../blat/index.js";
 import { Hmmer2TextParser, Hmmer3DomtabParser, Hmmer3DomtabWriter, Hmmer3TabParser, Hmmer3TabWriter, Hmmer3TextParser } from "../hmmer/index.js";
 import { ExonerateCigarParser, ExonerateTextParser, ExonerateVulgarParser } from "../exonerate/index.js";
+import { FastaM10Parser } from "../fasta/index.js";
+import { Hhsuite2TextParser } from "../hhsuite/index.js";
+import { InterproscanXmlParser } from "../interproscan/index.js";
 import { QueryResult } from "../model/index.js";
 import { asHandle, type Source, type WriteTarget } from "./handle.js";
 
@@ -31,6 +34,10 @@ const ITERATORS: { [format: string]: (source: Source, options: ParseOptions) => 
   "exonerate-cigar": (source) => new ExonerateCigarParser(asHandle(source)),
   "exonerate-text": (source) => new ExonerateTextParser(asHandle(source)),
   "exonerate-vulgar": (source) => new ExonerateVulgarParser(asHandle(source)),
+  "fasta-m10": (source) => new FastaM10Parser(asHandle(source)),
+  "hhsuite2-text": (source) => new Hhsuite2TextParser(asHandle(source)),
+  "hhsuite3-text": (source) => new Hhsuite2TextParser(asHandle(source)),
+  "interproscan-xml": (source) => new InterproscanXmlParser(source),
   "hmmer2-text": (source) => new Hmmer2TextParser(asHandle(source)),
   "hmmer3-text": (source) => new Hmmer3TextParser(asHandle(source)),
   "hmmer3-tab": (source) => new Hmmer3TabParser(asHandle(source)),

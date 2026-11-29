@@ -12,6 +12,9 @@
  * - `blast/`: BLAST's tabular and XML formats (`blast-tab`, `blast-xml`)
  * - `blat/`: BLAT's PSL and PSLX (`blat-psl`)
  * - `exonerate/`: Exonerate's alignments and its vulgar and cigar lines (`exonerate-text`, `exonerate-vulgar`, `exonerate-cigar`)
+ * - `fasta/`: the FASTA programs' `-m 10` output (`fasta-m10`)
+ * - `hhsuite/`: HHsuite's report (`hhsuite2-text`, `hhsuite3-text`)
+ * - `interproscan/`: InterProScan's XML (`interproscan-xml`)
  * - `hmmer/`: HMMER 3's tables and report, and HMMER 2's report (`hmmer3-tab`, the three `-domtab`s, `hmmer3-text`, `hmmer2-text`)
  *
  * The other tools' formats are not ported yet, and neither is indexing (`index`, `index_db`).
@@ -31,3 +34,6 @@ export * from "./blast/index.js";
 export * from "./blat/index.js";
 export * from "./hmmer/index.js";
 export * from "./exonerate/index.js";
+export * from "./fasta/index.js";
+export * from "./hhsuite/index.js";
+export * from "./interproscan/index.js";
