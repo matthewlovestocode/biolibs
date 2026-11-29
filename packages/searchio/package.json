@@ -8,7 +8,7 @@
     "@biolibs/seqrecord": "^1.0.0",
     "@biolibs/seqfeature": "^1.0.0",
     "@biolibs/align": "^1.0.0",
-    "@biolibs/seqio": "^1.2.1"
+    "@biolibs/seqio": "^1.2.2"
   },
   "description": "Sequence search results in one model, verified against Biopython: QueryResult, Hit, HSP and HSPFragment, and readers and writers for the tools that produce them (Bio.SearchIO)",
   "engines": {
@@ -50,5 +50,5 @@
   },
   "type": "module",
   "types": "dist/index.d.ts",
-  "version": "0.1.0"
+  "version": "1.0.0"
 }
