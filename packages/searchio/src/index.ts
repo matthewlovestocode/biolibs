@@ -8,8 +8,10 @@
  * works on another's.
  *
  * - `model/`: `QueryResult`, `Hit`, `HSP`, `HSPFragment` — the four classes
+ * - `io/`: `parse`, `read`, `write`, `convert`, `toDict`
+ * - `blast/`: BLAST's tabular and XML formats (`blast-tab`, `blast-xml`)
  *
- * The readers and writers for the individual formats are not ported yet.
+ * The other tools' formats are not ported yet, and neither is indexing (`index`, `index_db`).
  *
  * @example
  * ```ts
@@ -21,3 +23,5 @@
  * ```
  */
 export * from "./model/index.js";
+export * from "./io/index.js";
+export * from "./blast/index.js";

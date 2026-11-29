@@ -7,9 +7,53 @@ means much the same thing by it: a query, the database sequences it resembled, a
 regions that matched. `Bio.SearchIO` reads them all into four classes, so that code written for one
 tool's output works on another's.
 
-**This is the first stage of the port.** The four classes are here, and verified. The readers and
-writers for the individual formats are not ported yet, so for now the objects are built by hand, or by
-other code. To read BLAST's XML today, use [`@biolibs/blast`](../blast).
+**The port is in stages.** The four classes are here, and so are `parse`, `read`, `write`, `convert`
+and `toDict` over BLAST's two machine-readable formats, tabular and XML. The other tools' formats are
+not ported yet, and neither is indexing.
+
+## Reading and writing
+
+```ts
+import { TextSink, convert, parse, read, toDict, write } from "@biolibs/searchio";
+
+const tab = "q1\th1\t95.00\t20\t1\t0\t1\t20\t101\t120\t1e-05\t38.2\n" +
+            "q2\th1\t100.00\t12\t0\t0\t5\t16\t30\t19\t0.002\t24.3\n";
+
+for (const qresult of parse(tab, "blast-tab")) {
+  qresult.id;                            // "q1", then "q2"
+  qresult.get(0).get(0).evalue;          // 1e-5, then 0.002
+}
+const byId = toDict(parse(tab, "blast-tab"));
+byId.get("q2")!.get(0).get(0).hitStrand; // -1: the hit runs from 30 down to 19
+
+const out = new TextSink();
+write(byId.get("q1")!, out, "blast-tab", { comments: true });   // [1, 1, 1, 1]: results, hits, HSPs, fragments
+out.getvalue();                          // "# <UNKNOWN PROGRAM> <unknown version>\n# Query: q1 <unknown description>\n..."
+
+read(tab, "blast-tab");                  // ValueError: More than one query result found in handle
+const copy = new TextSink();
+convert(tab, "blast-tab", copy, "blast-tab");   // [2, 2, 2, 2], and copy.getvalue() === tab
+```
+
+A file is given as its contents — a string or bytes — and written to anything with a `write(text)`;
+`TextSink` is one that keeps what it is given. Nothing here opens a file.
+
+| Format | Read | Write | Options |
+|---|---|---|---|
+| `blast-tab` (`-outfmt 6`, and `7` with comments) | yes | yes | `comments`, `fields` |
+| `blast-xml` (`-outfmt 5`) | yes | yes | `useRawQueryIds`, `useRawHitIds` |
+
+- **`fields`** are BLAST's own column names, as a list or as the space-separated string BLAST takes,
+  `std` included. A commented file names its own columns; a plain one is assumed to have the default twelve.
+- **Coordinates** are turned from BLAST's one-based, either-way-round pairs into zero-based starts and
+  ends with a strand, and turned back on writing.
+- **XML needs more than a table has.** Results read from tabular output lack the search's parameters and
+  BLAST's own ids, and the XML writer refuses them, naming the first thing it could not find.
+- **The other formats** Biopython reads are known by name: asking for `hmmer3-text` is a
+  `NotImplementedError`, and asking for something that is no format at all is Biopython's `ValueError`.
+
+This is BLAST output read into `Bio.SearchIO`'s model. [`@biolibs/blast`](../blast) reads the same XML
+into `Bio.Blast`'s, which is a different one.
 
 ## The model
 
@@ -64,24 +108,44 @@ Names are the same, in camel case. What Python does with brackets and built-ins 
 | `qresult.sort(key=f, reverse=True, in_place=False)` | `qresult.sort(f, true, false)` |
 | `qresult.pop("id", default)` | `qresult.pop("id", fallback)` |
 | `hsp.evalue` on an HSP that has none: `AttributeError` | `undefined` |
+| `SearchIO.parse(handle, "blast-tab", comments=True)` | `parse(text, "blast-tab", { comments: true })` |
+| `SearchIO.write(qresults, handle, "blast-xml", use_raw_hit_ids=False)` | `write(qresults, sink, "blast-xml", { useRawHitIds: false })` |
+| `SearchIO.to_dict(qresults, key_function=f)` | `toDict(qresults, f)`, a `Map` |
 
 ## What is verified
 
-`reference/golden/gen_searchio_model_cases.py` runs short programs against the real Biopython — make
-these objects, do these things to them — and records what it answered after every step: a value, or an
-exception with its message, and any warning. The tests run the same programs, step for step.
+Two generators run the real Biopython and record what it did; the tests replay both.
 
 | Upstream module | Items at parity | Checklist |
 |---|---|---|
-| `Bio.SearchIO` | **137 / 144** | [Bio.SearchIO.md](../../docs/parity/Bio.SearchIO.md) |
+| `Bio.SearchIO` | **142 / 144** | [Bio.SearchIO.md](../../docs/parity/Bio.SearchIO.md) |
 
-**453 programs, 31,962 steps** against Biopython 1.88. Fifty-three are written by hand, one for each
-thing the classes do; four hundred are random, because the rules interact.
+**The model: 453 programs, 31,962 steps** (`reference/golden/gen_searchio_model_cases.py`). Each is
+a short program — make these objects, do these things to them — with what Biopython answered after
+every step: a value, or an exception with its message, and any warning. Fifty-three are written by
+hand, one for each thing the classes do; four hundred are random, because the rules interact.
+
+**The functions and the BLAST formats: 4,486 cases** (`reference/golden/gen_searchio_blast_cases.py`).
+The files are made by the generator — random gapped alignments with the coordinates and counts worked
+out from them, for seven BLAST programs — and then spoiled: a line removed, a value replaced, the file
+cut short. 1,366 cases read a file and compare every attribute of every object and what each prints,
+or the exception and what was read before it; 2,998 write, and compare the text to the character,
+including what had been written when a writer gave up. Most of those write results that were read and
+then altered — a frame removed, an e-value set to each side of each threshold BLAST formats at.
 
 Where the claim stops:
 
-- **The seven functions are not ported**: `parse`, `read`, `write`, `convert`, `to_dict`, `index` and
-  `index_db`, and with them every format. They are the seven unticked items.
+- **`index` and `index_db` are not ported.** They are the two unticked items. The second keeps its
+  index in SQLite.
+- **Only the two BLAST formats.** The seventeen others Biopython reads wait their turn.
+- **One number type.** Python writes `7` and `7.0` differently and JavaScript has one number for both.
+  The XML writer writes a whole number as a float where the reader would have made it one (`evalue`,
+  `bitscore`, the statistics); a float set by hand on an attribute that is normally an integer is
+  written as an integer. Integers beyond 2⁵³ lose their last digits.
+- **Text, not files.** Given a path, Biopython turns a `TypeError` raised while reading into a
+  `RuntimeError` about its own file handling. The cases give it an open file, and the port takes text.
+- **Four tabular files Biopython never finishes reading** — commented, with a `# Fields:` line and no
+  rows under it — are recorded as that and not run. The port stops at the end of the file.
 - **`QueryResult.absorb` is not run on a hit the result already holds.** In Biopython that never
   returns: it appends the hit's HSPs to the list it is walking. The port does the same, and neither is tested.
 
@@ -91,6 +155,11 @@ Oddities that are Biopython's and are kept:
   id whose hit the slice does not hold.
 - Replacing a fragment in an HSP with one for another hit raises `AttributeError`, not `ValueError`:
   the message it means to give refers to an attribute an HSP does not have.
+- A hit with no HSPs in a BLAST XML file is dropped, and a blank line in a tabular file ends it.
+- Writing XML from no query results at all throws `StopIteration`, which is what Biopython lets out.
+- The XML writer, told not to use BLAST's own hit ids, joins a hit's description to its alternative
+  ids with nothing between.
+- The tabular writer given `fields` as a string takes it a character at a time. The reader splits it.
 
 ## Install
 

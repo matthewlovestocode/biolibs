@@ -1,12 +1,12 @@
 ## Bio.SearchIO
 
-- [ ] `convert(in_file, in_format, out_file, out_format, in_kwargs=None, out_kwargs=None)`
+- [x] `convert(in_file, in_format, out_file, out_format, in_kwargs=None, out_kwargs=None)`
 - [ ] `index(filename, format=None, key_function=None, **kwargs)`
 - [ ] `index_db(index_filename, filenames=None, format=None, key_function=None, **kwargs)`
-- [ ] `parse(handle, format=None, **kwargs)`
-- [ ] `read(handle, format=None, **kwargs)`
-- [ ] `to_dict(qresults, key_function=None)`
-- [ ] `write(qresults, handle, format=None, **kwargs)`
+- [x] `parse(handle, format=None, **kwargs)`
+- [x] `read(handle, format=None, **kwargs)`
+- [x] `to_dict(qresults, key_function=None)`
+- [x] `write(qresults, handle, format=None, **kwargs)`
 
 ### Bio.SearchIO.QueryResult
 

@@ -480,16 +480,35 @@ export class Scanner {
     this.events.push({ kind: "pi", target, data: data.replace(/^[ \t\r\n]+/, ""), end: this.off[this.i]!, begin: this.off[start]! });
   }
 
-  /** Skip a DOCTYPE declaration (positioned after `<!DOCTYPE`), including any internal subset. */
-  private doctype(): void {
+  /**
+   * Skip a DOCTYPE declaration (positioned after `<!DOCTYPE`), including any internal subset.
+   *
+   * Skipping is not parsing, but outside the internal subset the declaration is short enough to follow: a name,
+   * then `SYSTEM` or `PUBLIC` and their literals. When `strict`, a word out of place there is the syntax error
+   * expat makes of it, and input that ends there ends the way expat says it does — in a literal an unclosed token,
+   * anywhere else a document with no element. A reader that parses the declaration itself asks for neither.
+   */
+  private doctype(strict = false): void {
     let depth = 0;
+    // What a name outside the subset would be: 0 the document type's, 1 SYSTEM or PUBLIC, after that a mistake.
+    let stage = 0;
     for (;;) {
-      if (this.i >= this.s.length) return this.eof();
+      if (this.i >= this.s.length) return this.eof(strict && depth === 0 ? "no element found" : "unclosed token");
+      if (strict && depth === 0 && isNameStart(this.s[this.i]!)) {
+        const start = this.i;
+        while (this.i < this.s.length && isNameChar(this.s[this.i]!)) this.i++;
+        const word = this.s.slice(start, this.i);
+        if (stage === 1 ? word !== "SYSTEM" && word !== "PUBLIC" : stage > 1) return this.fail("syntax error", start);
+        stage++;
+        continue;
+      }
       const c = this.s[this.i++]!;
       if (c === "[") depth++;
       else if (c === "]") depth--;
-      else if (c === '"' || c === "'") this.skipPast(c);
-      else if (c === ">" && depth <= 0) return;
+      else if (c === '"' || c === "'") {
+        if (strict && depth === 0 && this.s.indexOf(c, this.i) < 0) return this.fail("unclosed token", this.i - 1, true);
+        this.skipPast(c);
+      } else if (c === ">" && depth <= 0) return;
     }
   }
 
@@ -602,7 +621,7 @@ export class Scanner {
       // doctype, which is allowed there and has its own checks.
       if (!seenRoot && this.startsWith("<!DOCTYPE")) {
         if (this.prolog) yield* this.reportDoctype();
-        else { this.i += 9; this.doctype(); }
+        else { this.i += 9; this.doctype(true); }
         continue;
       }
       // A name, a literal or a lone bracket that runs up to the end of the input may yet turn out to be the

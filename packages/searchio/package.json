@@ -7,7 +7,8 @@
     "@biolibs/seq": "^1.0.0",
     "@biolibs/seqrecord": "^1.0.0",
     "@biolibs/seqfeature": "^1.0.0",
-    "@biolibs/align": "^1.0.0"
+    "@biolibs/align": "^1.0.0",
+    "@biolibs/seqio": "^1.2.1"
   },
   "description": "Sequence search results in one model, verified against Biopython: QueryResult, Hit, HSP and HSPFragment, and readers and writers for the tools that produce them (Bio.SearchIO)",
   "engines": {

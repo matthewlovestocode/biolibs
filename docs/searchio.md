@@ -1,12 +1,13 @@
 # `@biolibs/searchio`
 
-A TypeScript port of Biopython's `Bio.SearchIO`, in stages. **The object model is ported**: `QueryResult`,
-`Hit`, `HSP` and `HSPFragment`, **137 of 144 items** at parity ([checklist](parity/Bio.SearchIO.md)), verified
-against Biopython 1.88 by **453 recorded programs of 31,962 steps**. The seven functions — `parse`, `read`,
-`write`, `convert`, `to_dict`, `index`, `index_db` — and the nineteen formats behind them are not ported yet.
+A TypeScript port of Biopython's `Bio.SearchIO`, in stages: **142 of 144 items** at parity
+([checklist](parity/Bio.SearchIO.md)), verified against Biopython 1.88. The object model — `QueryResult`, `Hit`,
+`HSP`, `HSPFragment` — by **453 recorded programs of 31,962 steps**; `parse`, `read`, `write`, `convert` and
+`to_dict`, over BLAST's tabular and XML formats, by **4,486 recorded cases**. `index` and `index_db` are not
+ported, nor are the seventeen formats of the other tools.
 
-See [the package README](../packages/searchio/README.md) for the model, the mapping from Python, and where the
-claim stops.
+See [the package README](../packages/searchio/README.md) for the model, the functions, the mapping from Python,
+and where the claim stops.
 
 ## How the model is put together
 
@@ -35,6 +36,28 @@ than an error, and that `QueryResult.absorb` can fail to return.
 
 Golden cases: `packages/searchio/test/golden/model.json`, built by `reference/golden/gen_searchio_model_cases.py`.
 
+## How the formats are put together
+
+- **Tables.** Both BLAST readers are driven by Biopython's tables — this column or element is that attribute,
+  of that type — and so are the port's, with Biopython's names. `io/attrs.ts` is where a Python name
+  (`bitscore_raw`) becomes the property the port spells in camel case (`bitscoreRaw`), and where an absent
+  attribute becomes the `AttributeError` the writers are written around.
+- **Text in, text out.** A reader takes a file's contents; `TextHandle` gives it `readline` with Python's
+  universal newlines. A writer takes anything with `write(text)`.
+- **The XML reader** runs on `@biolibs/seqio`'s `PullParser`, fed sixteen kibibytes at a time as
+  `ElementTree.iterparse` feeds expat, so a file that goes wrong half way yields the query results before the
+  fault and then the fault.
+- **The XML writer** is Biopython's small indenting generator, written out; it does not go through a general
+  XML writer because BLAST's layout is the point.
+- **Format names.** `parse` and `write` know all of Biopython's format names, so an unknown one gets
+  Biopython's message with Biopython's list; a known one that is not ported is a `NotImplementedError`.
+
+Measuring the formats found one thing outside this package: `@biolibs/seqio`'s XML scanner, where it skips a
+document type declaration it has no use for, said of a declaration cut short only that a token was unclosed.
+Expat says three different things depending on where the cut falls, and the scanner now says them.
+
+Golden cases: `packages/searchio/test/golden/blast.json`, built by `reference/golden/gen_searchio_blast_cases.py`.
+
 ## Source layout
 
 ```
@@ -45,4 +68,14 @@ packages/searchio/src/
     hsp.ts        HSP
     fragment.ts   HSPFragment, BaseHSP
     base.ts       BaseSearchObject, getattrStr, sliceList, sortedBy, deepCopy
+  io/
+    api.ts        parse, read, write, convert, toDict
+    handle.ts     TextHandle, TextSink
+    attrs.ts      camel, getAttr, setAttr, hasAttr
+    errors.ts     StopIteration
+  blast/
+    tab.ts          BlastTabParser, BlastTabWriter
+    xml-maps.ts     the element tables
+    xml-parser.ts   BlastXmlParser
+    xml-writer.ts   BlastXmlWriter
 ```

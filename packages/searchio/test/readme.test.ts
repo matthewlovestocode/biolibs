@@ -22,3 +22,26 @@ describe("README: the model", () => {
     expect(fragment.query?.id).toBe("renamed");
   });
 });
+
+describe("README: reading and writing", () => {
+  it("reads tabular BLAST output, files it by query, and writes it back", async () => {
+    const { TextSink, convert, parse, read, toDict, write } = await import("@biolibs/searchio");
+    const tab = "q1\th1\t95.00\t20\t1\t0\t1\t20\t101\t120\t1e-05\t38.2\n" + "q2\th1\t100.00\t12\t0\t0\t5\t16\t30\t19\t0.002\t24.3\n";
+    const seen = [...parse(tab, "blast-tab")].map((qresult) => [qresult.id, qresult.get(0).get(0).evalue]);
+    expect(seen).toEqual([["q1", 1e-5], ["q2", 0.002]]);
+    const byId = toDict(parse(tab, "blast-tab"));
+    expect(byId.get("q2")!.get(0).get(0).hitStrand).toBe(-1);
+    const out = new TextSink();
+    expect(write(byId.get("q1")!, out, "blast-tab", { comments: true })).toEqual([1, 1, 1, 1]);
+    expect(out.getvalue().startsWith("# <UNKNOWN PROGRAM> ")).toBe(true);
+    expect(out.getvalue()).toContain("\n# Query: q1 <unknown description>\n");
+    expect(() => read(tab, "blast-tab")).toThrow("More than one query result found in handle");
+    expect(() => [...parse(tab, "hmmer3-text")]).toThrow("not ported");
+    expect(() => [...parse(tab, "nope")]).toThrow("Unknown format 'nope'");
+    // Tabular output has less in it than XML needs: the writer says what it could not find.
+    expect(() => convert(tab, "blast-tab", new TextSink(), "blast-xml")).toThrow("blast_id");
+    const plain = new TextSink();
+    expect(convert(tab, "blast-tab", plain, "blast-tab")).toEqual([2, 2, 2, 2]);
+    expect(plain.getvalue()).toBe(tab);
+  });
+});
