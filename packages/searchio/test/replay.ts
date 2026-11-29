@@ -7,8 +7,8 @@
  * character, including what had been written when a writer gave up.
  */
 import { readFileSync } from "node:fs";
-import { captureWarnings } from "@biolibs/core";
-import { type HSP, type HSPFragment, type Hit, type QueryResult, TextSink, camel, convert, parse, read, setAttr, toDict, write, type ParseOptions, type WriteOptions } from "@biolibs/searchio";
+import { captureWarnings, sha1 } from "@biolibs/core";
+import { type HSP, type HSPFragment, type Hit, type QueryResult, TextSink, camel, convert, index, parse, read, setAttr, toDict, write, type IndexOptions, type ParseOptions, type WriteOptions } from "@biolibs/searchio";
 import { SeqRecord } from "@biolibs/seqrecord";
 import { describe, expect, it } from "vitest";
 
@@ -136,6 +136,7 @@ function alter(qresults: QueryResult[], edits: [string, number[], string, Json][
 }
 
 const KEYS: { [name: string]: (q: QueryResult) => unknown } = { upper: (q) => (q.id as string).toUpperCase(), same: () => "same", len: (q) => q.length, desc: (q) => q.description };
+const INDEX_KEYS: { [name: string]: (key: string) => string } = { upper: (k) => k.toUpperCase(), same: () => "same", first: (k) => k.split("|")[0]! };
 const cases = (kind: string) => golden.cases.map((c, n) => [n, c] as const).filter(([, c]) => c.kind === kind);
 /** A file as text or as bytes, turn about: the readers take either. */
 const given = (text: string, n: number): string | Uint8Array => (n % 2 === 0 ? text : new TextEncoder().encode(text));
@@ -206,6 +207,47 @@ export function replay(name: string, title: string): Golden {
         const got = outcome(() => convert(given(textOf(c.src), n), c.in as string, sink, c.fmt, options(c.in_opts as { [k: string]: Json }), options(c.opts)));
         expect({ counts: got.value, exc: got.exc }, `case ${n}`).toEqual({ counts: c.counts, exc: normal(c.exc as Exc | undefined) });
         expect(sink.getvalue(), `case ${n}`).toBe(golden.texts[c.written as number]);
+      }
+    });
+    it("index", () => {
+      golden = loaded;
+      const hex = (bytes: Uint8Array): string => Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+      for (const [n, c] of cases("index")) {
+        if (c.hang === true) continue;
+        const keyFunction = c.key === null ? null : INDEX_KEYS[c.key as string]!;
+        const got = outcome(() => {
+          const idx = index(textOf(c.src), c.fmt, { ...(options(c.opts) as IndexOptions), keyFunction, name: "FILE" });
+          const entries = [...idx.keys()].map((k) => {
+            const entry: { [name: string]: Json } = {};
+            try {
+              const raw = idx.getRaw(k);
+              entry.raw = [raw.length, hex(sha1(raw))];
+            } catch (e) {
+              entry.raw_exc = normal(excOf(e));
+            }
+            try {
+              const qresult = idx.get(k);
+              entry.get = [String(qresult), Array.from(qresult, (hit) => [hit.id, hit.length])];
+              entry.again = idx.get(k) === qresult;
+            } catch (e) {
+              entry.get_exc = normal(excOf(e));
+            }
+            return entry;
+          });
+          let missing: Json;
+          try {
+            idx.get("no such key");
+          } catch (e) {
+            missing = normal(excOf(e));
+          }
+          return { repr: idx.repr(), str: String(idx), len: idx.size, keys: [...idx.keys()], entries, missing, has: idx.has("no such key") };
+        });
+        const out = c.out as { entries: { [name: string]: Json }[]; missing?: Exc } | undefined;
+        const wanted = out === undefined ? undefined : {
+          ...out, missing: normal(out.missing),
+          entries: out.entries.map((e) => ({ ...e, ...(e.raw_exc !== undefined ? { raw_exc: normal(e.raw_exc as Exc) } : {}), ...(e.get_exc !== undefined ? { get_exc: normal(e.get_exc as Exc) } : {}) })),
+        };
+        expect({ out: got.value, exc: got.exc }, `case ${n}: ${c.fmt} ${JSON.stringify(c.src).slice(0, 60)} ${JSON.stringify(c.opts)} ${String(c.key)}`).toEqual({ out: wanted, exc: normal(c.exc as Exc | undefined) });
       }
     });
   });

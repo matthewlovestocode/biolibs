@@ -18,7 +18,7 @@ How a case is run and what is recorded of it is in searchio_cases.py, which ever
 """
 import io, os, random
 from Bio import SearchIO
-from searchio_cases import cases, convert_case, exc, finish, on_disk, parse_case, read_case, todict_case, write_case
+from searchio_cases import cases, convert_case, exc, finish, index_case, index_suite, on_disk, parse_case, read_case, todict_case, write_case
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "packages", "searchio", "test", "golden", "blast.json")
 rng = random.Random(20261128)
@@ -413,5 +413,23 @@ for doc, fmt, opts in edit_docs:
             write_case(doc, fmt, opts, out_fmt, out_opts, edits=chosen)
         except (AttributeError, KeyError):
             pass                                     # edits that cannot follow each other: the same thing deleted twice
+
+# ---------------------------------------------------------------------------------------------- index
+# SearchIO.index: where each query's results are in a file, and what is read from there when a query is asked for.
+for n, doc in enumerate(xml_docs):
+    index_suite(doc, "blast-xml", RAW[n % 4] if n < 8 else {}, spoiled=n in (0, 3))
+for n, (doc, opts, fields) in enumerate(tab_docs):
+    index_suite(doc, "blast-tab", opts, spoiled=n in (0, 1))
+for fields in ("qseqid sseqid", "sseqid qseqid", ["sseqid", "qacc"], ["sseqid", "qaccver", "evalue"], ["sseqid"], "", ["qseqid"]):
+    index_case(std_plus, "blast-tab", {"fields": fields})
+index_case(commented[0][:-2] + [""], "blast-tab", {"comments": True})          # no line to say the search is over
+index_case(commented[0], "blast-tab", {})
+index_case(plain[0], "blast-tab", {"comments": True})
+for text in ([""], ["\n"], ["q\th\t1\t1\t0\t0\t1\t1\t1\t1\t1\t1"], ["q\th\t1\t1\t0\t0\t1\t1\t1\t1\t1\t1\r", "q2\th\t1\t1\t0\t0\t1\t1\t1\t1\t1\t1\r", ""]):
+    index_case(text, "blast-tab")
+    index_case(text, "blast-tab", {"comments": True})
+    index_case(text, "blast-xml")
+for fmt in (None, 5, "BLAST-XML", "nope", "hhsuite2-text", "interproscan-xml", "blast-text"):
+    index_case(plain[0], fmt)
 
 finish(OUT)

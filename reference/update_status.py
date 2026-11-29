@@ -768,7 +768,8 @@ for cls, ms in inv["Bio.Blast"]["classes"].items():
 
 # Bio.SearchIO: a member of one of the four model classes is done when a step of the model's programs exercised
 # it on an object of that class, which the generator records. A function is done when the cases for the formats
-# call it: parse, read, write, convert and to_dict are, over BLAST's two formats. index and index_db are not ported.
+# call it: parse, read, write, convert, to_dict and index are. index_db keeps its index in a SQLite file, and there
+# is no file system here: it is marked as Bio.SeqIO.index_db is.
 searchio = json.load(open(f"{here}/../packages/searchio/test/golden/model.json"))
 used = set(searchio["used"])
 for cls, ms in inv["Bio.SearchIO"]["classes"].items():
@@ -777,6 +778,7 @@ for cls, ms in inv["Bio.SearchIO"]["classes"].items():
 searchio_called = set(json.load(open(f"{here}/../packages/searchio/test/golden/blast.json"))["used"])
 for f in inv["Bio.SearchIO"]["functions"]:
     if f in searchio_called: mark(f"Bio.SearchIO.{f}")
+mark("Bio.SearchIO.index_db", "na")
 
 # Bio.PDB.PDBList: a method is done when the golden cases call it, with the network replaced so that
 # what is recorded is the address it asks for, what it prints and what it would have left on disk.

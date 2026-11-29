@@ -1,22 +1,23 @@
 # `@biolibs/searchio`
 
-A TypeScript port of Biopython's `Bio.SearchIO`: **142 of 144 items** at parity
+A TypeScript port of Biopython's `Bio.SearchIO`: **all 143 items** at parity
 ([checklist](parity/Bio.SearchIO.md)), verified against Biopython 1.88. The object model — `QueryResult`, `Hit`,
-`HSP`, `HSPFragment` — by **453 recorded programs of 31,962 steps**; `parse`, `read`, `write`, `convert` and
-`to_dict` by **16,383 recorded cases** over every format Biopython reads:
+`HSP`, `HSPFragment` — by **453 recorded programs of 31,962 steps**; `parse`, `read`, `write`, `convert`, `to_dict`
+and `index` by **18,916 recorded cases** over every format Biopython reads:
 
-| Tool | Formats | Cases |
-|---|---|---|
-| BLAST | `blast-tab`, `blast-xml` | 4,486 |
-| BLAT | `blat-psl` | 2,626 |
-| HMMER | `hmmer3-tab`, three `-domtab`s, `hmmer3-text`, `hmmer2-text` | 3,449 |
-| Exonerate | `exonerate-text`, `-vulgar`, `-cigar` | 2,398 |
-| FASTA | `fasta-m10` | 1,136 |
-| Infernal | `infernal-tab`, `infernal-text` | 1,067 |
-| InterProScan | `interproscan-xml` | 674 |
-| HHsuite | `hhsuite2-text`, `hhsuite3-text` | 547 |
+| Tool | Formats | Cases | of which `index` |
+|---|---|---|---|
+| BLAST | `blast-tab`, `blast-xml` | 4,902 | 416 |
+| BLAT | `blat-psl` | 2,741 | 115 |
+| HMMER | `hmmer3-tab`, three `-domtab`s, `hmmer3-text`, `hmmer2-text` | 4,223 | 774 |
+| Exonerate | `exonerate-text`, `-vulgar`, `-cigar` | 2,872 | 474 |
+| FASTA | `fasta-m10` | 1,622 | 486 |
+| Infernal | `infernal-tab`, `infernal-text` | 1,333 | 266 |
+| InterProScan | `interproscan-xml` | 675 | 1 |
+| HHsuite | `hhsuite2-text`, `hhsuite3-text` | 548 | 1 |
 
-`index` and `index_db` are not ported.
+`index_db` is not ported: it keeps its index in an SQLite file, and nothing here touches a file system. It is
+marked on the checklist as `Bio.SeqIO.index_db` is.
 
 See [the package README](../packages/searchio/README.md) for the model, the functions, the mapping from Python,
 and where the claim stops.
@@ -83,6 +84,24 @@ Golden cases: one file in `packages/searchio/test/golden/` for each tool — `bl
 a case is run and what is recorded of it — is `reference/golden/searchio_cases.py`, and what the tests share is
 `packages/searchio/test/replay.ts`: a new format needs its files made and little else.
 
+## How the index is put together
+
+`index` walks a file once to find where each query's results start, and reads a query's results only when they
+are asked for. Biopython does it with an indexer for each format that reads the file in binary, and so does this:
+
+- **Bytes.** Offsets are byte offsets, and a line ends at a newline and nowhere else. `indexing/bytes.ts` holds
+  the file as text of one character to a byte, so that the indexers are written with ordinary string functions.
+- **A block and a head.** For a table, a query's results are a run of rows. For a report they are a block that
+  the format's reader cannot read alone: the indexer hands back the head of the file with the block under it
+  (HMMER, Infernal, FASTA), or gives the reader the head's values directly (BLAST XML).
+- **What is kept from Biopython, because it is what `index` does there:**
+  the BLAST XML indexer takes the reader's options and does not pass them to the reader of a query's block, so a
+  query read back is read with the defaults; the tabular BLAST indexer, given its columns as a string, looks for
+  the query's column by position in the string; HMMER's table indexers take a comment line after the rows for a
+  row; a commented BLAST file with no closing line loses its last query; and Exonerate's and BLAST's indexers
+  need each alignment and each `<Iteration>` to start on a line of its own.
+- **Seventeen files** Biopython never finishes indexing are an error here, as with the readers.
+
 ## Source layout
 
 ```
@@ -99,6 +118,13 @@ packages/searchio/src/
     attrs.ts      camel, getAttr, setAttr, hasAttr
     errors.ts     StopIteration
     lines.ts      Lines
+  indexing/
+    index.ts      index
+    dict.ts       IndexedSearchFileDict
+    indexer.ts    SearchIndexer
+    tables.ts     the indexers of the table formats
+    reports.ts    the indexers of the report and XML formats
+    bytes.ts      ByteLines
   blast/
     tab.ts          BlastTabParser, BlastTabWriter
     xml-maps.ts     the element tables

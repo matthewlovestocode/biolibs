@@ -11,7 +11,8 @@ import { BaseExonerateParser, END, type Parsed } from "./base.js";
 import { need, strandOf } from "./fragments.js";
 import { groups, takeLine } from "./vulgar.js";
 
-const RE_CIGAR = new RegExp("^cigar:\\s+(\\S+)\\s+(\\d+)\\s+(\\d+)\\s+([+-.])\\s+(\\S+)\\s+(\\d+)\\s+(\\d+)\\s+([+-.])\\s+(\\d+)(\\s+.*)" + END);
+/** The line: `cigar:`, the query's id, start, end and strand, the hit's, the score, and the steps. */
+export const RE_CIGAR = new RegExp("^cigar:\\s+(\\S+)\\s+(\\d+)\\s+(\\d+)\\s+([+-.])\\s+(\\S+)\\s+(\\d+)\\s+(\\d+)\\s+([+-.])\\s+(\\d+)(\\s+.*)" + END);
 
 /**
  * Parser for Exonerate cigar strings: `ExonerateCigarParser`.

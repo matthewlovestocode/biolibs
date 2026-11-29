@@ -16,7 +16,7 @@ How a case is run and what is recorded of it is in searchio_cases.py, which ever
 """
 import os, random
 from Bio import SearchIO
-from searchio_cases import convert_case, finish, on_disk, parse_case, read_case, todict_case, write_case
+from searchio_cases import convert_case, finish, index_case, index_suite, on_disk, parse_case, read_case, todict_case, write_case
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "packages", "searchio", "test", "golden", "blat.json")
 rng = random.Random(20261129)
@@ -184,5 +184,12 @@ for doc, opts, kind in docs[::2]:
             write_case(doc, "blat-psl", opts, "blat-psl", rng.choice(PSL_OUT), edits=chosen)
         except (AttributeError, KeyError):
             pass                                     # edits that cannot follow each other: the same thing deleted twice
+
+# SearchIO.index: where each query's results are in a file, and what is read from there when a query is asked for.
+for n, (doc, opts, kind) in enumerate(docs):
+    index_suite(doc, "blat-psl", opts, spoiled=n in (0, 4))
+    index_case(doc, "blat-psl", {} if opts else {"pslx": True})
+for text in ([""], HEADER + [""], [GOOD], [GOOD, cols(qname="q2"), cols(qname="q"), ""], [GOOD, "short\trow", ""]):
+    index_case(text, "blat-psl")
 
 finish(OUT)

@@ -20,7 +20,7 @@ How a case is run and what is recorded of it is in searchio_cases.py, which ever
 """
 import os, random
 import searchio_cases
-from searchio_cases import convert_case, finish, parse_case, read_case, todict_case, write_case
+from searchio_cases import convert_case, finish, index_case, index_suite, parse_case, read_case, todict_case, write_case
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "packages", "searchio", "test", "golden", "exonerate.json")
 rng = random.Random(20261201)
@@ -279,5 +279,12 @@ for n, (doc, fmt) in enumerate(good):
         write_case(doc, fmt, {}, "blat-psl", edits=[["set", [0], a, v], ["set", [0, 0], a, 10**7]] + [["set", [0, 0, 0], c, 1] for c in
                    ("match_num", "mismatch_num", "match_rep_num", "n_num", "query_gapopen_num", "query_gap_num", "hit_gapopen_num", "hit_gap_num")] + [["set", [0, 0, 0], "_has_hit_strand", True]])
     convert_case(doc, fmt, {}, "blast-tab", {"fields": ["qseqid", "sseqid", "qstart", "qend", "sstart", "send"]})
+
+# SearchIO.index: where each query's results are in a file, and what is read from there when a query is asked for.
+for n, (doc, fmt) in enumerate(good):
+    index_suite(doc, fmt, spoiled=n in (0, 1, 2, 9, 10, 11, 18, 19, 20))
+for text in ([""], [V], [V, ""], [C, ""], [V, V.replace("q 0", "q2 0"), V, ""], ["vulgar: nothing", ""], ["C4 Alignment:", ""], ["C4 Alignment:", "", "Query: q", ""]):
+    for fmt in FORMATS:
+        index_case(text, fmt)
 
 finish(OUT)

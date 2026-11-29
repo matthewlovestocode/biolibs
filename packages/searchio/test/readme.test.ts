@@ -87,3 +87,19 @@ describe("README: Exonerate", () => {
     expect([...parse(line, "exonerate-cigar")]).toEqual([]);
   });
 });
+
+describe("README: access by query", () => {
+  it("indexes a file and reads a query when it is asked for", async () => {
+    const { index } = await import("@biolibs/searchio");
+    const tab = "q1\th1\t95.00\t20\t1\t0\t1\t20\t101\t120\t1e-05\t38.2\n" + "q2\th1\t100.00\t12\t0\t0\t5\t16\t30\t19\t0.002\t24.3\n";
+    const idx = index(tab, "blast-tab");
+    expect([...idx.keys()]).toEqual(["q1", "q2"]);
+    expect(idx.size).toBe(2);
+    expect(idx.get("q2").get(0).get(0).evalue).toBe(0.002);
+    expect(new TextDecoder().decode(idx.getRaw("q2"))).toBe(tab.split("\n")[1] + "\n");
+    expect(idx.has("q9")).toBe(false);
+    expect(idx.repr()).toBe("SearchIO.index('<memory>', 'blast-tab', key_function=None)");
+    expect(() => index(tab, "blast-tab", { keyFunction: () => "same" })).toThrow("Duplicate key 'same'");
+    expect(() => index(tab, "hhsuite2-text")).toThrow("Unknown format 'hhsuite2-text'");
+  });
+});

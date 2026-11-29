@@ -14,7 +14,7 @@ How a case is run and what is recorded of it is in searchio_cases.py, which ever
 """
 import os, random
 import searchio_cases
-from searchio_cases import convert_case, finish, parse_case, read_case, spoil, todict_case, write_case
+from searchio_cases import convert_case, finish, index_case, index_suite, parse_case, read_case, spoil, todict_case, write_case
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "packages", "searchio", "test", "golden", "infernal.json")
 rng = random.Random(20261205)
@@ -227,5 +227,14 @@ for n, doc in enumerate(text_docs):
     for out, opts in OUTS[n % 2::2]:
         write_case(doc, "infernal-text", {}, out, opts)
     convert_case(doc, "infernal-text", {}, "blast-tab", OUTS[1][1])
+
+# SearchIO.index: where each query's results are in a file, and what is read from there when a query is asked for.
+for n, doc in enumerate(tab_docs):
+    index_suite(doc, "infernal-tab", spoiled=n in (0, 1, 2))
+for n, doc in enumerate(text_docs):
+    index_suite(doc, "infernal-text", spoiled=n in (0, 1, 5))
+for text in ([""], H1[:2] + [""], H1, HEAD):
+    for fmt in ("infernal-tab", "infernal-text"):
+        index_case(text, fmt)
 
 finish(OUT)

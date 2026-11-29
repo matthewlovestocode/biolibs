@@ -59,8 +59,18 @@ const WRITERS: { [format: string]: (target: WriteTarget, options: WriteOptions) 
   "phmmer3-domtab": (target) => new Hmmer3DomtabWriter(target, false),
 };
 
-/** `get_processor`: the format's reader or writer, or Biopython's complaint about the format. */
-function getProcessor<T>(format: unknown, known: readonly string[], ported: { [format: string]: T }): T {
+/**
+ * `get_processor`: what a format is read, written or indexed with — or Biopython's complaint about the format.
+ *
+ * @param format - The format asked for. @param known - Biopython's formats for the purpose. @param ported - What each is done with here.
+ * @returns What the format is done with.
+ * @throws ValueError if the format is missing, not in lower case, or not one of the known.
+ * @example
+ * ```ts
+ * getProcessor("blast-tab", ["blast-tab"], { "blast-tab": 1 });   // 1
+ * ```
+ */
+export function getProcessor<T>(format: unknown, known: readonly string[], ported: { [format: string]: T }): T {
   if (typeof format === "string" && known.includes(format)) {
     if (!Object.hasOwn(ported, format)) throw new NotImplementedError(`Format '${format}' is not ported yet`);
     return ported[format]!;

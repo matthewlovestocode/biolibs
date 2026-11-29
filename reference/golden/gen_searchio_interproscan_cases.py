@@ -9,7 +9,7 @@ How a case is run and what is recorded of it is in searchio_cases.py, which ever
 """
 import os, random
 import searchio_cases
-from searchio_cases import convert_case, finish, parse_case, read_case, spoil, todict_case, write_case
+from searchio_cases import convert_case, finish, index_case, parse_case, read_case, spoil, todict_case, write_case
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "packages", "searchio", "test", "golden", "interproscan.json")
 rng = random.Random(20261204)
@@ -100,5 +100,8 @@ for doc in docs:
     for out, opts in OUTS:
         write_case(doc, "interproscan-xml", {}, out, opts)
     convert_case(doc, "interproscan-xml", {}, "blast-tab", OUTS[1][1])
+
+# Neither has an indexer, and SearchIO.index says so.
+index_case(docs[0], "interproscan-xml")
 
 finish(OUT)

@@ -5,7 +5,7 @@ todict_case each run Biopython and append what it did to `cases`; finish() write
 
 A text is stored once and cases point to it; a spoiled file is stored as the file and what was done to it.
 """
-import io, json, os, signal, tempfile, warnings
+import hashlib, io, json, os, signal, tempfile, warnings
 import Bio
 from Bio import SearchIO
 from Bio.SeqRecord import SeqRecord
@@ -238,6 +238,61 @@ def spoil(rng, doc, fmts, words, subs=80, cuts=15, opts=None):
         i = rng.randrange(len(doc) - 1)
         for fmt in fmts:
             parse_case(doc, fmt, opts, edit=("cut", i, rng.randrange(len(doc[i]) + 1)), light=True)
+
+INDEX_KEYS = {"upper": lambda k: k.upper(), "same": lambda k: "same", "first": lambda k: k.split("|")[0]}
+def index_case(lines, fmt, opts=None, key=None, edit=None):
+    """What SearchIO.index makes of a file: its keys, and for each the bytes it would read and what it reads from them."""
+    import re
+    USED.add("index")
+    src, text = source(lines, edit)
+    case = {"kind": "index", "fmt": fmt, "src": src, "opts": opts or {}, "key": key}
+    path = os.path.join(TMP, "indexed")
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        f.write(text)
+    def run():
+        try:
+            idx = SearchIO.index(path, fmt, key_function=INDEX_KEYS[key] if key else None, **(opts or {}))
+        except Exception as e:
+            case["exc"] = exc(e)
+            return
+        try:
+            out = {"repr": re.sub("<function <lambda> at 0x[0-9a-f]+>", "<function>", repr(idx)).replace(repr(path), "'FILE'"), "str": str(idx), "len": len(idx), "keys": list(idx), "entries": []}
+            for k in idx:
+                entry = {}
+                try:
+                    raw = idx.get_raw(k)
+                    entry["raw"] = [len(raw), hashlib.sha1(raw).hexdigest()]      # the bytes, by their length and digest
+                except Exception as e:
+                    entry["raw_exc"] = exc(e)
+                try:
+                    qresult = idx[k]
+                    entry["get"] = [str(qresult), [[hit.id, len(hit)] for hit in qresult]]   # what it is and what it holds: the readers' cases have the rest
+                    entry["again"] = idx[k] is qresult
+                except Exception as e:
+                    entry["get_exc"] = exc(e)
+                out["entries"].append(entry)
+            try:
+                idx["no such key"]
+            except Exception as e:
+                out["missing"] = exc(e)
+            out["has"] = "no such key" in idx
+            case["out"] = out
+        finally:
+            idx.close()
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        patiently(case, run)
+    cases.append(case)
+    return "out" in case
+
+def index_suite(doc, fmt, opts=None, spoiled=True):
+    """A file indexed as it is, keyed three other ways, and with each of its lines gone in turn."""
+    index_case(doc, fmt, opts)
+    for key in INDEX_KEYS:
+        index_case(doc, fmt, opts, key)
+    if spoiled:
+        for i in range(len(doc) - 1):
+            index_case(doc, fmt, opts, edit=("del", i, None))
 
 def finish(out):
     """Write the golden file, and say what is in it."""

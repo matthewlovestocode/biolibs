@@ -8,8 +8,9 @@ regions that matched. `Bio.SearchIO` reads them all into four classes, so that c
 tool's output works on another's.
 
 The four classes are here, and so are `parse`, `read`, `write`, `convert` and `toDict` over every
-format Biopython reads: eighteen formats under nineteen names, seven of them written as well. Indexing
-(`index`, `index_db`) is not ported.
+format Biopython reads: eighteen formats under nineteen names, seven of them written as well — and
+`index`, for a file too big to want all of at once. `index_db`, which keeps its index in an SQLite
+file, is not ported.
 
 ## Reading and writing
 
@@ -138,6 +139,24 @@ qresult.toString();                      // what Python's print() gives
 - **Whatever the tool said.** A reader attaches what its format has — `evalue`, `bitscore`, `seqLen` —
   as plain properties, and they are carried along when an object is sliced, filtered or sorted.
 
+## Access by query
+
+```ts
+import { index } from "@biolibs/searchio";
+
+const idx = index(tab, "blast-tab");      // walks the file once; reads nothing into objects
+[...idx.keys()];                          // ["q1", "q2"]
+idx.size;                                 // 2
+idx.get("q2").get(0).get(0).evalue;       // 0.002: that query's results, read now
+idx.getRaw("q2");                         // its bytes, as they are in the file
+idx.has("q9");                            // false
+```
+
+`index` takes a file's contents — bytes, or text, which is encoded as UTF-8 so that offsets are byte
+offsets — and returns something to ask for a query by key. `keyFunction` turns a query's id into
+the key to file it under; two queries with one key are a `ValueError`. Fifteen of the format names can
+be indexed, the ones Biopython can: all but HHsuite's and InterProScan's.
+
 ## From Python
 
 Names are the same, in camel case. What Python does with brackets and built-ins is done with methods.
@@ -156,6 +175,8 @@ Names are the same, in camel case. What Python does with brackets and built-ins 
 | `SearchIO.parse(handle, "blast-tab", comments=True)` | `parse(text, "blast-tab", { comments: true })` |
 | `SearchIO.write(qresults, handle, "blast-xml", use_raw_hit_ids=False)` | `write(qresults, sink, "blast-xml", { useRawHitIds: false })` |
 | `SearchIO.to_dict(qresults, key_function=f)` | `toDict(qresults, f)`, a `Map` |
+| `SearchIO.index("out.tab", "blast-tab", key_function=f)` | `index(contents, "blast-tab", { keyFunction: f })` |
+| `idx["q1"]`, `"q1" in idx`, `len(idx)`, `idx.get_raw("q1")` | `idx.get("q1")`, `idx.has("q1")`, `idx.size`, `idx.getRaw("q1")` |
 
 ## What is verified
 
@@ -163,7 +184,7 @@ Two generators run the real Biopython and record what it did; the tests replay b
 
 | Upstream module | Items at parity | Checklist |
 |---|---|---|
-| `Bio.SearchIO` | **142 / 144** | [Bio.SearchIO.md](../../docs/parity/Bio.SearchIO.md) |
+| `Bio.SearchIO` | **143 / 143** | [Bio.SearchIO.md](../../docs/parity/Bio.SearchIO.md) |
 
 **The model: 453 programs, 31,962 steps** (`reference/golden/gen_searchio_model_cases.py`). Each is
 a short program — make these objects, do these things to them — with what Biopython answered after
@@ -198,6 +219,10 @@ whole and in parts. 1,966 cases read.
 **FASTA, HHsuite and InterProScan: 1,136, 547 and 674 cases** (`gen_searchio_fasta_cases.py`,
 `gen_searchio_hhsuite_cases.py`, `gen_searchio_interproscan_cases.py`), made and spoiled the same way.
 
+**`index`: 2,533 cases**, recorded by the same generators: each format's files indexed as they are,
+keyed three other ways, and with each line gone in turn — the keys, the bytes each key stands for (by
+length and digest), and what is read from them.
+
 **Infernal: 1,067 cases** (`gen_searchio_infernal_cases.py`): one random search as the table in each
 of its three layouts — read by its header, and told each layout rightly and wrongly — and as the
 report of `cmscan` and `cmsearch`, with alignments in one screenful or several, whole or with
@@ -205,8 +230,12 @@ stretches left out, and without alignments at all.
 
 Where the claim stops:
 
-- **`index` and `index_db` are not ported.** They are the two unticked items. The second keeps its
-  index in SQLite.
+- **`index_db` is not ported.** It keeps its index in an SQLite file, and nothing here touches a file
+  system; the checklist marks it as it marks `Bio.SeqIO.index_db`. Nor does `index` read BGZF-compressed
+  files, as Biopython's can.
+- **A query read back from an index is read from text with its line ends made plain**, where Biopython
+  reads the bytes as they are. Only a file with carriage returns could show the difference, and the
+  cases with them do not.
 - **One number type.** Python writes `7` and `7.0` differently and JavaScript has one number for both.
   The XML writer writes a whole number as a float where the reader would have made it one (`evalue`,
   `bitscore`, the statistics); a float set by hand on an attribute that is normally an integer is

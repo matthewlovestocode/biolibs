@@ -19,7 +19,7 @@ How a case is run and what is recorded of it is in searchio_cases.py, which ever
 import os, random
 from Bio import SearchIO
 import searchio_cases
-from searchio_cases import convert_case, finish, on_disk, parse_case, read_case, todict_case, write_case
+from searchio_cases import convert_case, finish, index_case, index_suite, on_disk, parse_case, read_case, todict_case, write_case
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "packages", "searchio", "test", "golden", "hmmer.json")
 rng = random.Random(20261130)
@@ -388,5 +388,16 @@ for doc, fmt in [(tab_docs[0], "hmmer3-tab"), (tab_docs[2], "hmmer3-tab"), dom_d
             write_case(doc, fmt, {}, rng.choice(WRITERS), edits=chosen)
         except (AttributeError, KeyError):
             pass                                     # edits that cannot follow each other: the same thing deleted twice
+
+# SearchIO.index: where each query's results are in a file, and what is read from there when a query is asked for.
+for n, doc in enumerate(tab_docs):
+    index_suite(doc, "hmmer3-tab", spoiled=n == 1)
+for n, (doc, fmt) in enumerate(dom_docs):
+    index_suite(doc, fmt, spoiled=n in (0, 4))
+for n, (doc, fmt) in enumerate(text_docs):
+    index_suite(doc, fmt, spoiled=n in (0, 3, 10, 11, 14))
+for text in ([""], ["#"], [ROW], [ROW, ROW.replace("seq1", "seq2"), ROW, ""]):
+    for fmt in ("hmmer3-tab", "hmmscan3-domtab", "hmmer3-text", "hmmer2-text"):
+        index_case(text, fmt)
 
 finish(OUT)

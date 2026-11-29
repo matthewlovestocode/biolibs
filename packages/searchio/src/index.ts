@@ -18,7 +18,9 @@
  * - `interproscan/`: InterProScan's XML (`interproscan-xml`)
  * - `hmmer/`: HMMER 3's tables and report, and HMMER 2's report (`hmmer3-tab`, the three `-domtab`s, `hmmer3-text`, `hmmer2-text`)
  *
- * Every format Biopython reads is here. Indexing (`index`, `index_db`) is not.
+ * - `indexing/`: `index`, and each format's indexer
+ *
+ * Every format Biopython reads is here. `index_db`, which keeps its index in an SQLite file, is not.
  *
  * @example
  * ```ts
@@ -39,3 +41,4 @@ export * from "./fasta/index.js";
 export * from "./hhsuite/index.js";
 export * from "./interproscan/index.js";
 export * from "./infernal/index.js";
+export * from "./indexing/index.js";

@@ -2718,6 +2718,8 @@
  "Bio.SearchIO.QueryResult.pop": "done",
  "Bio.SearchIO.QueryResult.sort": "done",
  "Bio.SearchIO.convert": "done",
+ "Bio.SearchIO.index": "done",
+ "Bio.SearchIO.index_db": "na",
  "Bio.SearchIO.parse": "done",
  "Bio.SearchIO.read": "done",
  "Bio.SearchIO.to_dict": "done",
