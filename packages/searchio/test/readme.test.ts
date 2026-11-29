@@ -36,7 +36,7 @@ describe("README: reading and writing", () => {
     expect(out.getvalue().startsWith("# <UNKNOWN PROGRAM> ")).toBe(true);
     expect(out.getvalue()).toContain("\n# Query: q1 <unknown description>\n");
     expect(() => read(tab, "blast-tab")).toThrow("More than one query result found in handle");
-    expect(() => [...parse(tab, "exonerate-text")]).toThrow("not ported");
+    expect(() => [...parse(tab, "infernal-text")]).toThrow("not ported");
     expect(() => [...parse(tab, "nope")]).toThrow("Unknown format 'nope'");
     // Tabular output has less in it than XML needs: the writer says what it could not find.
     expect(() => convert(tab, "blast-tab", new TextSink(), "blast-xml")).toThrow("blast_id");
@@ -72,5 +72,19 @@ describe("README: HMMER", () => {
     expect([scan.hitStart, scan.hitEnd, scan.queryStart, scan.queryEnd]).toEqual([0, 107, 6, 112]);
     expect([search.hitStart, search.hitEnd, search.queryStart, search.queryEnd]).toEqual([6, 112, 0, 107]);
     expect(() => [...parse("Query:  q  [L=5]\n", "hmmer3-text")]).toThrow("Unexpected end of file");
+  });
+});
+
+describe("README: Exonerate", () => {
+  it("reads an alignment across an intron as an HSP of two fragments", async () => {
+    const { parse } = await import("@biolibs/searchio");
+    const line = "vulgar: est1 0 9 + chr1 100 159 + 45 M 3 3 5 0 2 I 0 46 3 0 2 M 6 6\n";
+    const hsp = [...parse(line, "exonerate-vulgar")][0]!.get(0).get(0);
+    expect(hsp.length).toBe(2);
+    expect(hsp.queryRangeAll).toEqual([[0, 3], [3, 9]]);
+    expect(hsp.hitRangeAll).toEqual([[100, 103], [153, 159]]);
+    expect(hsp.hitInterRanges).toEqual([[103, 153]]);
+    expect(hsp.vulgarComp).toBe(" M 3 3 5 0 2 I 0 46 3 0 2 M 6 6");
+    expect([...parse(line, "exonerate-cigar")]).toEqual([]);
   });
 });

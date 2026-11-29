@@ -167,6 +167,7 @@ export function replay(name: string, title: string): Golden {
     it("read", () => {
       golden = loaded;
       for (const [n, c] of cases("read")) {
+        if (c.hang === true) continue;
         const got = outcome(() => dump(read(given(textOf(c.src), n), c.fmt, options(c.opts)), true));
         expect({ out: got.value, exc: got.exc }, `case ${n}`).toEqual({ out: c.out, exc: normal(c.exc as Exc | undefined) });
       }
@@ -175,6 +176,7 @@ export function replay(name: string, title: string): Golden {
     it("toDict", () => {
       golden = loaded;
       for (const [n, c] of cases("todict")) {
+        if (c.hang === true) continue;
         const key = c.key === null ? null : KEYS[c.key as string]!;
         const got = outcome(() => Array.from(toDict(parse(textOf(c.src), c.fmt, options(c.opts)), key), ([k, v]) => [k, String(v)]));
         expect({ out: got.value, exc: got.exc }, `case ${n}`).toEqual({ out: dec(c.out), exc: normal(c.exc as Exc | undefined) });
@@ -184,6 +186,7 @@ export function replay(name: string, title: string): Golden {
     it("write", () => {
       golden = loaded;
       for (const [n, c] of cases("write")) {
+        if (c.hang === true) continue;
         let qresults = captureWarnings(() => [...parse(textOf(c.src), c.in as string, options(c.in_opts as { [k: string]: Json }))]).result!;
         if (c.take !== null) qresults = qresults.slice(0, c.take as number);
         alter(qresults, c.edits as [string, number[], string, Json][]);
@@ -198,6 +201,7 @@ export function replay(name: string, title: string): Golden {
     it("convert", () => {
       golden = loaded;
       for (const [n, c] of cases("convert")) {
+        if (c.hang === true) continue;
         const sink = new TextSink();
         const got = outcome(() => convert(given(textOf(c.src), n), c.in as string, sink, c.fmt, options(c.in_opts as { [k: string]: Json }), options(c.opts)));
         expect({ counts: got.value, exc: got.exc }, `case ${n}`).toEqual({ counts: c.counts, exc: normal(c.exc as Exc | undefined) });

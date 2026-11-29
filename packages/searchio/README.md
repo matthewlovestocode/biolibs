@@ -8,8 +8,8 @@ regions that matched. `Bio.SearchIO` reads them all into four classes, so that c
 tool's output works on another's.
 
 **The port is in stages.** The four classes are here, and so are `parse`, `read`, `write`, `convert`
-and `toDict` over nine of Biopython's nineteen formats: BLAST's tabular and XML output, BLAT's PSL,
-and HMMER's tables and reports. The other tools' formats are not ported yet, and neither is indexing.
+and `toDict` over twelve of Biopython's nineteen formats: BLAST's tabular and XML output, BLAT's PSL,
+HMMER's tables and reports, and Exonerate's alignments. The other tools' formats are not ported yet, and neither is indexing.
 
 ## Reading and writing
 
@@ -47,6 +47,8 @@ A file is given as its contents — a string or bytes — and written to anythin
 | `hmmscan3-domtab`, `hmmsearch3-domtab`, `phmmer3-domtab` (`--domtblout`) | yes | yes | |
 | `hmmer3-text` (what `hmmscan`, `hmmsearch` and `phmmer` print) | yes | | |
 | `hmmer2-text` (what HMMER 2's `hmmpfam` and `hmmsearch` print) | yes | | |
+| `exonerate-text` (the alignments Exonerate prints) | yes | | |
+| `exonerate-vulgar`, `exonerate-cigar` (its `vulgar:` and `cigar:` lines) | yes | | |
 
 - **`fields`** are BLAST's own column names, as a list or as the space-separated string BLAST takes,
   `std` included. A commented file names its own columns; a plain one is assumed to have the default twelve.
@@ -63,9 +65,17 @@ A file is given as its contents — a string or bytes — and written to anythin
   hit's. The table of hits has no coordinates at all: each hit gets one HSP, for its best domain's scores.
   Only the reports have the alignments, with HMMER's annotation lines in `fragment.alnAnnotation`
   (`similarity`, `PP`, `CS`).
+- **Exonerate aligns across introns.** An alignment is one HSP with a fragment for each exon, and for
+  each stretch between frameshifts; `hsp.hitInterRanges` are the introns. All three formats can be in
+  one file, as Exonerate writes them when asked, and each reader takes its own lines. The text reader
+  has the sequences: where a protein is aligned to DNA, Exonerate prints it in three-letter codes, and
+  the reader turns those back into residues and keeps the codons in `fragment.alnAnnotation`. Codons
+  an intron splits are `hsp.querySplitCodons` and `hsp.hitSplitCodons`. The `vulgar:` reader works the
+  same blocks out from the line's steps (kept as `hsp.vulgarComp`); the `cigar:` reader keeps the
+  steps as text and makes one fragment of the whole alignment.
 - **XML needs more than a table has.** Results read from tabular output lack the search's parameters and
   BLAST's own ids, and the XML writer refuses them, naming the first thing it could not find.
-- **The other formats** Biopython reads are known by name: asking for `exonerate-text` is a
+- **The other formats** Biopython reads are known by name: asking for `infernal-text` is a
   `NotImplementedError`, and asking for something that is no format at all is Biopython's `ValueError`.
 
 This is BLAST output read into `Bio.SearchIO`'s model. [`@biolibs/blast`](../blast) reads the same XML
@@ -160,11 +170,17 @@ report for `hmmscan`, `hmmsearch` and `phmmer` with and without alignments and a
 and the HMMER 2 report for `hmmpfam` and `hmmsearch`. 1,247 cases read; 1,989 write the tables, from
 every HMMER format and from BLAST's.
 
+**Exonerate: 2,398 cases** (`reference/golden/gen_searchio_exonerate_cases.py`). One alignment is
+made and printed all three ways — for DNA against DNA, across introns (`est2genome`), with stretches
+left unaligned (`ner`), for a protein over DNA with frameshifts and split codons (`protein2dna`,
+`protein2genome`) and for two coding sequences (`coding2coding`) — and each reader is given the file
+whole and in parts. 1,966 cases read.
+
 Where the claim stops:
 
 - **`index` and `index_db` are not ported.** They are the two unticked items. The second keeps its
   index in SQLite.
-- **Nine formats of nineteen.** Exonerate's, Infernal's, FASTA's, HHsuite's and InterProScan's wait their turn.
+- **Twelve formats of nineteen.** Infernal's, FASTA's, HHsuite's and InterProScan's wait their turn.
 - **One number type.** Python writes `7` and `7.0` differently and JavaScript has one number for both.
   The XML writer writes a whole number as a float where the reader would have made it one (`evalue`,
   `bitscore`, the statistics); a float set by hand on an attribute that is normally an integer is
@@ -176,6 +192,11 @@ Where the claim stops:
 - **Eighteen HMMER 3 reports that stop short.** Biopython looks for the next line it knows by reading
   until it finds it, and at the end of a truncated report reads nothing for ever. The port raises
   `ValueError` ("Unexpected end of file") instead, and the tests check that it does.
+- **A hundred and one Exonerate files with nothing in them for the reader asked** — `vulgar:` lines
+  given to the `cigar:` reader, say. Biopython goes on looking for ever. The port yields nothing, and
+  the tests check that it does.
+- **The synthetic Exonerate alignments are laid out from memory of Exonerate's output**, not copied
+  from it. What is verified is that the port reads them exactly as Biopython does, faults included.
 - **`QueryResult.absorb` is not run on a hit the result already holds.** In Biopython that never
   returns: it appends the hit's HSPs to the list it is walking. The port does the same, and neither is tested.
 

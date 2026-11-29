@@ -58,11 +58,23 @@ def dump(qresult, light=False):
 # How many seconds a reader is given before it is taken never to finish. A list, so that a generator can change it.
 PATIENCE = [5]
 
-class Hang(Exception):
+class Hang(BaseException):
     pass
 def alarm(*_):
     raise Hang()
 signal.signal(signal.SIGALRM, alarm)
+
+def patiently(case, run):
+    """Run what a case is about, and record on it that Biopython never finished if it did not."""
+    signal.setitimer(signal.ITIMER_REAL, PATIENCE[0])
+    try:
+        run()
+    except Hang:
+        for key in ("out", "exc", "counts"):
+            case.pop(key, None)
+        case["hang"] = True
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
 
 texts, text_index, cases = [], {}, []
 def ref(text):
@@ -126,10 +138,12 @@ def read_case(lines, fmt, opts=None):
     USED.add("read")
     src, text = source(lines)
     case = {"kind": "read", "fmt": fmt, "src": src, "opts": opts or {}}
-    try:
-        case["out"] = dump(SearchIO.read(on_disk(text), fmt, **(opts or {})), True)
-    except Exception as e:
-        case["exc"] = exc(e)
+    def run():
+        try:
+            case["out"] = dump(SearchIO.read(on_disk(text), fmt, **(opts or {})), True)
+        except Exception as e:
+            case["exc"] = exc(e)
+    patiently(case, run)
     cases.append(case)
 
 def dec(v):
@@ -149,12 +163,15 @@ def alter(qresults, edits):
 def write_case(lines, in_fmt, in_opts, out_fmt, out_opts=None, edits=(), single=False, take=None):
     USED.add("write")
     src, text = source(lines)
+    signal.setitimer(signal.ITIMER_REAL, PATIENCE[0])
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             qresults = list(SearchIO.parse(on_disk(text), in_fmt, **in_opts))
-    except Exception:
+    except (Exception, Hang):
         return None                                  # a file that cannot be read has nothing to write
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
     if take is not None:
         qresults = qresults[:take]
     alter(qresults, edits)                           # raises, to the caller, if the edits cannot follow each other
@@ -162,23 +179,27 @@ def write_case(lines, in_fmt, in_opts, out_fmt, out_opts=None, edits=(), single=
     case = {"kind": "write", "in": in_fmt, "src": src, "in_opts": in_opts, "fmt": out_fmt, "opts": out_opts or {}, "edits": list(edits), "single": single, "take": take}
     if single and not qresults:
         return None
-    try:
-        case["counts"] = list(SearchIO.write(qresults[0] if single else qresults, handle, out_fmt, **(out_opts or {})))
-    except Exception as e:
-        case["exc"] = exc(e)
+    def run():
+        try:
+            case["counts"] = list(SearchIO.write(qresults[0] if single else qresults, handle, out_fmt, **(out_opts or {})))
+        except Exception as e:
+            case["exc"] = exc(e)
+    patiently(case, run)
     case["written"] = ref(handle.getvalue())
     cases.append(case)
-    return handle.getvalue() if "exc" not in case else None
+    return handle.getvalue() if "exc" not in case and "hang" not in case else None
 
 def convert_case(lines, in_fmt, in_opts, out_fmt, out_opts=None):
     USED.add("convert")
     src, text = source(lines)
     handle = io.StringIO()
     case = {"kind": "convert", "in": in_fmt, "src": src, "in_opts": in_opts, "fmt": out_fmt, "opts": out_opts or {}}
-    try:
-        case["counts"] = list(SearchIO.convert(on_disk(text), in_fmt, handle, out_fmt, in_kwargs=in_opts or None, out_kwargs=out_opts))
-    except Exception as e:
-        case["exc"] = exc(e)
+    def run():
+        try:
+            case["counts"] = list(SearchIO.convert(on_disk(text), in_fmt, handle, out_fmt, in_kwargs=in_opts or None, out_kwargs=out_opts))
+        except Exception as e:
+            case["exc"] = exc(e)
+    patiently(case, run)
     case["written"] = ref(handle.getvalue())
     cases.append(case)
 
@@ -187,11 +208,13 @@ def todict_case(lines, fmt, opts, key=None):
     USED.add("to_dict")
     src, text = source(lines)
     case = {"kind": "todict", "fmt": fmt, "src": src, "opts": opts, "key": key}
-    try:
-        d = SearchIO.to_dict(SearchIO.parse(on_disk(text), fmt, **opts), **({"key_function": KEYS[key]} if key else {}))
-        case["out"] = [[enc(k), str(v)] for k, v in d.items()]
-    except Exception as e:
-        case["exc"] = exc(e)
+    def run():
+        try:
+            d = SearchIO.to_dict(SearchIO.parse(on_disk(text), fmt, **opts), **({"key_function": KEYS[key]} if key else {}))
+            case["out"] = [[enc(k), str(v)] for k, v in d.items()]
+        except Exception as e:
+            case["exc"] = exc(e)
+    patiently(case, run)
     cases.append(case)
 
 def finish(out):

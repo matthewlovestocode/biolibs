@@ -4,7 +4,7 @@ A TypeScript port of Biopython's `Bio.SearchIO`, in stages: **142 of 144 items**
 ([checklist](parity/Bio.SearchIO.md)), verified against Biopython 1.88. The object model — `QueryResult`, `Hit`,
 `HSP`, `HSPFragment` — by **453 recorded programs of 31,962 steps**; `parse`, `read`, `write`, `convert` and
 `to_dict`, by **4,486 recorded cases** over BLAST's tabular and XML formats, **2,626** over BLAT's PSL and
-**3,449** over HMMER's two tables and two reports.
+**3,449** over HMMER's two tables and two reports, and **2,398** over Exonerate's three.
 `index` and `index_db` are not ported, nor are the formats of the other tools.
 
 See [the package README](../packages/searchio/README.md) for the model, the functions, the mapping from Python,
@@ -61,8 +61,15 @@ Expat says three different things depending on where the cut falls, and the scan
   `hmmer/lines.ts` wraps the handle so that the ten-thousandth read of the end of a file is an error; Biopython
   has no such limit and does not return.
 
-Golden cases: `packages/searchio/test/golden/blast.json`, `blat.json` and `hmmer.json`, built by
-`reference/golden/gen_searchio_blast_cases.py`, `gen_searchio_blat_cases.py` and `gen_searchio_hmmer_cases.py`. What the generators share — how
+- **Exonerate's picture.** The text reader stitches the screen-wide rows of an alignment back into whole rows,
+  cuts them at the introns, and counts coordinates along each piece; the fragments are then made by the code
+  all three Exonerate readers share (`exonerate/fragments.ts`). One thing there is easy to get wrong: a
+  fragment remembers its span the first time it is asked, and Biopython asks every fragment but the last
+  before it rewrites their sequences — so the last one's span is of the new sequence and the others' of the old.
+
+Golden cases: `packages/searchio/test/golden/blast.json`, `blat.json`, `hmmer.json` and `exonerate.json`, built by
+`reference/golden/gen_searchio_blast_cases.py`, `gen_searchio_blat_cases.py`, `gen_searchio_hmmer_cases.py` and
+`gen_searchio_exonerate_cases.py`. What the generators share — how
 a case is run and what is recorded of it — is `reference/golden/searchio_cases.py`, and what the tests share is
 `packages/searchio/test/replay.ts`: a new format needs its files made and little else.
 
@@ -89,6 +96,12 @@ packages/searchio/src/
   blat/
     psl-parser.ts   BlatPslParser, reorientStarts
     psl-writer.ts   BlatPslWriter
+  exonerate/
+    text.ts        ExonerateTextParser
+    vulgar.ts      ExonerateVulgarParser, parseVulgarComp
+    cigar.ts       ExonerateCigarParser
+    base.ts        BaseExonerateParser
+    fragments.ts   createHsp
   hmmer/
     tab.ts      Hmmer3TabParser, Hmmer3TabWriter
     domtab.ts   Hmmer3DomtabParser, Hmmer3DomtabWriter

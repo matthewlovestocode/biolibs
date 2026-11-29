@@ -7,6 +7,7 @@ import { NotImplementedError, pyPercent, ValueError } from "@biolibs/core";
 import { BlastTabParser, BlastTabWriter, BlastXmlParser, BlastXmlWriter, type BlastTabOptions, type BlastXmlParserOptions, type BlastXmlWriterOptions } from "../blast/index.js";
 import { BlatPslParser, BlatPslWriter, type BlatPslParserOptions, type BlatPslWriterOptions } from "../blat/index.js";
 import { Hmmer2TextParser, Hmmer3DomtabParser, Hmmer3DomtabWriter, Hmmer3TabParser, Hmmer3TabWriter, Hmmer3TextParser } from "../hmmer/index.js";
+import { ExonerateCigarParser, ExonerateTextParser, ExonerateVulgarParser } from "../exonerate/index.js";
 import { QueryResult } from "../model/index.js";
 import { asHandle, type Source, type WriteTarget } from "./handle.js";
 
@@ -27,6 +28,9 @@ const ITERATORS: { [format: string]: (source: Source, options: ParseOptions) => 
   "blast-tab": (source, options) => new BlastTabParser(asHandle(source), options),
   "blast-xml": (source, options) => new BlastXmlParser(source, options),
   "blat-psl": (source, options) => new BlatPslParser(asHandle(source), options),
+  "exonerate-cigar": (source) => new ExonerateCigarParser(asHandle(source)),
+  "exonerate-text": (source) => new ExonerateTextParser(asHandle(source)),
+  "exonerate-vulgar": (source) => new ExonerateVulgarParser(asHandle(source)),
   "hmmer2-text": (source) => new Hmmer2TextParser(asHandle(source)),
   "hmmer3-text": (source) => new Hmmer3TextParser(asHandle(source)),
   "hmmer3-tab": (source) => new Hmmer3TabParser(asHandle(source)),
