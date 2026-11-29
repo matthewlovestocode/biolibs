@@ -45,3 +45,20 @@ describe("README: reading and writing", () => {
     expect(plain.getvalue()).toBe(tab);
   });
 });
+
+describe("README: BLAT", () => {
+  it("reads a PSL line into an HSP of blocks", async () => {
+    const { TextSink, parse, write } = await import("@biolibs/searchio");
+    const psl = "10\t1\t0\t0\t0\t0\t1\t5\t+\tq\t50\t2\t13\tt\t900\t100\t116\t2\t5,6,\t2,7,\t100,110,\n";
+    const [qresult] = [...parse(psl, "blat-psl")];
+    const hsp = qresult!.get(0).get(0);
+    expect(qresult!.program).toBe("blat");
+    expect(hsp.length).toBe(2);
+    expect(hsp.queryRangeAll).toEqual([[2, 7], [7, 13]]);
+    expect(hsp.hitSpanAll).toEqual([5, 6]);
+    expect(hsp.score).toBe(8);
+    const out = new TextSink();
+    expect(write(qresult!, out, "blat-psl")).toEqual([1, 1, 1, 2]);
+    expect(out.getvalue()).toBe(psl);
+  });
+});

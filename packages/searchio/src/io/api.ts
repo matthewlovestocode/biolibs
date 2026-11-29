@@ -5,6 +5,7 @@
  */
 import { NotImplementedError, pyPercent, ValueError } from "@biolibs/core";
 import { BlastTabParser, BlastTabWriter, BlastXmlParser, BlastXmlWriter, type BlastTabOptions, type BlastXmlParserOptions, type BlastXmlWriterOptions } from "../blast/index.js";
+import { BlatPslParser, BlatPslWriter, type BlatPslParserOptions, type BlatPslWriterOptions } from "../blat/index.js";
 import { QueryResult } from "../model/index.js";
 import { asHandle, type Source, type WriteTarget } from "./handle.js";
 
@@ -17,18 +18,20 @@ const ITERATOR_FORMATS = [
 const WRITER_FORMATS = ["blast-tab", "blast-xml", "blat-psl", "hmmer3-tab", "hmmscan3-domtab", "hmmsearch3-domtab", "phmmer3-domtab"];
 
 /** What any reader may be told. Each format takes its own and ignores the rest. */
-export type ParseOptions = BlastTabOptions & BlastXmlParserOptions;
+export type ParseOptions = BlastTabOptions & BlastXmlParserOptions & BlatPslParserOptions;
 /** What any writer may be told. Each format takes its own and ignores the rest. */
-export type WriteOptions = BlastTabOptions & BlastXmlWriterOptions;
+export type WriteOptions = BlastTabOptions & BlastXmlWriterOptions & BlatPslWriterOptions;
 
 const ITERATORS: { [format: string]: (source: Source, options: ParseOptions) => Iterable<QueryResult> } = {
   "blast-tab": (source, options) => new BlastTabParser(asHandle(source), options),
   "blast-xml": (source, options) => new BlastXmlParser(source, options),
+  "blat-psl": (source, options) => new BlatPslParser(asHandle(source), options),
 };
 
 const WRITERS: { [format: string]: (target: WriteTarget, options: WriteOptions) => { writeFile(qresults: Iterable<QueryResult>): [number, number, number, number] } } = {
   "blast-tab": (target, options) => new BlastTabWriter(target, options),
   "blast-xml": (target, options) => new BlastXmlWriter(target, options),
+  "blat-psl": (target, options) => new BlatPslWriter(target, options),
 };
 
 /** `get_processor`: the format's reader or writer, or Biopython's complaint about the format. */

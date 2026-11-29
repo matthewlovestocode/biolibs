@@ -14,19 +14,14 @@ time, because most of what a reader does is decide what to make of a file that i
   todict    QueryResults by key
   format    what each function says of a format it does not know
 
-A text is stored once and cases point to it; a spoiled file is stored as the file and what was done to it.
+How a case is run and what is recorded of it is in searchio_cases.py, which every format's generator uses.
 """
-import io, json, os, random, signal, tempfile, warnings
-import Bio
+import io, os, random
 from Bio import SearchIO
-from Bio.SeqRecord import SeqRecord
+from searchio_cases import cases, convert_case, exc, finish, on_disk, parse_case, read_case, todict_case, write_case
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "packages", "searchio", "test", "golden", "blast.json")
 rng = random.Random(20261128)
-TMP = tempfile.mkdtemp()
-
-# Which of Bio.SearchIO's functions the cases call: the checklist ticks a function only if a case exercised it.
-USED = set()
 
 # ---------------------------------------------------------------------------------------------- files
 AA = "ACDEFGHIKLMNPQRSTVWY"
@@ -203,182 +198,6 @@ def tab_file(fields, queries=2, hits=2, comments=False, protein=False, rid=False
         lines.append(f"# BLAST processed {queries} queries")
     lines.append("")
     return lines
-
-# ---------------------------------------------------------------------------------------------- recording
-def enc(x):
-    """A value with its type: Python's int and float print differently, and a port has one number type."""
-    if x is None or isinstance(x, (bool, str)): return x
-    if isinstance(x, int): return x
-    if isinstance(x, float): return {"f": repr(x)}
-    if isinstance(x, SeqRecord):
-        return {"rec": [x.id, x.name, x.description, str(x.seq)], "annotations": [[k, enc(v)] for k, v in x.annotations.items()]}
-    if isinstance(x, dict): return {"d": [[k, enc(v)] for k, v in x.items()]}
-    if isinstance(x, (list, tuple)): return [enc(i) for i in x]
-    if hasattr(x, "alignment") or type(x).__name__ == "MultipleSeqAlignment": return {"msa": [[r.id, str(r.seq)] for r in x]}
-    raise TypeError(type(x))
-
-def exc(e):
-    return {"type": type(e).__name__, "msg": str(e)}
-
-def public(o):
-    """The attributes an object was given, by name: what a reader set on it, beyond what the class keeps for itself."""
-    return [[k, enc(v)] for k, v in vars(o).items() if not k.startswith("_")]
-
-def probe(o, names):
-    out = {}
-    for name in names:
-        try:
-            out[name] = {"v": enc(getattr(o, name))}
-        except Exception as e:
-            out[name] = {"exc": exc(e)}
-    return out
-
-FRAG_PROPS = ["hit_id", "query_id", "hit_description", "query_description", "hit_start", "hit_end", "query_start", "query_end", "hit_strand", "query_strand", "hit_frame", "query_frame",
-              "hit_span", "query_span", "aln_span", "molecule_type", "hit", "query", "aln", "aln_annotation"]
-
-def dump(qresult, light=False):
-    if light:
-        return {"str": str(qresult), "hits": [[str(hit), [str(hsp) for hsp in hit]] for hit in qresult]}
-    return {"vars": public(qresult), "props": probe(qresult, ["id", "description", "hit_keys"]), "str": str(qresult), "repr": repr(qresult),
-            "hits": [{"vars": public(hit), "props": probe(hit, ["id", "description", "id_all", "description_all", "query_id", "query_description"]), "str": str(hit),
-                      "hsps": [{"vars": public(hsp), "str": str(hsp), "repr": repr(hsp),
-                                "frags": [{"props": probe(frag, FRAG_PROPS), "vars": public(frag), "str": str(frag)} for frag in hsp]} for hsp in hit]} for hit in qresult]}
-
-class Hang(Exception):
-    pass
-def alarm(*_):
-    raise Hang()
-signal.signal(signal.SIGALRM, alarm)
-
-texts, text_index, cases = [], {}, []
-def ref(text):
-    if text not in text_index:
-        text_index[text] = len(texts)
-        texts.append(text)
-    return text_index[text]
-
-def source(lines, edit=None):
-    """A file for a case: its text, or a text and what was done to one of its lines."""
-    base = "\n".join(lines)
-    if edit is None:
-        return ref(base), base
-    how, i, new = edit
-    changed = list(lines)
-    if how == "del": del changed[i]
-    elif how == "sub": changed[i] = new
-    elif how == "cut": changed = changed[:i] + [changed[i][:new]]
-    return {"base": ref(base), "edit": [how, i, new]}, "\n".join(changed)
-
-def on_disk(text):
-    """The text as a file, open for reading. A handle and not a path: given a path, Bio.File.as_handle turns any
-    TypeError raised while reading into a RuntimeError about its own generator, which says nothing of the reader."""
-    path = os.path.join(TMP, "file")
-    with open(path, "w", newline="", encoding="utf-8") as f:
-        f.write(text)
-    global opened
-    if opened is not None:
-        opened.close()
-    opened = open(path, encoding="utf-8")
-    return opened
-opened = None
-
-def run_parse(text, fmt, opts, light=False):
-    """What parse yields from a file, and how it ends."""
-    USED.add("parse")
-    out = {"out": []}
-    with warnings.catch_warnings(record=True) as caught:
-        warnings.simplefilter("always")
-        signal.setitimer(signal.ITIMER_REAL, 5)
-        try:
-            for qresult in SearchIO.parse(on_disk(text), fmt, **opts):
-                out["out"].append(dump(qresult, light))
-        except Hang:
-            return {"hang": True}
-        except Exception as e:
-            out["exc"] = exc(e)
-        finally:
-            signal.setitimer(signal.ITIMER_REAL, 0)
-    if caught:
-        out["warnings"] = [[w.category.__name__, str(w.message)] for w in caught]
-    return out
-
-def parse_case(lines, fmt, opts=None, edit=None, light=False):
-    src, text = source(lines, edit)
-    result = run_parse(text, fmt, opts or {}, light)
-    cases.append({"kind": "parse", "fmt": fmt, "src": src, "opts": opts or {}, "light": light, **result})
-    return "hang" not in result and "exc" not in result
-
-def read_case(lines, fmt, opts=None):
-    USED.add("read")
-    src, text = source(lines)
-    case = {"kind": "read", "fmt": fmt, "src": src, "opts": opts or {}}
-    try:
-        case["out"] = dump(SearchIO.read(on_disk(text), fmt, **(opts or {})), True)
-    except Exception as e:
-        case["exc"] = exc(e)
-    cases.append(case)
-
-def dec(v):
-    if isinstance(v, dict) and "f" in v: return float(v["f"])
-    return v
-
-def alter(qresults, edits):
-    """Do to parsed QueryResults what a case says: ["set" | "del", path, attribute, value], or ["delsim", path]."""
-    for edit in edits:
-        obj = qresults[edit[1][0]]
-        for i in edit[1][1:]:
-            obj = obj[i]
-        if edit[0] == "set": setattr(obj, edit[2], dec(edit[3]))
-        elif edit[0] == "del": delattr(obj, edit[2])
-        elif edit[0] == "delsim": del obj.aln_annotation["similarity"]
-
-def write_case(lines, in_fmt, in_opts, out_fmt, out_opts=None, edits=(), single=False, take=None):
-    USED.add("write")
-    src, text = source(lines)
-    try:
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            qresults = list(SearchIO.parse(on_disk(text), in_fmt, **in_opts))
-    except Exception:
-        return None                                  # a file that cannot be read has nothing to write
-    if take is not None:
-        qresults = qresults[:take]
-    alter(qresults, edits)                           # raises, to the caller, if the edits cannot follow each other
-    handle = io.StringIO()
-    case = {"kind": "write", "in": in_fmt, "src": src, "in_opts": in_opts, "fmt": out_fmt, "opts": out_opts or {}, "edits": list(edits), "single": single, "take": take}
-    if single and not qresults:
-        return None
-    try:
-        case["counts"] = list(SearchIO.write(qresults[0] if single else qresults, handle, out_fmt, **(out_opts or {})))
-    except Exception as e:
-        case["exc"] = exc(e)
-    case["written"] = ref(handle.getvalue())
-    cases.append(case)
-    return handle.getvalue() if "exc" not in case else None
-
-def convert_case(lines, in_fmt, in_opts, out_fmt, out_opts=None):
-    USED.add("convert")
-    src, text = source(lines)
-    handle = io.StringIO()
-    case = {"kind": "convert", "in": in_fmt, "src": src, "in_opts": in_opts, "fmt": out_fmt, "opts": out_opts or {}}
-    try:
-        case["counts"] = list(SearchIO.convert(on_disk(text), in_fmt, handle, out_fmt, in_kwargs=in_opts or None, out_kwargs=out_opts))
-    except Exception as e:
-        case["exc"] = exc(e)
-    case["written"] = ref(handle.getvalue())
-    cases.append(case)
-
-KEYS = {"upper": lambda q: q.id.upper(), "same": lambda q: "same", "len": lambda q: len(q), "desc": lambda q: q.description}
-def todict_case(lines, fmt, opts, key=None):
-    USED.add("to_dict")
-    src, text = source(lines)
-    case = {"kind": "todict", "fmt": fmt, "src": src, "opts": opts, "key": key}
-    try:
-        d = SearchIO.to_dict(SearchIO.parse(on_disk(text), fmt, **opts), **({"key_function": KEYS[key]} if key else {}))
-        case["out"] = [[enc(k), str(v)] for k, v in d.items()]
-    except Exception as e:
-        case["exc"] = exc(e)
-    cases.append(case)
 
 # ---------------------------------------------------------------------------------------------- blast-xml
 RAW = [{}, {"use_raw_query_ids": True}, {"use_raw_hit_ids": True}, {"use_raw_query_ids": True, "use_raw_hit_ids": True}]
@@ -595,8 +414,4 @@ for doc, fmt, opts in edit_docs:
         except (AttributeError, KeyError):
             pass                                     # edits that cannot follow each other: the same thing deleted twice
 
-json.dump({"biopython": Bio.__version__, "used": sorted(USED), "texts": texts, "cases": cases}, open(OUT, "w"), ensure_ascii=True, separators=(",", ":"))
-kinds = {}
-for c in cases:
-    kinds[c["kind"]] = kinds.get(c["kind"], 0) + 1
-print(len(cases), "cases", kinds, sum("hang" in c for c in cases), "hang;", os.path.getsize(OUT) // 1024, "KB")
+finish(OUT)

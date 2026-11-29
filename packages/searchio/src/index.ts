@@ -10,6 +10,7 @@
  * - `model/`: `QueryResult`, `Hit`, `HSP`, `HSPFragment` — the four classes
  * - `io/`: `parse`, `read`, `write`, `convert`, `toDict`
  * - `blast/`: BLAST's tabular and XML formats (`blast-tab`, `blast-xml`)
+ * - `blat/`: BLAT's PSL and PSLX (`blat-psl`)
  *
  * The other tools' formats are not ported yet, and neither is indexing (`index`, `index_db`).
  *
@@ -25,3 +26,4 @@
 export * from "./model/index.js";
 export * from "./io/index.js";
 export * from "./blast/index.js";
+export * from "./blat/index.js";

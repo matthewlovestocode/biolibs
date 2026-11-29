@@ -8,8 +8,8 @@ regions that matched. `Bio.SearchIO` reads them all into four classes, so that c
 tool's output works on another's.
 
 **The port is in stages.** The four classes are here, and so are `parse`, `read`, `write`, `convert`
-and `toDict` over BLAST's two machine-readable formats, tabular and XML. The other tools' formats are
-not ported yet, and neither is indexing.
+and `toDict` over three formats: BLAST's tabular and XML output, and BLAT's PSL. The other tools'
+formats are not ported yet, and neither is indexing.
 
 ## Reading and writing
 
@@ -42,11 +42,17 @@ A file is given as its contents — a string or bytes — and written to anythin
 |---|---|---|---|
 | `blast-tab` (`-outfmt 6`, and `7` with comments) | yes | yes | `comments`, `fields` |
 | `blast-xml` (`-outfmt 5`) | yes | yes | `useRawQueryIds`, `useRawHitIds` |
+| `blat-psl` (PSL, and PSLX with `pslx`) | yes | yes | `pslx`; `header` when writing |
 
 - **`fields`** are BLAST's own column names, as a list or as the space-separated string BLAST takes,
   `std` included. A commented file names its own columns; a plain one is assumed to have the default twelve.
 - **Coordinates** are turned from BLAST's one-based, either-way-round pairs into zero-based starts and
   ends with a strand, and turned back on writing.
+- **PSL is blocks.** Each line of PSL is an HSP and each of its ungapped blocks a fragment, so a BLAT HSP
+  usually has several: `hsp.queryRangeAll`, `hsp.hitSpanAll`. Minus-strand block starts, which PSL counts
+  from the far end, are turned round. A protein query against translated DNA is recognised as BLAT
+  recognises it — its target blocks are three times as long — and gets a query strand of 0. The reader
+  works out BLAT's score and percent identity as the BLAT web page does (`hsp.score`, `hsp.identPct`).
 - **XML needs more than a table has.** Results read from tabular output lack the search's parameters and
   BLAST's own ids, and the XML writer refuses them, naming the first thing it could not find.
 - **The other formats** Biopython reads are known by name: asking for `hmmer3-text` is a
@@ -133,11 +139,16 @@ or the exception and what was read before it; 2,998 write, and compare the text 
 including what had been written when a writer gave up. Most of those write results that were read and
 then altered — a frame removed, an e-value set to each side of each threshold BLAST formats at.
 
+**BLAT's PSL: 2,626 cases** (`reference/golden/gen_searchio_blat_cases.py`). Each alignment is a
+random run of blocks on a random strand, for DNA, translated and protein searches, with PSL's counts
+worked out from it; 836 cases read, 1,667 write — as PSL, PSLX and both BLAST formats, and BLAST
+results as PSL.
+
 Where the claim stops:
 
 - **`index` and `index_db` are not ported.** They are the two unticked items. The second keeps its
   index in SQLite.
-- **Only the two BLAST formats.** The seventeen others Biopython reads wait their turn.
+- **Three formats of nineteen.** The other tools' wait their turn.
 - **One number type.** Python writes `7` and `7.0` differently and JavaScript has one number for both.
   The XML writer writes a whole number as a float where the reader would have made it one (`evalue`,
   `bitscore`, the statistics); a float set by hand on an attribute that is normally an integer is
