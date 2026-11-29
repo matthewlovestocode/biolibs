@@ -36,7 +36,6 @@ describe("README: reading and writing", () => {
     expect(out.getvalue().startsWith("# <UNKNOWN PROGRAM> ")).toBe(true);
     expect(out.getvalue()).toContain("\n# Query: q1 <unknown description>\n");
     expect(() => read(tab, "blast-tab")).toThrow("More than one query result found in handle");
-    expect(() => [...parse(tab, "infernal-text")]).toThrow("not ported");
     expect(() => [...parse(tab, "nope")]).toThrow("Unknown format 'nope'");
     // Tabular output has less in it than XML needs: the writer says what it could not find.
     expect(() => convert(tab, "blast-tab", new TextSink(), "blast-xml")).toThrow("blast_id");

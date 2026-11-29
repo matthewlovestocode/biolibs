@@ -1,12 +1,22 @@
 # `@biolibs/searchio`
 
-A TypeScript port of Biopython's `Bio.SearchIO`, in stages: **142 of 144 items** at parity
+A TypeScript port of Biopython's `Bio.SearchIO`: **142 of 144 items** at parity
 ([checklist](parity/Bio.SearchIO.md)), verified against Biopython 1.88. The object model — `QueryResult`, `Hit`,
 `HSP`, `HSPFragment` — by **453 recorded programs of 31,962 steps**; `parse`, `read`, `write`, `convert` and
-`to_dict`, by **4,486 recorded cases** over BLAST's tabular and XML formats, **2,626** over BLAT's PSL and
-**3,449** over HMMER's two tables and two reports, **2,398** over Exonerate's three, and **1,136**, **547** and
-**674** over FASTA's, HHsuite's and InterProScan's.
-`index` and `index_db` are not ported, nor are Infernal's two formats.
+`to_dict` by **16,383 recorded cases** over every format Biopython reads:
+
+| Tool | Formats | Cases |
+|---|---|---|
+| BLAST | `blast-tab`, `blast-xml` | 4,486 |
+| BLAT | `blat-psl` | 2,626 |
+| HMMER | `hmmer3-tab`, three `-domtab`s, `hmmer3-text`, `hmmer2-text` | 3,449 |
+| Exonerate | `exonerate-text`, `-vulgar`, `-cigar` | 2,398 |
+| FASTA | `fasta-m10` | 1,136 |
+| Infernal | `infernal-tab`, `infernal-text` | 1,067 |
+| InterProScan | `interproscan-xml` | 674 |
+| HHsuite | `hhsuite2-text`, `hhsuite3-text` | 547 |
+
+`index` and `index_db` are not ported.
 
 See [the package README](../packages/searchio/README.md) for the model, the functions, the mapping from Python,
 and where the claim stops.
@@ -51,14 +61,13 @@ Golden cases: `packages/searchio/test/golden/model.json`, built by `reference/go
   fault and then the fault.
 - **The XML writer** is Biopython's small indenting generator, written out; it does not go through a general
   XML writer because BLAST's layout is the point.
-- **Format names.** `parse` and `write` know all of Biopython's format names, so an unknown one gets
-  Biopython's message with Biopython's list; a known one that is not ported is a `NotImplementedError`.
+- **Format names.** An unknown format gets Biopython's message, with Biopython's list of the ones there are.
 
 Measuring the formats found one thing outside this package: `@biolibs/seqio`'s XML scanner, where it skips a
 document type declaration it has no use for, said of a declaration cut short only that a token was unclosed.
 Expat says three different things depending on where the cut falls, and the scanner now says them.
 
-- **Readers that wait.** HMMER's text readers, and FASTA's, find their place by reading until a line they know
+- **Readers that wait.** HMMER's text readers, FASTA's and Infernal's find their place by reading until a line they know
   turns up. `io/lines.ts` wraps the handle so that the ten-thousandth read of the end of a file is an error; Biopython
   has no such limit and does not return.
 
@@ -69,7 +78,7 @@ Expat says three different things depending on where the cut falls, and the scan
   before it rewrites their sequences — so the last one's span is of the new sequence and the others' of the old.
 
 Golden cases: one file in `packages/searchio/test/golden/` for each tool — `blast.json`, `blat.json`,
-`hmmer.json`, `exonerate.json`, `fasta.json`, `hhsuite.json`, `interproscan.json` — each built by the
+`hmmer.json`, `exonerate.json`, `fasta.json`, `hhsuite.json`, `interproscan.json`, `infernal.json` — each built by the
 `reference/golden/gen_searchio_<tool>_cases.py` of the same name. What the generators share — how
 a case is run and what is recorded of it — is `reference/golden/searchio_cases.py`, and what the tests share is
 `packages/searchio/test/replay.ts`: a new format needs its files made and little else.
@@ -113,6 +122,10 @@ packages/searchio/src/
     m10.ts      FastaM10Parser
   hhsuite/
     text.ts     Hhsuite2TextParser
+  infernal/
+    tab.ts      InfernalTabParser, inferTabularFormat
+    text.ts     InfernalTextParser
+    base.ts     addHitToDict, hitToList
   interproscan/
     xml.ts      InterproscanXmlParser
 ```

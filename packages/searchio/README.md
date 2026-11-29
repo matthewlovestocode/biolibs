@@ -7,9 +7,9 @@ means much the same thing by it: a query, the database sequences it resembled, a
 regions that matched. `Bio.SearchIO` reads them all into four classes, so that code written for one
 tool's output works on another's.
 
-**The port is in stages.** The four classes are here, and so are `parse`, `read`, `write`, `convert`
-and `toDict` over sixteen of Biopython's eighteen formats (nineteen names): everything but Infernal's
-two. The other tools' formats are not ported yet, and neither is indexing.
+The four classes are here, and so are `parse`, `read`, `write`, `convert` and `toDict` over every
+format Biopython reads: eighteen formats under nineteen names, seven of them written as well. Indexing
+(`index`, `index_db`) is not ported.
 
 ## Reading and writing
 
@@ -51,6 +51,8 @@ A file is given as its contents — a string or bytes — and written to anythin
 | `exonerate-vulgar`, `exonerate-cigar` (its `vulgar:` and `cigar:` lines) | yes | | |
 | `fasta-m10` (the FASTA programs' `-m 10` output) | yes | | |
 | `hhsuite2-text`, `hhsuite3-text` (what `hhsearch` and `hhblits` print) | yes | | |
+| `infernal-tab` (Infernal `--tblout`, `--fmt 1`, `2` or `3`) | yes | | `fmt`, when the file has no header |
+| `infernal-text` (what `cmscan` and `cmsearch` print) | yes | | |
 | `interproscan-xml` (InterProScan 5's XML) | yes | | |
 
 - **`fields`** are BLAST's own column names, as a list or as the space-separated string BLAST takes,
@@ -85,10 +87,15 @@ A file is given as its contents — a string or bytes — and written to anythin
   a hit, its locations the HSPs; the InterPro entry and its GO terms and pathways are `hit.dbxrefs`,
   and the kind of match and the database are in `hit.attributes`. Every fragment's query is the whole
   protein sequence, as in Biopython.
+- **Infernal's table says which table it is.** There are three layouts with different columns, and
+  the reader tells them apart by the headings, so a table with its header cut off has to come with
+  `{ fmt }`. The report's alignments may leave stretches out (`*[12]*`); each stretch shown is a
+  fragment, and the rows of structure and confidence are in `fragment.alnAnnotation` (`CS`, `PP`,
+  `NC`). Infernal lists matches by score, so a hit's HSPs need not have been together in the file.
+  The table's coordinates are kept as the table has them, one-based; the report's too.
 - **XML needs more than a table has.** Results read from tabular output lack the search's parameters and
   BLAST's own ids, and the XML writer refuses them, naming the first thing it could not find.
-- **The other formats** Biopython reads are known by name: asking for `infernal-text` is a
-  `NotImplementedError`, and asking for something that is no format at all is Biopython's `ValueError`.
+- **A format that is no format** gets Biopython's `ValueError`, with Biopython's list of the ones there are.
 
 This is BLAST output read into `Bio.SearchIO`'s model. [`@biolibs/blast`](../blast) reads the same XML
 into `Bio.Blast`'s, which is a different one.
@@ -191,11 +198,15 @@ whole and in parts. 1,966 cases read.
 **FASTA, HHsuite and InterProScan: 1,136, 547 and 674 cases** (`gen_searchio_fasta_cases.py`,
 `gen_searchio_hhsuite_cases.py`, `gen_searchio_interproscan_cases.py`), made and spoiled the same way.
 
+**Infernal: 1,067 cases** (`gen_searchio_infernal_cases.py`): one random search as the table in each
+of its three layouts — read by its header, and told each layout rightly and wrongly — and as the
+report of `cmscan` and `cmsearch`, with alignments in one screenful or several, whole or with
+stretches left out, and without alignments at all.
+
 Where the claim stops:
 
 - **`index` and `index_db` are not ported.** They are the two unticked items. The second keeps its
   index in SQLite.
-- **Infernal's two formats** (`infernal-tab`, `infernal-text`) are the ones not ported yet.
 - **One number type.** Python writes `7` and `7.0` differently and JavaScript has one number for both.
   The XML writer writes a whole number as a float where the reader would have made it one (`evalue`,
   `bitscore`, the statistics); a float set by hand on an attribute that is normally an integer is
@@ -207,7 +218,7 @@ Where the claim stops:
 - **Eighteen HMMER 3 reports that stop short.** Biopython looks for the next line it knows by reading
   until it finds it, and at the end of a truncated report reads nothing for ever. The port raises
   `ValueError` ("Unexpected end of file") instead, and the tests check that it does.
-- **Twenty-four FASTA files that stop short** are the same story as HMMER's: Biopython reads the end
+- **Twenty-four FASTA files and nineteen Infernal reports that stop short** are the same story as HMMER's: Biopython reads the end
   for ever, the port raises `ValueError`.
 - **InterProScan's namespace is used as a pattern.** Biopython builds a regular expression from the
   document's namespace to name the kind of each match. A namespace with characters that mean something
@@ -215,8 +226,10 @@ Where the claim stops:
 - **A hundred and one Exonerate files with nothing in them for the reader asked** — `vulgar:` lines
   given to the `cigar:` reader, say. Biopython goes on looking for ever. The port yields nothing, and
   the tests check that it does.
-- **The synthetic Exonerate alignments are laid out from memory of Exonerate's output**, not copied
-  from it. What is verified is that the port reads them exactly as Biopython does, faults included.
+- **Every file the readers are measured on was made by the generators**, laid out from knowledge of
+  each tool's output and not copied from it — nothing was downloaded. What is verified is that the port
+  reads those files exactly as Biopython does, faults included; a layout of a real tool's that the
+  generators do not make is not covered.
 - **`QueryResult.absorb` is not run on a hit the result already holds.** In Biopython that never
   returns: it appends the hit's HSPs to the list it is walking. The port does the same, and neither is tested.
 

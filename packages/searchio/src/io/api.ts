@@ -11,6 +11,7 @@ import { ExonerateCigarParser, ExonerateTextParser, ExonerateVulgarParser } from
 import { FastaM10Parser } from "../fasta/index.js";
 import { Hhsuite2TextParser } from "../hhsuite/index.js";
 import { InterproscanXmlParser } from "../interproscan/index.js";
+import { InfernalTabParser, InfernalTextParser, type InfernalTabOptions } from "../infernal/index.js";
 import { QueryResult } from "../model/index.js";
 import { asHandle, type Source, type WriteTarget } from "./handle.js";
 
@@ -23,7 +24,7 @@ const ITERATOR_FORMATS = [
 const WRITER_FORMATS = ["blast-tab", "blast-xml", "blat-psl", "hmmer3-tab", "hmmscan3-domtab", "hmmsearch3-domtab", "phmmer3-domtab"];
 
 /** What any reader may be told. Each format takes its own and ignores the rest. */
-export type ParseOptions = BlastTabOptions & BlastXmlParserOptions & BlatPslParserOptions;
+export type ParseOptions = BlastTabOptions & BlastXmlParserOptions & BlatPslParserOptions & InfernalTabOptions;
 /** What any writer may be told. Each format takes its own and ignores the rest. */
 export type WriteOptions = BlastTabOptions & BlastXmlWriterOptions & BlatPslWriterOptions;
 
@@ -37,6 +38,8 @@ const ITERATORS: { [format: string]: (source: Source, options: ParseOptions) => 
   "fasta-m10": (source) => new FastaM10Parser(asHandle(source)),
   "hhsuite2-text": (source) => new Hhsuite2TextParser(asHandle(source)),
   "hhsuite3-text": (source) => new Hhsuite2TextParser(asHandle(source)),
+  "infernal-tab": (source, options) => new InfernalTabParser(asHandle(source), options),
+  "infernal-text": (source) => new InfernalTextParser(asHandle(source)),
   "interproscan-xml": (source) => new InterproscanXmlParser(source),
   "hmmer2-text": (source) => new Hmmer2TextParser(asHandle(source)),
   "hmmer3-text": (source) => new Hmmer3TextParser(asHandle(source)),

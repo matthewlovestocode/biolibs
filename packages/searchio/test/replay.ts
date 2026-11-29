@@ -113,8 +113,8 @@ function wantedDump(d: Json, light: boolean): Json {
   };
 }
 
-/** Python's keyword arguments as the port's options. */
-const options = (opts: { [k: string]: Json } | undefined): ParseOptions & WriteOptions => Object.fromEntries(Object.entries(opts ?? {}).map(([k, v]) => [camel(k), v]));
+/** Python's keyword arguments as the port's options: in camel case, and without the underscore Biopython gives one of them (`_fmt`). */
+const options = (opts: { [k: string]: Json } | undefined): ParseOptions & WriteOptions => Object.fromEntries(Object.entries(opts ?? {}).map(([k, v]) => [camel(k).replace(/^_/, ""), v]));
 
 /** What a call came to: nothing, or the exception. */
 export function outcome<T>(fn: () => T): { value?: T; exc?: Exc; warnings?: Json } {
