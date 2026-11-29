@@ -39,6 +39,7 @@ Installing them does not change the pinned Biopython, which the golden files dep
 | `golden/gen_expat_cases.py` | Records what real expat does — every handler call, in order, and the error with its line and column — for documents and DTDs of every shape, for the stand-in in `packages/entrez/src/expat` to be held to. |
 | `gen_blast_data.py` | Generates `packages/blast/src/data/`: Python's HTML entity tables, which `Bio.Blast` uses on the BLAST reference, and the line each method of `Bio.Blast._writers` writes, read out of Biopython's source. It refuses to run if a writer method stops being a plain template. |
 | `golden/gen_blastparser_cases.py` | Makes BLAST XML for all eight programs — each HSP a random alignment with the ranges, frames and counts BLAST would give it — and records what `Blast.parse`, `read` and `write` do with it, and with the same documents broken. |
+| `golden/gen_searchio_model_cases.py` | Runs short programs against the `Bio.SearchIO` object model — make these objects, do these things to them — and records the answer after every step. Fifty-three are written by hand and four hundred are random. It also records which members of which class the steps exercise. |
 | `golden/gen_entrezparser_cases.py` | Runs `Entrez.read` and `Entrez.parse` with the network and the local DTD cache switched off, and records every element built, or the exception. It also wraps each method of `Bio.Entrez.Parser` to record which ones the cases reach, which is what ticks them in the checklist. |
 
 ## Regenerating

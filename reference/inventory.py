@@ -49,6 +49,7 @@ PICo = importlib.import_module('Bio.PDB.internal_coords')
 PList = importlib.import_module('Bio.PDB.PDBList')  # the module, not the shadowing class
 EParser = importlib.import_module('Bio.Entrez.Parser')
 BlastMod = importlib.import_module('Bio.Blast')
+SearchIOMod = importlib.import_module('Bio.SearchIO')
 from Bio.Nexus import Nexus as NexusMod, Trees as TreesMod, Nodes as NodesMod, StandardData as StandardDataMod
 
 # Dunders that carry no Biopython meaning unless a class overrides them. `inspect.getmembers`
@@ -140,6 +141,9 @@ inv = {
   # NCBI's BLAST: the search over HTTP, and its results read and written. As with Bio.Entrez.Parser, the result
   # classes inherit from other classes (Alignment, Alignments, list, UserList), so only what each defines is listed.
   "Bio.Blast": {"functions": funcs(BlastMod), "classes": {n: own(getattr(BlastMod, n)) for n in ("HSP", "Hit", "Record", "Records", "NotXMLError", "CorruptedXMLError")}},
+  # Search results from any tool in one model. The four classes are listed in full; the functions that read and
+  # write the individual formats are listed because Biopython defines them, and are ticked as formats are ported.
+  "Bio.SearchIO": {"functions": funcs(SearchIOMod), "classes": {n: members(getattr(SearchIOMod, n)) for n in ("QueryResult", "Hit", "HSP", "HSPFragment")}},
   # Downloads from the Protein Data Bank. The methods that keep a copy of the archive on disk are listed
   # because Biopython defines them, and are marked not applicable: there is no disk to keep it on.
   "Bio.PDB.PDBList": {"classes": {"PDBList": members(PList.PDBList)}},

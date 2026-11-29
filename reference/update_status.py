@@ -766,6 +766,14 @@ for cls, ms in inv["Bio.Blast"]["classes"].items():
     for m in ms:
         if f"{cls}.{m}" in reached: mark(f"Bio.Blast.{cls}.{m}")
 
+# Bio.SearchIO: a member of one of the four model classes is done when a step of the model's programs exercised
+# it on an object of that class, which the generator records. The functions wait for the formats.
+searchio = json.load(open(f"{here}/../packages/searchio/test/golden/model.json"))
+used = set(searchio["used"])
+for cls, ms in inv["Bio.SearchIO"]["classes"].items():
+    for m in ms:
+        if f"{cls}.{m}" in used: mark(f"Bio.SearchIO.{cls}.{m}")
+
 # Bio.PDB.PDBList: a method is done when the golden cases call it, with the network replaced so that
 # what is recorded is the address it asks for, what it prints and what it would have left on disk.
 # `__init__` is exercised by every one of them, with and without `server` and `verbose`. The methods

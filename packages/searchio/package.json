@@ -1,0 +1,53 @@
+{
+  "bugs": {
+    "url": "https://github.com/matthewlovestocode/biolibs/issues"
+  },
+  "dependencies": {
+    "@biolibs/core": "^1.0.0",
+    "@biolibs/seq": "^1.0.0",
+    "@biolibs/seqrecord": "^1.0.0",
+    "@biolibs/seqfeature": "^1.0.0",
+    "@biolibs/align": "^1.0.0"
+  },
+  "description": "Sequence search results in one model, verified against Biopython: QueryResult, Hit, HSP and HSPFragment, and readers and writers for the tools that produce them (Bio.SearchIO)",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "homepage": "https://github.com/matthewlovestocode/biolibs/tree/main/packages/searchio#readme",
+  "keywords": [
+    "bioinformatics",
+    "biology",
+    "typescript",
+    "biopython",
+    "searchio",
+    "blast",
+    "hmmer",
+    "blat",
+    "sequence-search",
+    "homology"
+  ],
+  "license": "MIT",
+  "main": "dist/index.js",
+  "name": "@biolibs/searchio",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matthewlovestocode/biolibs.git",
+    "directory": "packages/searchio"
+  },
+  "type": "module",
+  "types": "dist/index.d.ts",
+  "version": "0.1.0"
+}

@@ -1,0 +1,23 @@
+/**
+ * @packageDocumentation
+ * `@biolibs/searchio`: sequence search results from any tool in one model — a port of `Bio.SearchIO`.
+ *
+ * BLAST, HMMER, BLAT, Exonerate and the rest each write what they found in a format of their own, and each means
+ * much the same thing by it: a query, the database sequences it resembled, and for each of those the regions
+ * that matched. `Bio.SearchIO` reads them all into four classes, so that code written for one tool's output
+ * works on another's.
+ *
+ * - `model/`: `QueryResult`, `Hit`, `HSP`, `HSPFragment` — the four classes
+ *
+ * The readers and writers for the individual formats are not ported yet.
+ *
+ * @example
+ * ```ts
+ * import { HSP, HSPFragment, Hit, QueryResult } from "@biolibs/searchio";
+ *
+ * const fragment = new HSPFragment("hit1", "query1", "ACGT-A", "ACGTTA");
+ * const qresult = new QueryResult([new Hit([new HSP([fragment])])]);
+ * qresult.get("hit1").get(0).alnSpan;   // 6
+ * ```
+ */
+export * from "./model/index.js";

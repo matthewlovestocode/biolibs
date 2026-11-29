@@ -1,0 +1,182 @@
+## Bio.SearchIO
+
+- [ ] `convert(in_file, in_format, out_file, out_format, in_kwargs=None, out_kwargs=None)`
+- [ ] `index(filename, format=None, key_function=None, **kwargs)`
+- [ ] `index_db(index_filename, filenames=None, format=None, key_function=None, **kwargs)`
+- [ ] `parse(handle, format=None, **kwargs)`
+- [ ] `read(handle, format=None, **kwargs)`
+- [ ] `to_dict(qresults, key_function=None)`
+- [ ] `write(qresults, handle, format=None, **kwargs)`
+
+### Bio.SearchIO.QueryResult
+
+- [x] `__contains__(self, hit_key)`
+- [x] `__delitem__(self, hit_key)`
+- [-] `__eq__(self, value, /)`
+- [-] `__ge__(self, value, /)`
+- [x] `__getitem__(self, hit_key)`
+- [-] `__gt__(self, value, /)`
+- [-] `__hash__(self, /)`
+- [x] `__init__(self, hits=(), id=None, hit_key_function=None)`
+- [x] `__iter__(self)`
+- [-] `__le__(self, value, /)`
+- [x] `__len__(self)`
+- [-] `__lt__(self, value, /)`
+- [x] `__repr__(self)`
+- [x] `__setitem__(self, hit_key, hit)`
+- [x] `__str__(self)`
+- [x] `absorb(self, hit)`
+- [x] `append(self, hit)`
+- [x] `description`
+- [x] `fragments`
+- [x] `hit_filter(self, func=None)`
+- [x] `hit_keys`
+- [x] `hit_map(self, func=None)`
+- [x] `hits`
+- [x] `hsp_filter(self, func=None)`
+- [x] `hsp_map(self, func=None)`
+- [x] `hsps`
+- [x] `id`
+- [x] `index(self, hit_key)`
+- [x] `items`
+- [x] `iterhit_keys(self)`
+- [x] `iterhits(self)`
+- [x] `iteritems(self)`
+- [x] `pop(self, hit_key=-1, default=<object object at 0x109f1ff50>)`
+- [x] `sort(self, key=None, reverse=False, in_place=True)`
+
+### Bio.SearchIO.Hit
+
+- [x] `__contains__(self, hsp)`
+- [x] `__delitem__(self, idx)`
+- [-] `__eq__(self, value, /)`
+- [-] `__ge__(self, value, /)`
+- [x] `__getitem__(self, idx)`
+- [-] `__gt__(self, value, /)`
+- [-] `__hash__(self, /)`
+- [x] `__init__(self, hsps=(), id=None, query_id=None)`
+- [x] `__iter__(self)`
+- [-] `__le__(self, value, /)`
+- [x] `__len__(self)`
+- [-] `__lt__(self, value, /)`
+- [x] `__repr__(self)`
+- [x] `__setitem__(self, idx, hsps)`
+- [x] `__str__(self)`
+- [x] `append(self, hsp)`
+- [x] `description`
+- [x] `description_all`
+- [x] `filter(self, func=None)`
+- [x] `fragments`
+- [x] `hsps`
+- [x] `id`
+- [x] `id_all`
+- [x] `index(self, hsp)`
+- [x] `map(self, func=None)`
+- [x] `pop(self, index=-1)`
+- [x] `query_description`
+- [x] `query_id`
+- [x] `sort(self, key=None, reverse=False, in_place=True)`
+
+### Bio.SearchIO.HSP
+
+- [x] `__contains__(self, fragment)`
+- [x] `__delitem__(self, idx)`
+- [-] `__eq__(self, value, /)`
+- [-] `__ge__(self, value, /)`
+- [x] `__getitem__(self, idx)`
+- [-] `__gt__(self, value, /)`
+- [-] `__hash__(self, /)`
+- [x] `__init__(self, fragments=(), output_index=-1)`
+- [x] `__iter__(self)`
+- [-] `__le__(self, value, /)`
+- [x] `__len__(self)`
+- [-] `__lt__(self, value, /)`
+- [x] `__repr__(self)`
+- [x] `__setitem__(self, idx, fragments)`
+- [x] `__str__(self)`
+- [x] `aln`
+- [x] `aln_all`
+- [x] `aln_annotation`
+- [x] `aln_annotation_all`
+- [x] `aln_span`
+- [x] `fragment`
+- [x] `fragments`
+- [x] `hit`
+- [x] `hit_all`
+- [x] `hit_description`
+- [x] `hit_end`
+- [x] `hit_end_all`
+- [x] `hit_features`
+- [x] `hit_features_all`
+- [x] `hit_frame`
+- [x] `hit_frame_all`
+- [x] `hit_id`
+- [x] `hit_inter_ranges`
+- [x] `hit_inter_spans`
+- [x] `hit_range`
+- [x] `hit_range_all`
+- [x] `hit_span`
+- [x] `hit_span_all`
+- [x] `hit_start`
+- [x] `hit_start_all`
+- [x] `hit_strand`
+- [x] `hit_strand_all`
+- [x] `is_fragmented`
+- [x] `molecule_type`
+- [x] `query`
+- [x] `query_all`
+- [x] `query_description`
+- [x] `query_end`
+- [x] `query_end_all`
+- [x] `query_features`
+- [x] `query_features_all`
+- [x] `query_frame`
+- [x] `query_frame_all`
+- [x] `query_id`
+- [x] `query_inter_ranges`
+- [x] `query_inter_spans`
+- [x] `query_range`
+- [x] `query_range_all`
+- [x] `query_span`
+- [x] `query_span_all`
+- [x] `query_start`
+- [x] `query_start_all`
+- [x] `query_strand`
+- [x] `query_strand_all`
+
+### Bio.SearchIO.HSPFragment
+
+- [-] `__eq__(self, value, /)`
+- [-] `__ge__(self, value, /)`
+- [x] `__getitem__(self, idx)`
+- [-] `__gt__(self, value, /)`
+- [-] `__hash__(self, /)`
+- [x] `__init__(self, hit_id='<unknown id>', query_id='<unknown id>', hit=None, query=None, molecule_type=None)`
+- [-] `__le__(self, value, /)`
+- [x] `__len__(self)`
+- [-] `__lt__(self, value, /)`
+- [x] `__repr__(self)`
+- [x] `__str__(self)`
+- [x] `aln`
+- [x] `aln_span`
+- [x] `hit`
+- [x] `hit_description`
+- [x] `hit_end`
+- [x] `hit_features`
+- [x] `hit_frame`
+- [x] `hit_id`
+- [x] `hit_range`
+- [x] `hit_span`
+- [x] `hit_start`
+- [x] `hit_strand`
+- [x] `molecule_type`
+- [x] `query`
+- [x] `query_description`
+- [x] `query_end`
+- [x] `query_features`
+- [x] `query_frame`
+- [x] `query_id`
+- [x] `query_range`
+- [x] `query_span`
+- [x] `query_start`
+- [x] `query_strand`
