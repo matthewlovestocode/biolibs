@@ -1,6 +1,33 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "rootDir": "src", "outDir": "dist" },
-  "include": ["src"],
-  "references": [ { "path": "../core" }, { "path": "../seq" }, { "path": "../seqrecord" }, { "path": "../seqfeature" }, { "path": "../align" }, { "path": "../seqio" } ]
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": [
+    "src"
+  ],
+  "references": [
+    {
+      "path": "../core"
+    },
+    {
+      "path": "../bgzf"
+    },
+    {
+      "path": "../seq"
+    },
+    {
+      "path": "../seqrecord"
+    },
+    {
+      "path": "../seqfeature"
+    },
+    {
+      "path": "../align"
+    },
+    {
+      "path": "../seqio"
+    }
+  ]
 }

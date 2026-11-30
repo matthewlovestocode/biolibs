@@ -7,6 +7,7 @@
  * character, including what had been written when a writer gave up.
  */
 import { readFileSync } from "node:fs";
+import { BgzfWriter } from "@biolibs/bgzf";
 import { captureWarnings, sha1 } from "@biolibs/core";
 import { type HSP, type HSPFragment, type Hit, type QueryResult, TextSink, camel, convert, index, parse, read, setAttr, toDict, write, type IndexOptions, type ParseOptions, type WriteOptions } from "@biolibs/searchio";
 import { SeqRecord } from "@biolibs/seqrecord";
@@ -139,6 +140,22 @@ const KEYS: { [name: string]: (q: QueryResult) => unknown } = { upper: (q) => (q
 const INDEX_KEYS: { [name: string]: (key: string) => string } = { upper: (k) => k.toUpperCase(), same: () => "same", first: (k) => k.split("|")[0]! };
 const cases = (kind: string) => golden.cases.map((c, n) => [n, c] as const).filter(([, c]) => c.kind === kind);
 /** A file as text or as bytes, turn about: the readers take either. */
+/** Bytes from the hex a case carries. */
+const unhex = (hex: string): Uint8Array => Uint8Array.from({ length: hex.length / 2 }, (_, i) => Number.parseInt(hex.slice(i * 2, i * 2 + 2), 16));
+
+/**
+ * Text as a BGZF file, as the generator's `bgzipped` writes one: in one go if `step` is 0, or `step` bytes to a
+ * block. The bgzf package's writer gives Biopython's bytes, which its own golden cases hold it to.
+ */
+function bgzipped(text: string, step: number): Uint8Array {
+  const data = new TextEncoder().encode(text);
+  const writer = new BgzfWriter();
+  if (step === 0) writer.write(data);
+  else for (let i = 0; i < data.length; i += step) { writer.write(data.subarray(i, i + step)); writer.flush(); }
+  writer.close();
+  return writer.getvalue();
+}
+
 const given = (text: string, n: number): string | Uint8Array => (n % 2 === 0 ? text : new TextEncoder().encode(text));
 
 /**
@@ -216,7 +233,9 @@ export function replay(name: string, title: string): Golden {
         if (c.hang === true) continue;
         const keyFunction = c.key === null ? null : INDEX_KEYS[c.key as string]!;
         const got = outcome(() => {
-          const idx = index(textOf(c.src), c.fmt, { ...(options(c.opts) as IndexOptions), keyFunction, name: "FILE" });
+          // A case may give the file as bytes, or ask for its text as BGZF with so many bytes to a block.
+          const source = c.hex !== undefined ? unhex(c.hex as string) : c.bgzf !== undefined ? bgzipped(textOf(c.src), c.bgzf as number) : textOf(c.src);
+          const idx = index(source, c.fmt, { ...(options(c.opts) as IndexOptions), keyFunction, name: "FILE" });
           const entries = [...idx.keys()].map((k) => {
             const entry: { [name: string]: Json } = {};
             try {
@@ -247,7 +266,7 @@ export function replay(name: string, title: string): Golden {
           ...out, missing: normal(out.missing),
           entries: out.entries.map((e) => ({ ...e, ...(e.raw_exc !== undefined ? { raw_exc: normal(e.raw_exc as Exc) } : {}), ...(e.get_exc !== undefined ? { get_exc: normal(e.get_exc as Exc) } : {}) })),
         };
-        expect({ out: got.value, exc: got.exc }, `case ${n}: ${c.fmt} ${JSON.stringify(c.src).slice(0, 60)} ${JSON.stringify(c.opts)} ${String(c.key)}`).toEqual({ out: wanted, exc: normal(c.exc as Exc | undefined) });
+        expect({ out: got.value, exc: got.exc }, `case ${n}: ${c.fmt} ${JSON.stringify(c.src ?? c.hex).slice(0, 60)} ${JSON.stringify(c.opts)} ${String(c.key)} bgzf ${String(c.bgzf)}`).toEqual({ out: wanted, exc: normal(c.exc as Exc | undefined) });
       }
     });
   });

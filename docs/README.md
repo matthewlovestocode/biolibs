@@ -82,7 +82,7 @@ core  <-- seq  <-- nexus  <-- seqio
   +---- restriction  (also uses seq)
   +---- motifs  (also uses seq, align)
   +---- searchio  (also uses seq, seqrecord, seqfeature, align, and seqio for its XML parser)
-  +---- bgzf
+  +---- bgzf  <-- seqio, searchio  (for `index` of a BGZF file)
   +---- gel
   +---- seqmap
   +---- entrez  <-- pdblist      (entrez also uses seqio, for its XML scanner)

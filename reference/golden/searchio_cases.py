@@ -240,15 +240,39 @@ def spoil(rng, doc, fmts, words, subs=80, cuts=15, opts=None):
             parse_case(doc, fmt, opts, edit=("cut", i, rng.randrange(len(doc[i]) + 1)), light=True)
 
 INDEX_KEYS = {"upper": lambda k: k.upper(), "same": lambda k: "same", "first": lambda k: k.split("|")[0]}
-def index_case(lines, fmt, opts=None, key=None, edit=None):
-    """What SearchIO.index makes of a file: its keys, and for each the bytes it would read and what it reads from them."""
+def bgzipped(data, step, path):
+    """Write bytes to a path as BGZF: in one go if `step` is 0, or `step` bytes to a block. The replay makes the
+    same file with the port's writer, whose output is Biopython's byte for byte, so the file is not recorded."""
+    from Bio import bgzf
+    w = bgzf.BgzfWriter(path, "wb")
+    if step == 0:
+        w.write(data)
+    else:
+        for i in range(0, len(data), step):
+            w.write(data[i:i + step])
+            w.flush()
+    w.close()
+
+def index_case(lines, fmt, opts=None, key=None, edit=None, bgzf=None, raw=None):
+    """What SearchIO.index makes of a file: its keys, and for each the bytes it would read and what it reads from them.
+
+    With `bgzf`, the file is BGZF-compressed first (see bgzipped); with `raw`, the file is those bytes and no text."""
     import re
     USED.add("index")
-    src, text = source(lines, edit)
-    case = {"kind": "index", "fmt": fmt, "src": src, "opts": opts or {}, "key": key}
     path = os.path.join(TMP, "indexed")
-    with open(path, "w", newline="", encoding="utf-8") as f:
-        f.write(text)
+    if raw is not None:
+        case = {"kind": "index", "fmt": fmt, "hex": raw.hex(), "opts": opts or {}, "key": key}
+        with open(path, "wb") as f:
+            f.write(raw)
+    else:
+        src, text = source(lines, edit)
+        case = {"kind": "index", "fmt": fmt, "src": src, "opts": opts or {}, "key": key}
+        if bgzf is not None:
+            case["bgzf"] = bgzf
+            bgzipped(text.encode("utf-8"), bgzf, path)
+        else:
+            with open(path, "w", newline="", encoding="utf-8") as f:
+                f.write(text)
     def run():
         try:
             idx = SearchIO.index(path, fmt, key_function=INDEX_KEYS[key] if key else None, **(opts or {}))
@@ -293,6 +317,13 @@ def index_suite(doc, fmt, opts=None, spoiled=True):
     if spoiled:
         for i in range(len(doc) - 1):
             index_case(doc, fmt, opts, edit=("del", i, None))
+    # The same file as BGZF: in one block, and in blocks small enough that queries and lines run across them.
+    for step in (0, 4000, 300, 61):
+        index_case(doc, fmt, opts, bgzf=step)
+    index_case(doc, fmt, opts, "upper", bgzf=97)
+    if spoiled:
+        for i in range(0, len(doc) - 1, 4):
+            index_case(doc, fmt, opts, edit=("del", i, None), bgzf=131)
 
 def finish(out):
     """Write the golden file, and say what is in it."""

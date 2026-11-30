@@ -9,7 +9,8 @@
     "@biolibs/seqrecord": "^1.0.0",
     "@biolibs/align": "^1.0.0",
     "@biolibs/nexus": "^1.0.0",
-    "@biolibs/pdb": "^1.0.0"
+    "@biolibs/pdb": "^1.0.0",
+    "@biolibs/bgzf": "^0.1.0"
   },
   "description": "Read and write sequence files, verified against Biopython: 49 formats in and 26 out, text, binary and XML, plus index for on-demand access. No file system, so it runs in the browser (Bio.SeqIO)",
   "engines": {

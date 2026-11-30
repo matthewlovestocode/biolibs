@@ -50,7 +50,14 @@ export class BlastXmlIndexer extends SearchIndexer {
   constructor(source: string | Uint8Array, options: BlastXmlParserOptions = {}) {
     super(source);
     // The head of the file is read once, as the reader reads it, and given to the reader of each query's block.
-    const head = new BlastXmlParser(source, options);
+    // A BGZF file's head is in its first blocks; a block that cannot be read matters only if the head needs it.
+    const { data, error } = this.handle.contents();
+    let head: BlastXmlParser;
+    try {
+      head = new BlastXmlParser(typeof source === "string" ? source : data, options);
+    } catch (e) {
+      throw error ?? e;
+    }
     this.meta = head.meta;
     this.fallback = head.fallback;
   }

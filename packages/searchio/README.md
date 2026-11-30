@@ -219,8 +219,9 @@ whole and in parts. 1,966 cases read.
 **FASTA, HHsuite and InterProScan: 1,136, 547 and 674 cases** (`gen_searchio_fasta_cases.py`,
 `gen_searchio_hhsuite_cases.py`, `gen_searchio_interproscan_cases.py`), made and spoiled the same way.
 
-**`index`: 2,533 cases**, recorded by the same generators: each format's files indexed as they are,
-keyed three other ways, and with each line gone in turn — the keys, the bytes each key stands for (by
+**`index`: 4,122 cases**, recorded by the same generators: each format's files indexed as they are,
+keyed three other ways, with each line gone in turn, and (1,589 of them) as BGZF in blocks small
+enough that queries and lines run across them — the keys, the bytes each key stands for (by
 length and digest), and what is read from them.
 
 **Infernal: 1,067 cases** (`gen_searchio_infernal_cases.py`): one random search as the table in each
@@ -231,8 +232,8 @@ stretches left out, and without alignments at all.
 Where the claim stops:
 
 - **`index_db` is not ported.** It keeps its index in an SQLite file, and nothing here touches a file
-  system; the checklist marks it as it marks `Bio.SeqIO.index_db`. Nor does `index` read BGZF-compressed
-  files, as Biopython's can.
+  system; the checklist marks it as it marks `Bio.SeqIO.index_db`. `index` does read BGZF-compressed
+  files, as Biopython's does, through [`@biolibs/bgzf`](../bgzf); plain gzip is refused.
 - **A query read back from an index is read from text with its line ends made plain**, where Biopython
   reads the bytes as they are. Only a file with carriage returns could show the difference, and the
   cases with them do not.

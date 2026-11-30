@@ -34,6 +34,6 @@ Two things underneath had to be exact for that:
 - **A negative read of a handle is "everything"**, as with `BytesIO`; a real file in Python refuses one. Only a block whose stated size is smaller than its own header gets there.
 - **One zlib message differs on a Mac**: Apple's zlib says "invalid literal/length/distance code" where stock zlib, and the port, name which of the two it was. The replay allows for it.
 
-## Not yet
+## Where it is used
 
-`index` in `searchio` and `seqio` does not read BGZF files, which Biopython's does. That is now possible and is the next step.
+`index` in `searchio` and `seqio` reads a BGZF file through `BgzfReader`, as Biopython's `index` does: 1,589 and 377 of their recorded cases are BGZF or gzip files.

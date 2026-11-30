@@ -1,7 +1,7 @@
 # @biolibs/seqio
 
-A TypeScript port of Biopython's `Bio.SeqIO`: read and write sequence files as `SeqRecord`s. Verified against Biopython 1.88 with **37,552 recorded cases**: 35,067 over the 38 format families,
-1,964 for `index`, and 521 malformed-XML cases. All 81 checklist items are at parity — **49 formats
+A TypeScript port of Biopython's `Bio.SeqIO`: read and write sequence files as `SeqRecord`s. Verified against Biopython 1.88 with **37,929 recorded cases**: 35,067 over the 38 format families,
+2,341 for `index`, and 521 malformed-XML cases. All 81 checklist items are at parity — **49 formats
 readable, 26 writable** — with `index_db` the one exception, since its index lives in an SQLite file and
 nothing here touches a file system. See [PARITY.md](../PARITY.md) for the item-by-item list, and
 [the package README](../packages/seqio/README.md) for the API with worked examples.
@@ -53,7 +53,7 @@ records.get("b");              // parsed on demand; the same object comes back i
 records.getRaw("b");           // the record's bytes exactly as in the file
 ```
 
-`index` keeps only keys and byte offsets and parses a record when asked, like Biopython. The source is the file's contents, as everywhere here (a string is encoded as UTF-8, so offsets are byte offsets; pass a `Uint8Array` for other encodings). Everything else follows Biopython: keys come from the first word after the record marker, except GenBank (LOCUS, replaced by ACCESSION, then by `VERSION` when it is `acc.n`), EMBL/IMGT (ID, replaced by AC or by `ID.version` from SV), Swiss-Prot (first accession), UniProt XML (first `<accession>`), IntelliGenetics and FASTQ (including line-wrapped records). A repeated key raises `ValueError("Duplicate key 'x'")`, a record whose parsed id differs from the indexed key raises `Key did not match`, and `has(key)` parses the record (as Python's `in` does), so it throws if that record is damaged. `size`, iteration and `getRaw` never parse. Indexing damaged files may succeed, with the error surfacing at `get`; the golden cases include such files. **Not ported:** `index_db`, which keeps its index in an SQLite file.
+`index` keeps only keys and byte offsets and parses a record when asked, like Biopython. A BGZF file is read through the `bgzf` package, as Biopython reads one, and plain gzip is refused in Biopython's words; 357 of the cases are files indexed again as BGZF, in blocks small enough that records and lines run across them. The one exception is SFF, which is not read by line: a BGZF-compressed SFF file raises `NotImplementedError` here. The source is the file's contents, as everywhere here (a string is encoded as UTF-8, so offsets are byte offsets; pass a `Uint8Array` for other encodings). Everything else follows Biopython: keys come from the first word after the record marker, except GenBank (LOCUS, replaced by ACCESSION, then by `VERSION` when it is `acc.n`), EMBL/IMGT (ID, replaced by AC or by `ID.version` from SV), Swiss-Prot (first accession), UniProt XML (first `<accession>`), IntelliGenetics and FASTQ (including line-wrapped records). A repeated key raises `ValueError("Duplicate key 'x'")`, a record whose parsed id differs from the indexed key raises `Key did not match`, and `has(key)` parses the record (as Python's `in` does), so it throws if that record is damaged. `size`, iteration and `getRaw` never parse. Indexing damaged files may succeed, with the error surfacing at `get`; the golden cases include such files. **Not ported:** `index_db`, which keeps its index in an SQLite file.
 
 ## Reading part of a large file
 

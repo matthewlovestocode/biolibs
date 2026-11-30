@@ -3,16 +3,16 @@
 A TypeScript port of Biopython's `Bio.SearchIO`: **all 143 items** at parity
 ([checklist](parity/Bio.SearchIO.md)), verified against Biopython 1.88. The object model — `QueryResult`, `Hit`,
 `HSP`, `HSPFragment` — by **453 recorded programs of 31,962 steps**; `parse`, `read`, `write`, `convert`, `to_dict`
-and `index` by **18,916 recorded cases** over every format Biopython reads:
+and `index` by **20,505 recorded cases** over every format Biopython reads:
 
 | Tool | Formats | Cases | of which `index` |
 |---|---|---|---|
-| BLAST | `blast-tab`, `blast-xml` | 4,902 | 416 |
-| BLAT | `blat-psl` | 2,741 | 115 |
-| HMMER | `hmmer3-tab`, three `-domtab`s, `hmmer3-text`, `hmmer2-text` | 4,223 | 774 |
-| Exonerate | `exonerate-text`, `-vulgar`, `-cigar` | 2,872 | 474 |
-| FASTA | `fasta-m10` | 1,622 | 486 |
-| Infernal | `infernal-tab`, `infernal-text` | 1,333 | 266 |
+| BLAST | `blast-tab`, `blast-xml` | 5,207 | 721 |
+| BLAT | `blat-psl` | 2,836 | 210 |
+| HMMER | `hmmer3-tab`, three `-domtab`s, `hmmer3-text`, `hmmer2-text` | 4,830 | 1,381 |
+| Exonerate | `exonerate-text`, `-vulgar`, `-cigar` | 3,130 | 732 |
+| FASTA | `fasta-m10` | 1,784 | 648 |
+| Infernal | `infernal-tab`, `infernal-text` | 1,495 | 428 |
 | InterProScan | `interproscan-xml` | 675 | 1 |
 | HHsuite | `hhsuite2-text`, `hhsuite3-text` | 548 | 1 |
 
@@ -100,7 +100,14 @@ are asked for. Biopython does it with an indexer for each format that reads the 
   the query's column by position in the string; HMMER's table indexers take a comment line after the rows for a
   row; a commented BLAST file with no closing line loses its last query; and Exonerate's and BLAST's indexers
   need each alignment and each `<Iteration>` to start on a line of its own.
-- **Seventeen files** Biopython never finishes indexing are an error here, as with the readers.
+- **BGZF.** A file that starts as gzip does is opened with the `bgzf` package's `BgzfReader`, as Biopython opens
+  it: the indexers then read the lines of the data inside, and their offsets are virtual offsets. Plain gzip is
+  refused, in Biopython's words. 1,589 of the index cases are the same files as BGZF — in one block, and in
+  blocks of 4,000, 300, 131, 97 and 61 bytes, so that queries and single lines run across blocks — and files
+  that start as gzip but are cut short or wrong. The BLAST XML indexer reads the head of the file from the
+  data inside; a block that cannot be read is only complained of if the head cannot be read without it,
+  where Biopython's reader, which reads the open file, might meet it sooner.
+- **20 files** Biopython never finishes indexing are an error here, as with the readers.
 
 ## Source layout
 

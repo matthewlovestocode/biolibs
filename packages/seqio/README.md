@@ -24,14 +24,14 @@ written, the exception type *and* message, the warnings. The tests replay those 
 |---|---|---|
 | `Bio.SeqIO` | **81 / 81** | [Bio.SeqIO.md](../../docs/parity/Bio.SeqIO.md) |
 
-**37,552 recorded cases** against Biopython 1.88 — 35,067 over 38 format files, 1,964 for `index`, and
+**37,929 recorded cases** against Biopython 1.88 — 35,067 over 38 format files, 2,341 for `index`, and
 521 malformed-XML cases. The golden files come to 48 MB, which is most of this repository's test data. Each format is driven over valid files, truncated files, files with the wrong
 format's content, and the specific malformations its parser has rules for.
 
 One item is marked non-applicable:
 
 - **`index_db` is not ported.** It keeps its index in an SQLite file, and this package does no file-system
-  access at all. `index` — the in-memory equivalent — is ported and verified over **1,964 cases**.
+  access at all. `index` — the in-memory equivalent — is ported and verified over **2,341 cases**, 357 of them BGZF files.
 
 Where the port deliberately differs:
 
@@ -317,7 +317,7 @@ npx vitest run packages/seqio/test
 | File | What it checks |
 |---|---|
 | `test/golden.test.ts` | 35,067 recorded cases over 38 formats: parse, read, write and convert, with the records, the output text, the exceptions and the warnings |
-| `test/index.test.ts` | 1,964 `index` cases: every key, its raw bytes, its parsed record, and the probes for a missing key |
+| `test/index.test.ts` | 2,341 `index` cases: every key, its raw bytes, its parsed record, and the probes for a missing key |
 | `test/api.test.ts` | the TypeScript-only surface: the handles, the registries, custom readers and writers, the struct helpers |
 | `test/xml-errors.test.ts` | 521 malformed-XML cases, comparing `SAXParseException` messages |
 | `test/twobit-window.test.ts` | `TwoBitWindow` against `TwoBitIterator` on the same bytes, over the golden twoBit files and a 310,000-base file in both byte orders; and a count of the bytes it reads |
@@ -348,6 +348,9 @@ manifest that only instrument-produced SFF files carry.
   a wrapped file gets `Perhaps this file is using FASTA line wrapping?` rather than silently parsing.
 - **`index` keeps the whole file in memory**, since there is nothing to seek on. It saves the *parsing*,
   not the bytes.
+- **`index` reads BGZF files**, through [`@biolibs/bgzf`](../bgzf), and refuses plain gzip as Biopython
+  does. The exception is SFF, which is not read by line: a BGZF-compressed SFF file raises
+  `NotImplementedError`, where what Biopython does with one depends on where its blocks fall.
 - **The alignment formats come back as records**, one per row. `@biolibs/align`'s own `parse` gives you the
   alignment object instead; this package's bridge is the `Bio.SeqIO`-shaped view of the same file.
 - **SnapGene, GCK and 2bit are read-only here**, as they are in Biopython. `xdna` and `nib` write.

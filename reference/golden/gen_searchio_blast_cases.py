@@ -431,5 +431,23 @@ for text in ([""], ["\n"], ["q\th\t1\t1\t0\t0\t1\t1\t1\t1\t1\t1"], ["q\th\t1\t1\
     index_case(text, "blast-xml")
 for fmt in (None, 5, "BLAST-XML", "nope", "hhsuite2-text", "interproscan-xml", "blast-text"):
     index_case(plain[0], fmt)
+# Files that start as gzip does: plain gzip, which cannot be indexed; BGZF that is cut short or has a field
+# wrong; and BGZF with something else after it.
+import gzip, struct, tempfile, zlib
+from Bio import bgzf as _bgzf
+_text = "\n".join(plain[0]).encode()
+_path = os.path.join(tempfile.mkdtemp(), "z")
+_w = _bgzf.BgzfWriter(_path, "wb"); _w.write(_text[:len(_text) // 2]); _w.flush(); _w.write(_text[len(_text) // 2:]); _w.close()
+_good = open(_path, "rb").read()
+def _block(data, extra):
+    c = zlib.compressobj(6, zlib.DEFLATED, -15)
+    body = c.compress(data) + c.flush()
+    return b"\x1f\x8b\x08\x04" + struct.pack("<LBBH", 0, 0, 255, len(extra)) + extra + body + struct.pack("<II", zlib.crc32(data), len(data))
+_first = struct.unpack("<H", _good[16:18])[0] + 1
+for raw in (gzip.compress(_text, mtime=0), b"\x1f\x8b", b"\x1f\x8b\x08\x04", b"\x1f\x8bnot gzip at all\n", _good[:10], _good[:17], _good[:40], _good[:_first - 3], _good[:_first + 9],
+            _good[:-28], _good + b"trailing text\n", _good[:_first] + b"junk" + _good[_first:], _good[:30] + bytes([_good[30] ^ 0x55]) + _good[31:],
+            _good[:_first - 6] + b"\x00" + _good[_first - 5:], _block(_text, b"BC\x03\x00\x20\x00\x00"), _block(_text, b"XY\x02\x00\x20\x00"),
+            _block(_text, b"BC\x02\x00\x20\x00BC\x02\x00\x20\x00"), _block(_text, b"BC\x02\x00\x20\x00XY\x09\x00"), _block(_text, b"")):
+    index_case(None, "blast-tab", raw=raw)
 
 finish(OUT)

@@ -8,7 +8,7 @@
  * Ion Torrent's files carry none — and this does the same.
  */
 
-import { pyDecodeUtf8, pyBytesRepr, AssertionError, ValueError, warn } from "@biolibs/core";
+import { pyDecodeUtf8, pyBytesRepr, AssertionError, NotImplementedError, ValueError, warn } from "@biolibs/core";
 import { SeqFileRandomAccess, type Entry } from "../indexing/proxies.js";
 import type { SeqRecord } from "@biolibs/seqrecord";
 import { calcsize, unpack } from "../binary/struct.js";
@@ -149,6 +149,8 @@ export class SffRandomAccess extends SeqFileRandomAccess {
   /** @param bytes - The file. @param format - `"sff"` or `"sff-trim"`. */
   constructor(bytes: Uint8Array, format: string) {
     super(bytes, format);
+    // SFF is not read by line, and what Biopython does with a BGZF one depends on where its blocks fall.
+    if (this.handle.bgzf !== null) throw new NotImplementedError("A BGZF-compressed SFF file cannot be indexed");
     this.stream = new BinaryStream(bytes);
     this.header = readFileHeader(this.stream);
     this.readFlowSize = calcsize(`>${this.header.numberOfFlowsPerRead}H`);
