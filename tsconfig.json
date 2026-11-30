@@ -11,6 +11,9 @@
       "path": "packages/assembly2"
     },
     {
+      "path": "packages/bgzf"
+    },
+    {
       "path": "packages/bionet"
     },
     {
@@ -44,6 +47,9 @@
       "path": "packages/bionet-tools"
     },
     {
+      "path": "packages/blast"
+    },
+    {
       "path": "packages/cloning"
     },
     {
@@ -57,12 +63,6 @@
     },
     {
       "path": "packages/entrez"
-    },
-    {
-      "path": "packages/blast"
-    },
-    {
-      "path": "packages/searchio"
     },
     {
       "path": "packages/europepmc"
@@ -104,6 +104,9 @@
       "path": "packages/restriction"
     },
     {
+      "path": "packages/searchio"
+    },
+    {
       "path": "packages/seguid"
     },
     {
@@ -122,9 +125,6 @@
       "path": "packages/seqmap"
     },
     {
-      "path": "packages/uniprot"
-    },
-    {
       "path": "packages/seqrecord"
     },
     {
@@ -132,6 +132,9 @@
     },
     {
       "path": "packages/svdsuperimposer"
+    },
+    {
+      "path": "packages/uniprot"
     }
   ]
 }

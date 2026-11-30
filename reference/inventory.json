@@ -2354,7 +2354,7 @@
     "iterhit_keys": "(self)",
     "iterhits": "(self)",
     "iteritems": "(self)",
-    "pop": "(self, hit_key=-1, default=<object object at 0x109f1ff50>)",
+    "pop": "(self, hit_key=-1, default=<object object at 0x109563f50>)",
     "sort": "(self, key=None, reverse=False, in_place=True)"
    },
    "Hit": {
@@ -2489,6 +2489,43 @@
     "query_span": "property",
     "query_start": "property",
     "query_strand": "property"
+   }
+  }
+ },
+ "Bio.bgzf": {
+  "functions": {
+   "BgzfBlocks": "(handle)",
+   "make_virtual_offset": "(block_start_offset, within_block_offset)",
+   "open": "(filename, mode='rb')",
+   "split_virtual_offset": "(virtual_offset)"
+  },
+  "classes": {
+   "BgzfReader": {
+    "__init__": "(self, filename=None, mode='r', fileobj=None, max_cache=100)",
+    "tell": "(self)",
+    "seek": "(self, virtual_offset)",
+    "read": "(self, size=-1)",
+    "readline": "(self)",
+    "__next__": "(self)",
+    "__iter__": "(self)",
+    "close": "(self)",
+    "seekable": "(self)",
+    "isatty": "(self)",
+    "fileno": "(self)",
+    "__enter__": "(self)",
+    "__exit__": "(self, type, value, traceback)"
+   },
+   "BgzfWriter": {
+    "__init__": "(self, filename=None, mode='w', fileobj=None, compresslevel=6)",
+    "write": "(self, data)",
+    "flush": "(self)",
+    "close": "(self)",
+    "tell": "(self)",
+    "seekable": "(self)",
+    "isatty": "(self)",
+    "fileno": "(self)",
+    "__enter__": "(self)",
+    "__exit__": "(self, type, value, traceback)"
    }
   }
  },

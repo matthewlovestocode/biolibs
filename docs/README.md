@@ -19,6 +19,7 @@ biolibs is a set of small, dependency-free TypeScript libraries for bioinformati
 | `@biolibs/entrez` | `Bio.Entrez`: the eight NCBI E-utilities, with the requests, rate limit and retries Biopython uses, and `read` and `parse` with the `Bio.Entrez.Parser` behind them — NCBI's XML read by its DTD, over a stand-in for expat. Fetches text for `seqio` to parse | [entrez.md](entrez.md) |
 | `@biolibs/opencloning` | `pydna.opencloning_models`: a cloning plan in the OpenCloning data model — written, sent, and checked by replaying every step. Steps it cannot run are carried as data | [opencloning.md](opencloning.md) |
 | `@biolibs/assembly2` | `pydna.assembly2`, `pydna.primer`: the assembly engine — Gibson, In-Fusion, fusion PCR, in-vivo assembly, ligation, Golden Gate and PCR, with the provenance each product carries. Recombination is not ported | [assembly2.md](assembly2.md) |
+| `@biolibs/bgzf` | `Bio.bgzf`: BGZF read at any virtual offset, written as Biopython writes it, and listed block by block; a file is its bytes or a `BytesIO` | [bgzf.md](bgzf.md) |
 | `@biolibs/pdblist` | `Bio.PDB.PDBList`: structure and assembly files fetched from the Protein Data Bank and unpacked, and the archive's lists of entries. Returns files for `pdb` to parse; the methods that keep a copy on disk are not applicable | [pdblist.md](pdblist.md) |
 | `@biolibs/pdb` | `Bio.PDB` first slice: `Structure`/`Model`/`Chain`/`Residue`/`Atom` (with disorder), `StructureBuilder`, PDB and mmCIF parsers (`PDBParser`, `MMCIFParser`, `MMCIF2Dict`), PDB header parsing, the `PDBIO`/`MMCIFIO` writers, `Vector`/rotation geometry, polypeptide building, superposition, neighbor search and surface areas | [pdb.md](pdb.md) |
 | `@biolibs/motifs` | `Bio.motifs`: motifs, position matrices, scoring and thresholds, JASPAR, TRANSFAC and Cluster-Buster formats | [motifs.md](motifs.md) |
@@ -81,6 +82,7 @@ core  <-- seq  <-- nexus  <-- seqio
   +---- restriction  (also uses seq)
   +---- motifs  (also uses seq, align)
   +---- searchio  (also uses seq, seqrecord, seqfeature, align, and seqio for its XML parser)
+  +---- bgzf
   +---- gel
   +---- seqmap
   +---- entrez  <-- pdblist      (entrez also uses seqio, for its XML scanner)

@@ -14,6 +14,15 @@ export class ZlibError extends ValueError {
   override name = "error";
 }
 
+/** Python's wording for a stream that stops before it says it has ended. */
+const CUT_SHORT = "Error -5 while decompressing data: incomplete or truncated stream";
+
+/**
+ * Raised when the data runs out, as distinct from data that is wrong. {@link inflateRawPartial} catches it and
+ * hands back what was decompressed up to there, which is what a Python `decompressobj` does.
+ */
+class Truncated extends ZlibError {}
+
 /** Reads a bit stream least-significant bit first, which is the order DEFLATE packs its codes in. */
 class BitReader {
   private pos = 0;
@@ -30,7 +39,7 @@ class BitReader {
   bits(n: number): number {
     let out = 0;
     for (let i = 0; i < n; i++) {
-      if (this.pos >= this.data.length) throw new ZlibError("Error -5 while decompressing data: incomplete or truncated stream");
+      if (this.pos >= this.data.length) throw new Truncated(CUT_SHORT);
       out |= ((this.data[this.pos]! >> this.bit) & 1) << i;
       this.bit += 1;
       if (this.bit === 8) { this.bit = 0; this.pos += 1; }
@@ -45,9 +54,16 @@ class BitReader {
 
   /** @param n - How many whole bytes to take. @returns Them, from the aligned position. */
   bytes(n: number): Uint8Array {
-    if (this.pos + n > this.data.length) throw new ZlibError("Error -5 while decompressing data: incomplete or truncated stream");
+    if (this.pos + n > this.data.length) throw new Truncated(CUT_SHORT);
     const out = this.data.subarray(this.pos, this.pos + n);
     this.pos += n;
+    return out;
+  }
+
+  /** @param n - How many whole bytes are wanted. @returns As many of them as there are. */
+  bytesUpTo(n: number): Uint8Array {
+    const out = this.data.subarray(this.pos, Math.min(this.pos + n, this.data.length));
+    this.pos += out.length;
     return out;
   }
 
@@ -61,23 +77,49 @@ interface Huffman {
   counts: number[];
   /** The symbols, ordered by code length and then by symbol. */
   symbols: number[];
+  /**
+   * How the code falls short of complete, which zlib allows in two cases: `"empty"` has no codes at all, and
+   * `"single"` has one code, of one bit. Either leaves bit patterns that stand for nothing.
+   */
+  gap: "none" | "empty" | "single";
 }
 
 /**
  * Build the decoding table for a set of code lengths, as RFC 1951 section 3.2.2 describes.
  *
+ * The lengths are checked as zlib's `inflate_table` checks them: a set that claims more codes than there is
+ * room for is refused, and so is one that leaves room unused, except for the two shapes {@link Huffman.gap}
+ * names (and the code-length code may not even be a single code).
+ *
  * @param lengths - The code length of each symbol; zero for a symbol that has no code.
+ * @param what - What the table is for, as zlib's message names it; `"code lengths"` is the strict one.
  * @returns Its decoding table.
+ * @throws {@link ZlibError} for an over-subscribed or incomplete set.
  */
-function huffman(lengths: readonly number[]): Huffman {
+function huffman(lengths: readonly number[], what: "code lengths" | "literal/lengths" | "distances"): Huffman {
   const counts = new Array<number>(16).fill(0);
   for (const l of lengths) counts[l] = counts[l]! + 1;
   counts[0] = 0;
+  let max = 15;
+  while (max > 0 && counts[max] === 0) max -= 1;
+  let gap: Huffman["gap"] = "none";
+  if (max === 0) gap = "empty";
+  else {
+    let left = 1;
+    for (let n = 1; n < 16; n++) {
+      left = left * 2 - counts[n]!;
+      if (left < 0) throw new ZlibError(`Error -3 while decompressing data: invalid ${what} set`);
+    }
+    if (left > 0) {
+      if (what === "code lengths" || max !== 1) throw new ZlibError(`Error -3 while decompressing data: invalid ${what} set`);
+      gap = "single";
+    }
+  }
   const offsets = new Array<number>(16).fill(0);
   for (let n = 1; n < 16; n++) offsets[n] = offsets[n - 1]! + counts[n - 1]!;
   const symbols = new Array<number>(lengths.length).fill(0);
   lengths.forEach((l, sym) => { if (l !== 0) { symbols[offsets[l]!] = sym; offsets[l] = offsets[l]! + 1; } });
-  return { counts, symbols };
+  return { counts, symbols, gap };
 }
 
 /**
@@ -87,10 +129,12 @@ function huffman(lengths: readonly number[]): Huffman {
  * compared against the first code of each length.
  *
  * @param br - The bit stream. @param h - The decoding table.
- * @returns The symbol.
- * @throws {@link ZlibError} for a code the table does not have.
+ * @returns The symbol, or -1 for a bit pattern an incomplete table has no symbol for (one bit is consumed,
+ *   as zlib consumes it).
  */
 function decodeSymbol(br: BitReader, h: Huffman): number {
+  if (h.gap === "empty") { br.bits(1); return -1; }
+  if (h.gap === "single") return br.bits(1) === 0 ? h.symbols[0]! : -1;
   let code = 0, first = 0, index = 0;
   for (let len = 1; len < 16; len++) {
     code |= br.bits(1);
@@ -100,6 +144,7 @@ function decodeSymbol(br: BitReader, h: Huffman): number {
     first = (first + count) << 1;
     code <<= 1;
   }
+  /* v8 ignore next */
   throw new ZlibError("Error -3 while decompressing data: invalid code lengths set");
 }
 
@@ -116,7 +161,7 @@ const CLEN_ORDER = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1
 function fixedLiteral(): Huffman {
   const lengths = new Array<number>(288);
   for (let i = 0; i < 288; i++) lengths[i] = i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8;
-  return huffman(lengths);
+  return huffman(lengths, "literal/lengths");
 }
 
 /** Growable output that also serves as the back-reference window. */
@@ -173,7 +218,9 @@ class Output {
 function inflateInto(data: Uint8Array, out: Output | null): number {
   const br = new BitReader(data);
   const fixedLit = fixedLiteral();
-  const fixedDist = huffman(new Array<number>(30).fill(5));
+  // Thirty distance codes of five bits leave two patterns unused; they are given codes here so that the set is
+  // complete, and are refused as distances when they turn up, as zlib's fixed table refuses them.
+  const fixedDist = huffman(new Array<number>(32).fill(5), "distances");
 
   for (;;) {
     const last = br.bits(1);
@@ -184,32 +231,42 @@ function inflateInto(data: Uint8Array, out: Output | null): number {
       const header = br.bytes(4);
       const len = header[0]! | (header[1]! << 8), nlen = header[2]! | (header[3]! << 8);
       if ((len ^ 0xffff) !== nlen) throw new ZlibError("Error -3 while decompressing data: invalid stored block lengths");
-      const block = br.bytes(len);
+      const block = br.bytesUpTo(len);
       out?.push(block);
+      if (block.length < len) throw new Truncated(CUT_SHORT);
     } else if (type === 1 || type === 2) {
       let lit = fixedLit, dist = fixedDist;
       if (type === 2) {
         // A dynamic block carries its own two tables, themselves Huffman-coded.
         const hlit = br.bits(5) + 257, hdist = br.bits(5) + 1, hclen = br.bits(4) + 4;
+        if (hlit > 286 || hdist > 30) throw new ZlibError("Error -3 while decompressing data: too many length or distance symbols");
         const clens = new Array<number>(19).fill(0);
         for (let i = 0; i < hclen; i++) clens[CLEN_ORDER[i]!] = br.bits(3);
-        const clenTable = huffman(clens);
+        const clenTable = huffman(clens, "code lengths");
         const lengths: number[] = [];
+        const REPEAT = "Error -3 while decompressing data: invalid bit length repeat";
         while (lengths.length < hlit + hdist) {
-          const sym = decodeSymbol(br, clenTable);
-          if (sym < 16) lengths.push(sym);
-          else if (sym === 16) {
+          // A code-length code with no codes in it reads, in zlib, as a run of one-bit zeros.
+          const sym = Math.max(decodeSymbol(br, clenTable), 0);
+          if (sym < 16) { lengths.push(sym); continue; }
+          // zlib takes the repeat count before it looks at whether there is anything to repeat.
+          const count = sym === 16 ? br.bits(2) + 3 : sym === 17 ? br.bits(3) + 3 : br.bits(7) + 11;
+          let value = 0;
+          if (sym === 16) {
             const prev = lengths[lengths.length - 1];
-            if (prev === undefined) throw new ZlibError("Error -3 while decompressing data: invalid bit length repeat");
-            for (let n = br.bits(2) + 3; n > 0; n--) lengths.push(prev);
-          } else if (sym === 17) for (let n = br.bits(3) + 3; n > 0; n--) lengths.push(0);
-          else for (let n = br.bits(7) + 11; n > 0; n--) lengths.push(0);
+            if (prev === undefined) throw new ZlibError(REPEAT);
+            value = prev;
+          }
+          if (lengths.length + count > hlit + hdist) throw new ZlibError(REPEAT);
+          for (let n = count; n > 0; n--) lengths.push(value);
         }
-        lit = huffman(lengths.slice(0, hlit));
-        dist = huffman(lengths.slice(hlit, hlit + hdist));
+        if (lengths[256] === 0) throw new ZlibError("Error -3 while decompressing data: invalid code -- missing end-of-block");
+        lit = huffman(lengths.slice(0, hlit), "literal/lengths");
+        dist = huffman(lengths.slice(hlit, hlit + hdist), "distances");
       }
       for (;;) {
         const sym = decodeSymbol(br, lit);
+        if (sym < 0) throw new ZlibError("Error -3 while decompressing data: invalid literal/length code");
         if (sym < 256) out?.pushByte(sym);
         else if (sym === 256) break;
         else {
@@ -217,7 +274,7 @@ function inflateInto(data: Uint8Array, out: Output | null): number {
           if (li >= LENGTH_BASE.length) throw new ZlibError("Error -3 while decompressing data: invalid literal/length code");
           const length = LENGTH_BASE[li]! + br.bits(LENGTH_EXTRA[li]!);
           const ds = decodeSymbol(br, dist);
-          if (ds >= DIST_BASE.length) throw new ZlibError("Error -3 while decompressing data: invalid distance code");
+          if (ds < 0 || ds >= DIST_BASE.length) throw new ZlibError("Error -3 while decompressing data: invalid distance code");
           const distance = DIST_BASE[ds]! + br.bits(DIST_EXTRA[ds]!);
           out?.copy(distance, length);
         }
@@ -242,6 +299,55 @@ export function inflateRaw(data: Uint8Array): Uint8Array {
   inflateInto(data, out);
   return out.done();
 }
+
+/**
+ * Decompress as much raw DEFLATE data as is there, as a Python `zlib.decompressobj(-15)` does.
+ *
+ * Where {@link inflateRaw} refuses a stream that stops early, this returns what came out before it stopped:
+ * every whole symbol, and of a stored block as many bytes as there are. Bytes after the end of the stream are
+ * left alone. Data that is wrong, rather than short, is still refused.
+ *
+ * @param data - The compressed bytes: possibly cut short, possibly followed by more.
+ * @returns The decompressed bytes, how many bytes of `data` were read, and whether the stream reached its end.
+ * @throws {@link ZlibError} for data that is not valid DEFLATE.
+ * @example
+ * ```ts
+ * inflateRawPartial(Uint8Array.of(0x4b, 0x04));   // { data: Uint8Array [ 97 ], consumed: 2, finished: false }
+ * ```
+ */
+export function inflateRawPartial(data: Uint8Array): { data: Uint8Array; consumed: number; finished: boolean } {
+  const out = new Output();
+  try {
+    const consumed = inflateInto(data, out);
+    return { data: out.done(), consumed, finished: true };
+  } catch (e) {
+    if (!(e instanceof Truncated)) throw e;
+    return { data: out.done(), consumed: data.length, finished: false };
+  }
+}
+
+/**
+ * CRC-32, the checksum gzip and BGZF blocks end with (the same value as Python's `zlib.crc32`).
+ *
+ * @param data - The bytes to sum.
+ * @returns The checksum, as an unsigned 32-bit number.
+ * @example
+ * ```ts
+ * crc32(new TextEncoder().encode("hello"));   // 907060870
+ * ```
+ */
+export function crc32(data: Uint8Array): number {
+  let c = 0xffffffff;
+  for (const byte of data) c = CRC_TABLE[(c ^ byte) & 0xff]! ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+/** The CRC-32 table for the polynomial gzip uses. */
+const CRC_TABLE = Uint32Array.from({ length: 256 }, (_, n) => {
+  let c = n;
+  for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+  return c >>> 0;
+});
 
 /**
  * Decompress raw DEFLATE data that something else may follow, and say where it ended.

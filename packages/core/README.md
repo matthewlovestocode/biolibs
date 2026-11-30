@@ -27,6 +27,7 @@ exception type *and* message — and the tests replay those recordings.
 | CPython 3.15 | **656** over 32 functions | `reference/golden/gen_pycompat_cases.py` → `test/golden/pycompat.json` |
 | CPython's `random.Random` | **227** | every method, seeded, compared value by value |
 | CPython's `zlib` | **370** | 37 inputs × 10 levels, compared **byte for byte** both ways |
+| CPython's `zlib.decompressobj` | **12,349** | streams cut short at every length, with a byte changed, and bytes that were never a stream: the same output or the same error |
 
 A case passes only if the value matches, and where Python raised, the exception type and the exact message
 match too.
@@ -40,8 +41,9 @@ Where that claim stops:
   splits its stored blocks there is a property of the output buffer Python handed it, not of the format.
 - **`int()` is whole-number only.** Python's integers are arbitrary precision; these are JavaScript
   numbers, so `int("99999999999999999999")` is recorded as refused rather than silently rounded.
-- **`ZlibError`'s messages are zlib's**, as Python surfaces them (`Error -3 while decompressing data: …`).
-  They are reproduced for the cases a corrupt file reaches, not for every internal zlib code.
+- **`ZlibError`'s messages are zlib's**, as Python surfaces them (`Error -3 while decompressing data: …`),
+  for every reason zlib has to refuse raw DEFLATE data. One is worded differently by the zlib Apple ships
+  ("invalid literal/length/distance code"); the port gives stock zlib's two messages for it.
 
 ## Install
 
@@ -285,7 +287,7 @@ console.log(pyRandom.random()); // 0.32383276483316237
 
 Also `randrange`, `randbelow`, `choice`, `shuffle`, `gauss`.
 
-### zlib: `deflate`, `inflate`, `deflateRaw`, `inflateRaw`, `inflateRawPrefix`, `adler32`
+### zlib: `deflate`, `inflate`, `deflateRaw`, `inflateRaw`, `inflateRawPrefix`, `inflateRawPartial`, `adler32`, `crc32`
 
 A full deflate implementation, because the file formats need to *write* what zlib writes — not merely
 produce something zlib can read.
@@ -300,6 +302,9 @@ console.log(data.length, z.length);   // 140 18
 console.log(inflate(z).length);       // 140
 console.log(adler32(data));           // 3407882021
 ```
+
+`inflateRawPartial` is Python's `zlib.decompressobj(-15)`: it returns what it could decompress when the
+data stops early, and leaves alone whatever follows the end of the stream. `crc32` is `zlib.crc32`.
 
 ### Hashes: `sha1`, `base64`, `pyBytesRepr`
 

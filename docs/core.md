@@ -6,7 +6,8 @@ with base64. No dependencies, no I/O, no global state beyond the warning handler
 
 Everything with a Python counterpart is **measured** rather than recalled: `reference/golden/
 gen_pycompat_cases.py` runs CPython and records the value, or the exception type *and* message, that each
-function has to reproduce — 656 cases over 32 functions, plus 227 for `random` and 370 for `zlib`. See
+function has to reproduce — 656 cases over 32 functions, plus 227 for `random`, 370 for `zlib` and 12,349 for
+`zlib.decompressobj` on data that is cut short or wrong. See
 [the package README](../packages/core/README.md) for the API with examples.
 
 ## Errors
@@ -97,7 +98,9 @@ from the engine rather than the platform's C library.
 ## DEFLATE (`zlib/`)
 
 `inflate(bytes)` is Python's `zlib.decompress` and `inflateRaw(bytes)` its `wbits=-15` form
-(`inflateRawPrefix(bytes)` also says where the stream ended, which is how gzip's trailer is found); `deflate(bytes,
+(`inflateRawPrefix(bytes)` also says where the stream ended, which is how gzip's trailer is found, and
+`inflateRawPartial(bytes)` is a `decompressobj(-15)`: it returns what it has when the data stops early, which is
+what BGZF needs, with `crc32` for the checksum a gzip member ends with); `deflate(bytes,
 level)` is `zlib.compress` and `deflateRaw` its raw form, with `adler32` for the checksum a zlib stream ends
 with and `ZlibError` (Python's `zlib.error`, whose name is `error`) for data that is not valid. Written out here
 rather than taken from the host, so that the readers and writers that need it work the same under Node, a

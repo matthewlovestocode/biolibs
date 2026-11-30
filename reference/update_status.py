@@ -780,6 +780,16 @@ for f in inv["Bio.SearchIO"]["functions"]:
     if f in searchio_called: mark(f"Bio.SearchIO.{f}")
 mark("Bio.SearchIO.index_db", "na")
 
+# Bio.bgzf: a function or method is done when the golden cases call it; the generator notes each one it
+# calls. `__enter__` and `__exit__` are a `with` block, which the cases run and the replay answers with
+# `close()`, that being all Biopython's do.
+bgzf_used = set(json.load(open(f"{here}/../packages/bgzf/test/golden/bgzf.json"))["used"])
+for f in inv["Bio.bgzf"]["functions"]:
+    if f in bgzf_used: mark(f"Bio.bgzf.{f}")
+for cls, ms in inv["Bio.bgzf"]["classes"].items():
+    for m in ms:
+        if f"{cls}.{m}" in bgzf_used: mark(f"Bio.bgzf.{cls}.{m}")
+
 # Bio.PDB.PDBList: a method is done when the golden cases call it, with the network replaced so that
 # what is recorded is the address it asks for, what it prints and what it would have left on disk.
 # `__init__` is exercised by every one of them, with and without `server` and `verbose`. The methods
