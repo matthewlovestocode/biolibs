@@ -2,7 +2,7 @@
 
 Generated from Biopython 1.88 by `reference/gen_checklist.py`. `[ ]` not started, `[~]` partial (scaffold only), `[x]` verified against Biopython output, `[-]` not applicable (inherited Python/`object`/`BaseException` boilerplate). Comparison, hash and string members that no class but `object` defines are marked `[-]` automatically, from `inventory.py`'s reading of Biopython; a golden case that pins such a member down wins over that and makes it `[x]`. Edit `reference/status.json`, then re-run the script.
 
-**Progress: 2718 / 2718 applicable items verified against Biopython.**
+**Progress: 2747 / 2747 applicable items verified against Biopython.**
 
 Two other libraries are ported too, and counted separately: see the [pydna](../parity-pydna/README.md) and [seguid](../parity-seguid/README.md) checklists.
 
@@ -43,6 +43,14 @@ Two other libraries are ported too, and counted separately: see the [pydna](../p
 | [Bio.Blast](Bio.Blast.md) | 28 | 28 |
 | [Bio.SearchIO](Bio.SearchIO.md) | 143 | 143 |
 | [Bio.bgzf](Bio.bgzf.md) | 27 | 27 |
+| [Bio.Medline](Bio.Medline.md) | 2 | 2 |
+| [Bio.ExPASy.Enzyme](Bio.ExPASy.Enzyme.md) | 5 | 5 |
+| [Bio.ExPASy.Prosite](Bio.ExPASy.Prosite.md) | 3 | 3 |
+| [Bio.ExPASy.Prodoc](Bio.ExPASy.Prodoc.md) | 4 | 4 |
+| [Bio.ExPASy.cellosaurus](Bio.ExPASy.cellosaurus.md) | 5 | 5 |
+| [Bio.KEGG.Compound](Bio.KEGG.Compound.md) | 3 | 3 |
+| [Bio.KEGG.Enzyme](Bio.KEGG.Enzyme.md) | 4 | 4 |
+| [Bio.KEGG.Gene](Bio.KEGG.Gene.md) | 3 | 3 |
 | [Bio.PDB.PDBList](Bio.PDB.PDBList.md) | 9 | 9 |
 | [Bio.Nexus.Nexus](Bio.Nexus.Nexus.md) | 21 | 21 |
 | [Bio.Nexus.Trees](Bio.Nexus.Trees.md) | 39 | 39 |

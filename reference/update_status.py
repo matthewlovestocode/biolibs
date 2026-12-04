@@ -790,6 +790,23 @@ for cls, ms in inv["Bio.bgzf"]["classes"].items():
     for m in ms:
         if f"{cls}.{m}" in bgzf_used: mark(f"Bio.bgzf.{cls}.{m}")
 
+# The record parsers of Bio.Medline, Bio.ExPASy and Bio.KEGG: as for Bio.bgzf, each generator notes what it
+# called -- `parse` and `read` on every file, and a record's constructor and string forms through them.
+TEXT_GOLDEN = {
+    "Bio.Medline": "medline/test/golden/medline.json",
+    "Bio.ExPASy.Enzyme": "expasy/test/golden/enzyme.json", "Bio.ExPASy.Prosite": "expasy/test/golden/prosite.json",
+    "Bio.ExPASy.Prodoc": "expasy/test/golden/prodoc.json", "Bio.ExPASy.cellosaurus": "expasy/test/golden/cellosaurus.json",
+    "Bio.KEGG.Compound": "kegg/test/golden/compound.json", "Bio.KEGG.Enzyme": "kegg/test/golden/enzyme.json",
+    "Bio.KEGG.Gene": "kegg/test/golden/gene.json",
+}
+for mod, path in TEXT_GOLDEN.items():
+    text_used = set(json.load(open(f"{here}/../packages/{path}"))["used"])
+    for f in inv[mod]["functions"]:
+        if f in text_used: mark(f"{mod}.{f}")
+    for cls, ms in inv[mod]["classes"].items():
+        for m in ms:
+            if f"{cls}.{m}" in text_used: mark(f"{mod}.{cls}.{m}")
+
 # Bio.PDB.PDBList: a method is done when the golden cases call it, with the network replaced so that
 # what is recorded is the address it asks for, what it prints and what it would have left on disk.
 # `__init__` is exercised by every one of them, with and without `server` and `verbose`. The methods

@@ -51,6 +51,10 @@ EParser = importlib.import_module('Bio.Entrez.Parser')
 BlastMod = importlib.import_module('Bio.Blast')
 SearchIOMod = importlib.import_module('Bio.SearchIO')
 BgzfMod = importlib.import_module('Bio.bgzf')
+# The line-oriented record parsers: one module for each kind of file.
+TEXT_PARSERS = {name: importlib.import_module(name) for name in (
+    'Bio.Medline', 'Bio.ExPASy.Enzyme', 'Bio.ExPASy.Prosite', 'Bio.ExPASy.Prodoc', 'Bio.ExPASy.cellosaurus',
+    'Bio.KEGG.Compound', 'Bio.KEGG.Enzyme', 'Bio.KEGG.Gene')}
 from Bio.Nexus import Nexus as NexusMod, Trees as TreesMod, Nodes as NodesMod, StandardData as StandardDataMod
 
 # Dunders that carry no Biopython meaning unless a class overrides them. `inspect.getmembers`
@@ -147,6 +151,12 @@ inv = {
   "Bio.SearchIO": {"functions": funcs(SearchIOMod), "classes": {n: members(getattr(SearchIOMod, n)) for n in ("QueryResult", "Hit", "HSP", "HSPFragment")}},
   # Blocked gzip. The two classes are file objects, so only what each defines is listed.
   "Bio.bgzf": {"functions": funcs(BgzfMod), "classes": {n: own(getattr(BgzfMod, n)) for n in ("BgzfReader", "BgzfWriter")}},
+  # Record parsers for Medline, four ExPASy databases and three kinds of KEGG entry. Each is `parse`, sometimes
+  # `read`, and a record class; several of those are dictionaries, so only what a class defines itself is listed,
+  # which for Bio.Medline's is nothing.
+  **{name: {"functions": funcs(mod), "classes": {n: own(c) for n, c in vars(mod).items()
+                                                  if inspect.isclass(c) and c.__module__ == name and own(c)}}
+     for name, mod in TEXT_PARSERS.items()},
   # Downloads from the Protein Data Bank. The methods that keep a copy of the archive on disk are listed
   # because Biopython defines them, and are marked not applicable: there is no disk to keep it on.
   "Bio.PDB.PDBList": {"classes": {"PDBList": members(PList.PDBList)}},

@@ -6,7 +6,7 @@ with base64. No dependencies, no I/O, no global state beyond the warning handler
 
 Everything with a Python counterpart is **measured** rather than recalled: `reference/golden/
 gen_pycompat_cases.py` runs CPython and records the value, or the exception type *and* message, that each
-function has to reproduce — 656 cases over 32 functions, plus 227 for `random`, 370 for `zlib` and 12,349 for
+function has to reproduce — 696 cases over 32 functions, plus 227 for `random`, 370 for `zlib` and 12,349 for
 `zlib.decompressobj` on data that is cut short or wrong. See
 [the package README](../packages/core/README.md) for the API with examples.
 
@@ -79,7 +79,7 @@ shortest round-trip `repr`), `pySum`, `pyChr`, `pyFormatFixed` (`format(x, ".Nf"
 collapses runs), `pyFirstWord`, the `pyIsAscii`/`pyIsLower`/`pyIsPrintable` predicates. Bytes and text:
 `pyBytesRepr`, `pyDecodeUtf8` and `pyDecodeAscii` (strict, with Python's own `UnicodeDecodeError` wording,
 raised as the `ValueError` it is a subclass of; `utf8Fault` and `utf8ErrorMessage` expose the parts).
-And: `pyIter` (iterating a dict gives its keys), `pyRepr` and `pyStr` (`repr`/`str` of `None`, bools, lists, dicts, and objects with `repr()`), `pyTypeName`/`pyClassRepr` (type names for error messages; `registerPythonClasses(module, names)` teaches it `<class 'Bio.X.Y'>`), `pyEquals` (`==` for plain data), `pyTruthy` and `pyContains` (`in`), `PyTuple` (an array that prints as a Python tuple), `pyPercent` (Python's `format % args`) and `PyFloat` (a float that holds a whole number), `pyFormatG` (`%g` / `format(x, "g")`), `pyTextwrapFill` (`textwrap.fill`: tab expansion, breaking after hyphens, `width`, indents and `breakLongWords`), `pyRound` (`round(x)`) and `pyRoundTo` (`round(x, ndigits)`).
+And: `pyIter` (iterating a dict gives its keys), `pyRepr` and `pyStr` (`repr`/`str` of `None`, bools, lists, dicts, and objects with `repr()`; a string is quoted and escaped as Python does it, non-printable characters such as a no-break space included), `pyTypeName`/`pyClassRepr` (type names for error messages; `registerPythonClasses(module, names)` teaches it `<class 'Bio.X.Y'>`), `pyEquals` (`==` for plain data), `pyTruthy` and `pyContains` (`in`), `PyTuple` (an array that prints as a Python tuple), `pyPercent` (Python's `format % args`) and `PyFloat` (a float that holds a whole number), `pyFormatG` (`%g` / `format(x, "g")`), `pyTextwrapFill` (`textwrap.fill`: tab expansion, breaking after hyphens, `width`, indents and `breakLongWords`), `pyRound` (`round(x)`) and `pyRoundTo` (`round(x, ndigits)`).
 
 `pyRoundTo` is worth a note, because `Math.round(x * 10 ** n) / 10 ** n` gets ties wrong twice over: Python rounds a tie to the nearest *even* digit, and it decides what a tie is from the double's exact decimal value rather than from the scaled-up one. `round(0.0625, 3)` is 0.062 for the first reason and `round(0.4165, 3)` is 0.416 for the second — as a double, 0.4165 sits just below the midpoint.
 

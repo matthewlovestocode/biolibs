@@ -1,0 +1,48 @@
+{
+  "bugs": {
+    "url": "https://github.com/matthewlovestocode/biolibs/issues"
+  },
+  "dependencies": {
+    "@biolibs/core": "^1.3.1"
+  },
+  "description": "KEGG's compound, enzyme and gene entries, verified against Biopython: parsed into records and written back in KEGG's layout (Bio.KEGG)",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "homepage": "https://github.com/matthewlovestocode/biolibs/tree/main/packages/kegg#readme",
+  "keywords": [
+    "bioinformatics",
+    "biology",
+    "typescript",
+    "biopython",
+    "kegg",
+    "enzyme",
+    "compound",
+    "pathway",
+    "parser"
+  ],
+  "license": "MIT",
+  "main": "dist/index.js",
+  "name": "@biolibs/kegg",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matthewlovestocode/biolibs.git",
+    "directory": "packages/kegg"
+  },
+  "type": "module",
+  "types": "dist/index.d.ts",
+  "version": "0.1.0"
+}

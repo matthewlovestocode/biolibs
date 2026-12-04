@@ -35,7 +35,7 @@ cases rather than maintained by hand.
 
 | Upstream | Verified | Checklist |
 |---|---|---|
-| Biopython 1.88 | **2,718 / 2,718** | [docs/parity/](docs/parity/README.md) |
+| Biopython 1.88 | **2,747 / 2,747** | [docs/parity/](docs/parity/README.md) |
 | pydna 5.5.16 | **349 / 369** | [docs/parity-pydna/](docs/parity-pydna/README.md) |
 | seguid | **23 / 23** | [docs/parity-seguid/](docs/parity-seguid/README.md) |
 
@@ -68,6 +68,9 @@ absent from the inventory the checklists are generated from until this was notic
 | [`@biolibs/blast`](packages/blast) | `Bio.Blast` | 28 | `qblast`, NCBI's remote BLAST over HTTP — the same Put and Get requests, the same wait page and polling rules — and `parse`, `read` and `write`, which turn its XML results, in the original format or XML2, into records of hits of HSPs, each HSP an `Alignment`. `NCBIXML`, the older reader, is not ported. [README](packages/blast/README.md) |
 | [`@biolibs/searchio`](packages/searchio) | `Bio.SearchIO` | 143 | search results from any tool in one model: `QueryResult`, `Hit`, `HSP` and `HSPFragment`, kept in step with each other, sliced, filtered, sorted and printed as Biopython's are; `parse`, `read`, `write`, `convert` and `toDict` over every format Biopython reads — BLAST, BLAT, HMMER, Exonerate, FASTA, HHsuite, Infernal and InterProScan. `index` gives access by query to a file without reading it all. `index_db` is not ported: its index is an SQLite file. [README](packages/searchio/README.md) |
 | [`@biolibs/bgzf`](packages/bgzf) | `Bio.bgzf` | 27 | BGZF, the blocked gzip of BAM and tabix files: `BgzfReader` with `seek` and `tell` in virtual offsets, `BgzfWriter` whose output is Biopython's byte for byte at every level, `bgzfBlocks`, `makeVirtualOffset`. A file is its bytes. [README](packages/bgzf/README.md) |
+| [`@biolibs/medline`](packages/medline) | `Bio.Medline` | 2 | Medline records, the tagged text PubMed exports: `parse` and `read`, each record a `Map` from mnemonic to a string or a list of strings. [README](packages/medline/README.md) |
+| [`@biolibs/expasy`](packages/expasy) | `Bio.ExPASy.Enzyme`, `.Prosite`, `.Prodoc`, `.cellosaurus` | 17 | the flat files of four ExPASy databases — ENZYME, PROSITE, its documentation, and Cellosaurus — each with `parse`, `read` and a `Record`. The functions that fetch from ExPASy, and `ScanProsite`, are not ported. [README](packages/expasy/README.md) |
+| [`@biolibs/kegg`](packages/kegg) | `Bio.KEGG.Compound`, `.Enzyme`, `.Gene` | 10 | KEGG's compound, enzyme and gene entries: `parse`, and records that write themselves back in KEGG's layout, wrapped by Biopython's rules. `REST`, `KGML` and `Map` are not ported. [README](packages/kegg/README.md) |
 | [`@biolibs/pdblist`](packages/pdblist) | `Bio.PDB.PDBList` | 9 | structure files in five formats and biological assemblies, fetched from the Protein Data Bank and unpacked; the lists of entries, withdrawn entries, weekly changes and assemblies. Returns files, not paths; the methods that keep a copy on disk are not applicable. [README](packages/pdblist/README.md) |
 
 ## Ports of pydna and seguid

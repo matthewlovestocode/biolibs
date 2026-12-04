@@ -1940,6 +1940,76 @@
 },
 {
 "value": {
+"t": "str",
+"v": "a\u00a0b"
+},
+"result": "'a\\xa0b'"
+},
+{
+"value": {
+"t": "str",
+"v": "\u0085"
+},
+"result": "'\\x85'"
+},
+{
+"value": {
+"t": "str",
+"v": "\u2028"
+},
+"result": "'\\u2028'"
+},
+{
+"value": {
+"t": "str",
+"v": "\u200b"
+},
+"result": "'\\u200b'"
+},
+{
+"value": {
+"t": "str",
+"v": "\u3000"
+},
+"result": "'\\u3000'"
+},
+{
+"value": {
+"t": "str",
+"v": "\ue000"
+},
+"result": "'\\ue000'"
+},
+{
+"value": {
+"t": "str",
+"v": "\ud83d\ude00"
+},
+"result": "'\ud83d\ude00'"
+},
+{
+"value": {
+"t": "str",
+"v": "\udb40\udc01"
+},
+"result": "'\\U000e0001'"
+},
+{
+"value": {
+"t": "str",
+"v": "\u007f"
+},
+"result": "'\\x7f'"
+},
+{
+"value": {
+"t": "str",
+"v": "\u00ad"
+},
+"result": "'\\xad'"
+},
+{
+"value": {
 "t": "list",
 "v": []
 },
@@ -2187,6 +2257,76 @@
 "v": "\u0000"
 },
 "result": "\u0000"
+},
+{
+"value": {
+"t": "str",
+"v": "a\u00a0b"
+},
+"result": "a\u00a0b"
+},
+{
+"value": {
+"t": "str",
+"v": "\u0085"
+},
+"result": "\u0085"
+},
+{
+"value": {
+"t": "str",
+"v": "\u2028"
+},
+"result": "\u2028"
+},
+{
+"value": {
+"t": "str",
+"v": "\u200b"
+},
+"result": "\u200b"
+},
+{
+"value": {
+"t": "str",
+"v": "\u3000"
+},
+"result": "\u3000"
+},
+{
+"value": {
+"t": "str",
+"v": "\ue000"
+},
+"result": "\ue000"
+},
+{
+"value": {
+"t": "str",
+"v": "\ud83d\ude00"
+},
+"result": "\ud83d\ude00"
+},
+{
+"value": {
+"t": "str",
+"v": "\udb40\udc01"
+},
+"result": "\udb40\udc01"
+},
+{
+"value": {
+"t": "str",
+"v": "\u007f"
+},
+"result": "\u007f"
+},
+{
+"value": {
+"t": "str",
+"v": "\u00ad"
+},
+"result": "\u00ad"
 },
 {
 "value": {
@@ -2440,6 +2580,76 @@
 },
 {
 "value": {
+"t": "str",
+"v": "a\u00a0b"
+},
+"result": "str"
+},
+{
+"value": {
+"t": "str",
+"v": "\u0085"
+},
+"result": "str"
+},
+{
+"value": {
+"t": "str",
+"v": "\u2028"
+},
+"result": "str"
+},
+{
+"value": {
+"t": "str",
+"v": "\u200b"
+},
+"result": "str"
+},
+{
+"value": {
+"t": "str",
+"v": "\u3000"
+},
+"result": "str"
+},
+{
+"value": {
+"t": "str",
+"v": "\ue000"
+},
+"result": "str"
+},
+{
+"value": {
+"t": "str",
+"v": "\ud83d\ude00"
+},
+"result": "str"
+},
+{
+"value": {
+"t": "str",
+"v": "\udb40\udc01"
+},
+"result": "str"
+},
+{
+"value": {
+"t": "str",
+"v": "\u007f"
+},
+"result": "str"
+},
+{
+"value": {
+"t": "str",
+"v": "\u00ad"
+},
+"result": "str"
+},
+{
+"value": {
 "t": "list",
 "v": []
 },
@@ -2685,6 +2895,76 @@
 "value": {
 "t": "str",
 "v": "\u0000"
+},
+"result": "<class 'str'>"
+},
+{
+"value": {
+"t": "str",
+"v": "a\u00a0b"
+},
+"result": "<class 'str'>"
+},
+{
+"value": {
+"t": "str",
+"v": "\u0085"
+},
+"result": "<class 'str'>"
+},
+{
+"value": {
+"t": "str",
+"v": "\u2028"
+},
+"result": "<class 'str'>"
+},
+{
+"value": {
+"t": "str",
+"v": "\u200b"
+},
+"result": "<class 'str'>"
+},
+{
+"value": {
+"t": "str",
+"v": "\u3000"
+},
+"result": "<class 'str'>"
+},
+{
+"value": {
+"t": "str",
+"v": "\ue000"
+},
+"result": "<class 'str'>"
+},
+{
+"value": {
+"t": "str",
+"v": "\ud83d\ude00"
+},
+"result": "<class 'str'>"
+},
+{
+"value": {
+"t": "str",
+"v": "\udb40\udc01"
+},
+"result": "<class 'str'>"
+},
+{
+"value": {
+"t": "str",
+"v": "\u007f"
+},
+"result": "<class 'str'>"
+},
+{
+"value": {
+"t": "str",
+"v": "\u00ad"
 },
 "result": "<class 'str'>"
 },

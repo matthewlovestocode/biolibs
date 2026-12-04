@@ -68,6 +68,9 @@
       "path": "packages/europepmc"
     },
     {
+      "path": "packages/expasy"
+    },
+    {
       "path": "packages/features"
     },
     {
@@ -78,6 +81,12 @@
     },
     {
       "path": "packages/glossary-react"
+    },
+    {
+      "path": "packages/kegg"
+    },
+    {
+      "path": "packages/medline"
     },
     {
       "path": "packages/motifs"

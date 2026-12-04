@@ -20,6 +20,9 @@ biolibs is a set of small, dependency-free TypeScript libraries for bioinformati
 | `@biolibs/opencloning` | `pydna.opencloning_models`: a cloning plan in the OpenCloning data model — written, sent, and checked by replaying every step. Steps it cannot run are carried as data | [opencloning.md](opencloning.md) |
 | `@biolibs/assembly2` | `pydna.assembly2`, `pydna.primer`: the assembly engine — Gibson, In-Fusion, fusion PCR, in-vivo assembly, ligation, Golden Gate and PCR, with the provenance each product carries. Recombination is not ported | [assembly2.md](assembly2.md) |
 | `@biolibs/bgzf` | `Bio.bgzf`: BGZF read at any virtual offset, written as Biopython writes it, and listed block by block; a file is its bytes or a `BytesIO` | [bgzf.md](bgzf.md) |
+| `@biolibs/medline` | `Bio.Medline`: the tagged text PubMed exports, parsed into records keyed by mnemonic | [medline.md](medline.md) |
+| `@biolibs/expasy` | `Bio.ExPASy`: the flat files of ENZYME, PROSITE, the PROSITE documentation and Cellosaurus, each with `parse`, `read` and a `Record`. The functions that fetch from ExPASy, and `ScanProsite`, are not ported | [expasy.md](expasy.md) |
+| `@biolibs/kegg` | `Bio.KEGG`: compound, enzyme and gene entries parsed into records and written back in KEGG's layout. `REST`, `KGML` and `Map` are not ported | [kegg.md](kegg.md) |
 | `@biolibs/pdblist` | `Bio.PDB.PDBList`: structure and assembly files fetched from the Protein Data Bank and unpacked, and the archive's lists of entries. Returns files for `pdb` to parse; the methods that keep a copy on disk are not applicable | [pdblist.md](pdblist.md) |
 | `@biolibs/pdb` | `Bio.PDB` first slice: `Structure`/`Model`/`Chain`/`Residue`/`Atom` (with disorder), `StructureBuilder`, PDB and mmCIF parsers (`PDBParser`, `MMCIFParser`, `MMCIF2Dict`), PDB header parsing, the `PDBIO`/`MMCIFIO` writers, `Vector`/rotation geometry, polypeptide building, superposition, neighbor search and surface areas | [pdb.md](pdb.md) |
 | `@biolibs/motifs` | `Bio.motifs`: motifs, position matrices, scoring and thresholds, JASPAR, TRANSFAC and Cluster-Buster formats | [motifs.md](motifs.md) |
@@ -83,6 +86,9 @@ core  <-- seq  <-- nexus  <-- seqio
   +---- motifs  (also uses seq, align)
   +---- searchio  (also uses seq, seqrecord, seqfeature, align, and seqio for its XML parser)
   +---- bgzf  <-- seqio, searchio  (for `index` of a BGZF file)
+  +---- medline
+  +---- expasy
+  +---- kegg
   +---- gel
   +---- seqmap
   +---- entrez  <-- pdblist      (entrez also uses seqio, for its XML scanner)

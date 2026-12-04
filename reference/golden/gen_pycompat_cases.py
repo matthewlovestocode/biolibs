@@ -93,7 +93,8 @@ PERCENT_CASES = [
 ]
 #: Values whose `repr()` and `str()` a port has to reproduce.
 REPR_VALUES = [None, True, False, 0, 1, -1, 1.5, "", "a", "a'b", 'a"b', "a\\b", "a\nb", "\t",
-               "é", "\x00", [], [1, 2], ["a"], [None, True], {}, {"a": 1}, {"a": [1, 2]},
+               "é", "\x00", "a\xa0b", "\x85", "\u2028", "\u200b", "\u3000", "\ue000", "\U0001f600", "\U000e0001", "\x7f", "\xad",
+               [], [1, 2], ["a"], [None, True], {}, {"a": 1}, {"a": [1, 2]},
                (), (1,), (1, 2)]
 #: Pairs for `==`, chosen where a loose comparison would get it wrong.
 EQUALS_PAIRS = [(1, 1), (1, 1.0), (1, True), (0, False), (0, None), ("a", "a"), ("a", "b"),

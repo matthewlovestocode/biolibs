@@ -12,7 +12,13 @@ function reprString(s: string): string {
     else if (ch === "\r") out += "\\r";
     else if (ch === "\t") out += "\\t";
     else if (c < 0x20 || c === 0x7f) out += "\\x" + c.toString(16).padStart(2, "0");
-    else out += ch;
+    // Python escapes whatever `str.isprintable()` rejects: control, format, surrogate, private-use and
+    // unassigned characters, and every separator but the ASCII space -- so a no-break space is `\xa0`.
+    else if (c > 0x7f && /[\p{C}\p{Z}]/u.test(ch)) {
+      out += c < 0x100 ? "\\x" + c.toString(16).padStart(2, "0")
+        : c < 0x10000 ? "\\u" + c.toString(16).padStart(4, "0")
+        : "\\U" + c.toString(16).padStart(8, "0");
+    } else out += ch;
   }
   return q + out + q;
 }

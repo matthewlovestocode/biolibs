@@ -2354,7 +2354,7 @@
     "iterhit_keys": "(self)",
     "iterhits": "(self)",
     "iteritems": "(self)",
-    "pop": "(self, hit_key=-1, default=<object object at 0x109563f50>)",
+    "pop": "(self, hit_key=-1, default=<object object at 0x10906ff50>)",
     "sort": "(self, key=None, reverse=False, in_place=True)"
    },
    "Hit": {
@@ -2526,6 +2526,98 @@
     "fileno": "(self)",
     "__enter__": "(self)",
     "__exit__": "(self, type, value, traceback)"
+   }
+  }
+ },
+ "Bio.Medline": {
+  "functions": {
+   "parse": "(handle)",
+   "read": "(handle)"
+  },
+  "classes": {}
+ },
+ "Bio.ExPASy.Enzyme": {
+  "functions": {
+   "parse": "(handle)",
+   "read": "(handle)"
+  },
+  "classes": {
+   "Record": {
+    "__init__": "(self)",
+    "__repr__": "(self)",
+    "__str__": "(self)"
+   }
+  }
+ },
+ "Bio.ExPASy.Prosite": {
+  "functions": {
+   "parse": "(handle)",
+   "read": "(handle)"
+  },
+  "classes": {
+   "Record": {
+    "__init__": "(self)"
+   }
+  }
+ },
+ "Bio.ExPASy.Prodoc": {
+  "functions": {
+   "parse": "(handle)",
+   "read": "(handle)"
+  },
+  "classes": {
+   "Record": {
+    "__init__": "(self)"
+   },
+   "Reference": {
+    "__init__": "(self)"
+   }
+  }
+ },
+ "Bio.ExPASy.cellosaurus": {
+  "functions": {
+   "parse": "(handle)",
+   "read": "(handle)"
+  },
+  "classes": {
+   "Record": {
+    "__init__": "(self)",
+    "__repr__": "(self)",
+    "__str__": "(self)"
+   }
+  }
+ },
+ "Bio.KEGG.Compound": {
+  "functions": {
+   "parse": "(handle)"
+  },
+  "classes": {
+   "Record": {
+    "__init__": "(self)",
+    "__str__": "(self)"
+   }
+  }
+ },
+ "Bio.KEGG.Enzyme": {
+  "functions": {
+   "parse": "(handle)",
+   "read": "(handle)"
+  },
+  "classes": {
+   "Record": {
+    "__init__": "(self)",
+    "__str__": "(self)"
+   }
+  }
+ },
+ "Bio.KEGG.Gene": {
+  "functions": {
+   "parse": "(handle)"
+  },
+  "classes": {
+   "Record": {
+    "__init__": "(self)",
+    "__str__": "(self)"
    }
   }
  },
