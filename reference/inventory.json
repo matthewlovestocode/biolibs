@@ -2354,7 +2354,7 @@
     "iterhit_keys": "(self)",
     "iterhits": "(self)",
     "iteritems": "(self)",
-    "pop": "(self, hit_key=-1, default=<object object at 0x10906ff50>)",
+    "pop": "(self, hit_key=-1, default=<object object at 0x10939ff50>)",
     "sort": "(self, key=None, reverse=False, in_place=True)"
    },
    "Hit": {
@@ -2526,6 +2526,58 @@
     "fileno": "(self)",
     "__enter__": "(self)",
     "__exit__": "(self, type, value, traceback)"
+   }
+  }
+ },
+ "Bio.Cluster": {
+  "functions": {
+   "clustercentroids": "(data, mask=None, clusterid=None, method='a', transpose=False)",
+   "clusterdistance": "(data, mask=None, weight=None, index1=None, index2=None, method='a', dist='e', transpose=False)",
+   "distancematrix": "(data, mask=None, weight=None, transpose=False, dist='e')",
+   "kcluster": "(data, nclusters=2, mask=None, weight=None, transpose=False, npass=1, method='a', dist='e', initialid=None)",
+   "kmedoids": "(distance, nclusters=2, npass=1, initialid=None)",
+   "pca": "(data)",
+   "read": "(handle)",
+   "somcluster": "(data, mask=None, weight=None, transpose=False, nxgrid=2, nygrid=1, inittau=0.02, niter=1, dist='e')",
+   "treecluster": "(data, mask=None, weight=None, transpose=False, method='m', dist='e', distancematrix=None)"
+  },
+  "classes": {
+   "Node": {
+    "__eq__": "(self, value, /)",
+    "__ge__": "(self, value, /)",
+    "__gt__": "(self, value, /)",
+    "__hash__": "(self, /)",
+    "__init__": "(self, /, *args, **kwargs)",
+    "__le__": "(self, value, /)",
+    "__lt__": "(self, value, /)",
+    "__repr__": "(self, /)",
+    "__str__": "(self, /)"
+   },
+   "Tree": {
+    "__eq__": "(self, value, /)",
+    "__ge__": "(self, value, /)",
+    "__getitem__": "(self, key, /)",
+    "__gt__": "(self, value, /)",
+    "__hash__": "(self, /)",
+    "__init__": "(self, /, *args, **kwargs)",
+    "__le__": "(self, value, /)",
+    "__len__": "(self, /)",
+    "__lt__": "(self, value, /)",
+    "__repr__": "(self, /)",
+    "__str__": "(self, /)",
+    "cut": "(self, nclusters=None)",
+    "scale": "(self, /)",
+    "sort": "(self, order=None)"
+   },
+   "Record": {
+    "__init__": "(self, handle=None)",
+    "treecluster": "(self, transpose=False, method='m', dist='e')",
+    "kcluster": "(self, nclusters=2, transpose=False, npass=1, method='a', dist='e', initialid=None)",
+    "somcluster": "(self, transpose=False, nxgrid=2, nygrid=1, inittau=0.02, niter=1, dist='e')",
+    "clustercentroids": "(self, clusterid=None, method='a', transpose=False)",
+    "clusterdistance": "(self, index1=0, index2=0, method='a', dist='e', transpose=False)",
+    "distancematrix": "(self, transpose=False, dist='e')",
+    "save": "(self, jobname, geneclusters=None, expclusters=None)"
    }
   }
  },
@@ -5002,6 +5054,20 @@
   "Bio.Align.PairwiseAligner.PairwiseAlignments.__le__",
   "Bio.Align.PairwiseAligner.PairwiseAlignments.__lt__",
   "Bio.Align.PairwiseAligner.PairwiseAlignments.__str__",
+  "Bio.Cluster.Node.__eq__",
+  "Bio.Cluster.Node.__ge__",
+  "Bio.Cluster.Node.__gt__",
+  "Bio.Cluster.Node.__hash__",
+  "Bio.Cluster.Node.__le__",
+  "Bio.Cluster.Node.__lt__",
+  "Bio.Cluster.Node.__str__",
+  "Bio.Cluster.Tree.__eq__",
+  "Bio.Cluster.Tree.__ge__",
+  "Bio.Cluster.Tree.__gt__",
+  "Bio.Cluster.Tree.__hash__",
+  "Bio.Cluster.Tree.__le__",
+  "Bio.Cluster.Tree.__lt__",
+  "Bio.Cluster.Tree.__repr__",
   "Bio.Data.CodonTable.CodonTable.__eq__",
   "Bio.Data.CodonTable.CodonTable.__ge__",
   "Bio.Data.CodonTable.CodonTable.__gt__",

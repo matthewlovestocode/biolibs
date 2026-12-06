@@ -2,7 +2,7 @@
 
 Generated from Biopython 1.88 by `reference/gen_checklist.py`. `[ ]` not started, `[~]` partial (scaffold only), `[x]` verified against Biopython output, `[-]` not applicable (inherited Python/`object`/`BaseException` boilerplate). Comparison, hash and string members that no class but `object` defines are marked `[-]` automatically, from `inventory.py`'s reading of Biopython; a golden case that pins such a member down wins over that and makes it `[x]`. Edit `reference/status.json`, then re-run the script.
 
-**Progress: 2747 / 2747 applicable items verified against Biopython.**
+**Progress: 2773 / 2773 applicable items verified against Biopython.**
 
 Two other libraries are ported too, and counted separately: see the [pydna](../parity-pydna/README.md) and [seguid](../parity-seguid/README.md) checklists.
 
@@ -51,6 +51,7 @@ Two other libraries are ported too, and counted separately: see the [pydna](../p
 | [Bio.KEGG.Compound](Bio.KEGG.Compound.md) | 3 | 3 |
 | [Bio.KEGG.Enzyme](Bio.KEGG.Enzyme.md) | 4 | 4 |
 | [Bio.KEGG.Gene](Bio.KEGG.Gene.md) | 3 | 3 |
+| [Bio.Cluster](Bio.Cluster.md) | 26 | 26 |
 | [Bio.PDB.PDBList](Bio.PDB.PDBList.md) | 9 | 9 |
 | [Bio.Nexus.Nexus](Bio.Nexus.Nexus.md) | 21 | 21 |
 | [Bio.Nexus.Trees](Bio.Nexus.Trees.md) | 39 | 39 |

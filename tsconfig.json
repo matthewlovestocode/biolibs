@@ -89,6 +89,9 @@
       "path": "packages/medline"
     },
     {
+      "path": "packages/cluster"
+    },
+    {
       "path": "packages/motifs"
     },
     {

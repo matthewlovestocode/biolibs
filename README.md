@@ -4,9 +4,9 @@ TypeScript ports of Python bioengineering libraries, verified case by case again
 packages that have no Python equivalent, and [Bionet](#bionet): labs keeping a freezer together and
 sharing what they hold, with no server in charge.
 
-- **39 packages**, npm workspaces, ESM only, Node 20 or later, generated `.d.ts`
-- **2,837 API items at parity** across three upstream libraries, of 2,859 applicable
-- **19,471 tests**, most of them replaying answers recorded from the real Python libraries
+- **40 packages**, npm workspaces, ESM only, Node 20 or later, generated `.d.ts`
+- **2,863 API items at parity** across three upstream libraries, of 2,885 applicable
+- **20,594 tests**, most of them replaying answers recorded from the real Python libraries
 
 ## Install
 
@@ -71,6 +71,7 @@ absent from the inventory the checklists are generated from until this was notic
 | [`@biolibs/medline`](packages/medline) | `Bio.Medline` | 2 | Medline records, the tagged text PubMed exports: `parse` and `read`, each record a `Map` from mnemonic to a string or a list of strings. [README](packages/medline/README.md) |
 | [`@biolibs/expasy`](packages/expasy) | `Bio.ExPASy.Enzyme`, `.Prosite`, `.Prodoc`, `.cellosaurus` | 17 | the flat files of four ExPASy databases — ENZYME, PROSITE, its documentation, and Cellosaurus — each with `parse`, `read` and a `Record`. The functions that fetch from ExPASy, and `ScanProsite`, are not ported. [README](packages/expasy/README.md) |
 | [`@biolibs/kegg`](packages/kegg) | `Bio.KEGG.Compound`, `.Enzyme`, `.Gene` | 10 | KEGG's compound, enzyme and gene entries: `parse`, and records that write themselves back in KEGG's layout, wrapped by Biopython's rules. `REST`, `KGML` and `Map` are not ported. [README](packages/kegg/README.md) |
+| [`@biolibs/cluster`](packages/cluster) | `Bio.Cluster` | 26 | cluster analysis as the C Clustering Library does it: `kcluster` (k-means and k-medians), `kmedoids`, `treecluster` with a `Tree` to cut, sort and scale, `somcluster`, `clusterdistance`, `clustercentroids`, `distancematrix` and `pca`, over eight distance measures with masks and weights; `Record` reads Cluster 3.0's data files and gives the files Java TreeView reads. `seed` makes the random starts repeatable. [README](packages/cluster/README.md) |
 | [`@biolibs/pdblist`](packages/pdblist) | `Bio.PDB.PDBList` | 9 | structure files in five formats and biological assemblies, fetched from the Protein Data Bank and unpacked; the lists of entries, withdrawn entries, weekly changes and assemblies. Returns files, not paths; the methods that keep a copy on disk are not applicable. [README](packages/pdblist/README.md) |
 
 ## Ports of pydna and seguid

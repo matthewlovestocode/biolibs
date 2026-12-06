@@ -42,7 +42,7 @@
 - [x] `iterhit_keys(self)`
 - [x] `iterhits(self)`
 - [x] `iteritems(self)`
-- [x] `pop(self, hit_key=-1, default=<object object at 0x10906ff50>)`
+- [x] `pop(self, hit_key=-1, default=<object object at 0x10939ff50>)`
 - [x] `sort(self, key=None, reverse=False, in_place=True)`
 
 ### Bio.SearchIO.Hit

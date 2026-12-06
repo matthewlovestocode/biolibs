@@ -1,0 +1,48 @@
+{
+  "bugs": {
+    "url": "https://github.com/matthewlovestocode/biolibs/issues"
+  },
+  "dependencies": {
+    "@biolibs/core": "^1.3.1"
+  },
+  "description": "Cluster analysis verified against Biopython: k-means, k-medians, k-medoids, hierarchical clustering, self-organising maps, PCA, and Cluster 3.0 data files (Bio.Cluster)",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "homepage": "https://github.com/matthewlovestocode/biolibs/tree/main/packages/cluster#readme",
+  "keywords": [
+    "bioinformatics",
+    "biology",
+    "typescript",
+    "biopython",
+    "clustering",
+    "k-means",
+    "hierarchical-clustering",
+    "pca",
+    "gene-expression"
+  ],
+  "license": "MIT",
+  "main": "dist/index.js",
+  "name": "@biolibs/cluster",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matthewlovestocode/biolibs.git",
+    "directory": "packages/cluster"
+  },
+  "type": "module",
+  "types": "dist/index.d.ts",
+  "version": "0.1.0"
+}

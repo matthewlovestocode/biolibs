@@ -798,6 +798,8 @@ TEXT_GOLDEN = {
     "Bio.ExPASy.Prodoc": "expasy/test/golden/prodoc.json", "Bio.ExPASy.cellosaurus": "expasy/test/golden/cellosaurus.json",
     "Bio.KEGG.Compound": "kegg/test/golden/compound.json", "Bio.KEGG.Enzyme": "kegg/test/golden/enzyme.json",
     "Bio.KEGG.Gene": "kegg/test/golden/gene.json",
+    # Bio.Cluster's generator notes what it called in the same way.
+    "Bio.Cluster": "cluster/test/golden/cluster.json",
 }
 for mod, path in TEXT_GOLDEN.items():
     text_used = set(json.load(open(f"{here}/../packages/{path}"))["used"])

@@ -51,6 +51,7 @@ EParser = importlib.import_module('Bio.Entrez.Parser')
 BlastMod = importlib.import_module('Bio.Blast')
 SearchIOMod = importlib.import_module('Bio.SearchIO')
 BgzfMod = importlib.import_module('Bio.bgzf')
+ClusterMod = importlib.import_module('Bio.Cluster')
 # The line-oriented record parsers: one module for each kind of file.
 TEXT_PARSERS = {name: importlib.import_module(name) for name in (
     'Bio.Medline', 'Bio.ExPASy.Enzyme', 'Bio.ExPASy.Prosite', 'Bio.ExPASy.Prodoc', 'Bio.ExPASy.cellosaurus',
@@ -151,6 +152,9 @@ inv = {
   "Bio.SearchIO": {"functions": funcs(SearchIOMod), "classes": {n: members(getattr(SearchIOMod, n)) for n in ("QueryResult", "Hit", "HSP", "HSPFragment")}},
   # Blocked gzip. The two classes are file objects, so only what each defines is listed.
   "Bio.bgzf": {"functions": funcs(BgzfMod), "classes": {n: own(getattr(BgzfMod, n)) for n in ("BgzfReader", "BgzfWriter")}},
+  # Cluster analysis. Tree and Node are thin subclasses of the C extension's types, so Tree is listed in full
+  # (its `scale`, indexing and length are the extension's) and Record by what it defines.
+  "Bio.Cluster": {"functions": funcs(ClusterMod), "classes": {"Node": members(ClusterMod.Node), "Tree": members(ClusterMod.Tree), "Record": own(ClusterMod.Record)}},
   # Record parsers for Medline, four ExPASy databases and three kinds of KEGG entry. Each is `parse`, sometimes
   # `read`, and a record class; several of those are dictionaries, so only what a class defines itself is listed,
   # which for Bio.Medline's is nothing.

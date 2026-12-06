@@ -23,6 +23,7 @@ biolibs is a set of small, dependency-free TypeScript libraries for bioinformati
 | `@biolibs/medline` | `Bio.Medline`: the tagged text PubMed exports, parsed into records keyed by mnemonic | [medline.md](medline.md) |
 | `@biolibs/expasy` | `Bio.ExPASy`: the flat files of ENZYME, PROSITE, the PROSITE documentation and Cellosaurus, each with `parse`, `read` and a `Record`. The functions that fetch from ExPASy, and `ScanProsite`, are not ported | [expasy.md](expasy.md) |
 | `@biolibs/kegg` | `Bio.KEGG`: compound, enzyme and gene entries parsed into records and written back in KEGG's layout. `REST`, `KGML` and `Map` are not ported | [kegg.md](kegg.md) |
+| `@biolibs/cluster` | `Bio.Cluster`: k-means, k-medians and k-medoids, hierarchical clustering, self-organising maps, PCA, and Cluster 3.0's data files, with the C library's random numbers made repeatable | [cluster.md](cluster.md) |
 | `@biolibs/pdblist` | `Bio.PDB.PDBList`: structure and assembly files fetched from the Protein Data Bank and unpacked, and the archive's lists of entries. Returns files for `pdb` to parse; the methods that keep a copy on disk are not applicable | [pdblist.md](pdblist.md) |
 | `@biolibs/pdb` | `Bio.PDB` first slice: `Structure`/`Model`/`Chain`/`Residue`/`Atom` (with disorder), `StructureBuilder`, PDB and mmCIF parsers (`PDBParser`, `MMCIFParser`, `MMCIF2Dict`), PDB header parsing, the `PDBIO`/`MMCIFIO` writers, `Vector`/rotation geometry, polypeptide building, superposition, neighbor search and surface areas | [pdb.md](pdb.md) |
 | `@biolibs/motifs` | `Bio.motifs`: motifs, position matrices, scoring and thresholds, JASPAR, TRANSFAC and Cluster-Buster formats | [motifs.md](motifs.md) |
@@ -89,6 +90,7 @@ core  <-- seq  <-- nexus  <-- seqio
   +---- medline
   +---- expasy
   +---- kegg
+  +---- cluster
   +---- gel
   +---- seqmap
   +---- entrez  <-- pdblist      (entrez also uses seqio, for its XML scanner)
