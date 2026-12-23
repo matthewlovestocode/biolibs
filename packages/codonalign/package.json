@@ -3,7 +3,7 @@
     "url": "https://github.com/matthewlovestocode/biolibs/issues"
   },
   "dependencies": {
-    "@biolibs/align": "^1.0.0",
+    "@biolibs/align": "^1.1.0",
     "@biolibs/core": "^1.1.0",
     "@biolibs/phylo": "^1.0.0",
     "@biolibs/seq": "^1.0.0",
