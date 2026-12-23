@@ -6,33 +6,33 @@
 - [x] `assembly2str_tuple(assembly: list[typing.Tuple[int, int, ForwardRef('Location | None'), ForwardRef('Location | None')]]) -> str`
 - [x] `assembly_has_mismatches(fragments: list[pydna.dseqrecord.Dseqrecord], assembly: list[typing.Tuple[int, int, ForwardRef('Location | None'), ForwardRef('Location | None')]]) -> bool`
 - [x] `assembly_is_circular(assembly: list[typing.Tuple[int, int, ForwardRef('Location | None'), ForwardRef('Location | None')]], fragments: list[pydna.dseqrecord.Dseqrecord]) -> bool`
-- [ ] `assembly_is_multi_site(asm: list[list[typing.Tuple[int, int, ForwardRef('Location | None'), ForwardRef('Location | None')]]]) -> bool`
+- [x] `assembly_is_multi_site(asm: list[list[typing.Tuple[int, int, ForwardRef('Location | None'), ForwardRef('Location | None')]]]) -> bool`
 - [x] `blunt_overlap(seqx: pydna.dseqrecord.Dseqrecord, seqy: pydna.dseqrecord.Dseqrecord, limit=None) -> list[typing.Tuple[int, int, int]]`
 - [x] `circular_permutation_min_abs(lst: list) -> list`
 - [x] `combine_algorithms(*algorithms: Callable[[ForwardRef('Dseqrecord'), ForwardRef('Dseqrecord'), int], list[Tuple[int, int, int]]]) -> Callable[[ForwardRef('Dseqrecord'), ForwardRef('Dseqrecord'), int], list[Tuple[int, int, int]]]`
 - [x] `common_function_assembly_products(frags: list[pydna.dseqrecord.Dseqrecord], limit: int | None, algorithm: Callable, circular_only: bool, filter_results_function: Callable | None = None, only_adjacent_edges: bool = False) -> list[pydna.dseqrecord.Dseqrecord]`
-- [ ] `common_function_excision_or_inversion_products(genome: pydna.dseqrecord.Dseqrecord, limit: int | None, algorithm: Callable) -> list[pydna.dseqrecord.Dseqrecord]`
-- [ ] `common_function_integration_products(frags: list[pydna.dseqrecord.Dseqrecord], limit: int | None, algorithm: Callable) -> list[pydna.dseqrecord.Dseqrecord]`
-- [ ] `common_handle_insertion_fragments(genome: pydna.dseqrecord.Dseqrecord, inserts: list[pydna.dseqrecord.Dseqrecord]) -> list[pydna.dseqrecord.Dseqrecord]`
+- [x] `common_function_excision_or_inversion_products(genome: pydna.dseqrecord.Dseqrecord, limit: int | None, algorithm: Callable) -> list[pydna.dseqrecord.Dseqrecord]`
+- [x] `common_function_integration_products(frags: list[pydna.dseqrecord.Dseqrecord], limit: int | None, algorithm: Callable) -> list[pydna.dseqrecord.Dseqrecord]`
+- [x] `common_handle_insertion_fragments(genome: pydna.dseqrecord.Dseqrecord, inserts: list[pydna.dseqrecord.Dseqrecord]) -> list[pydna.dseqrecord.Dseqrecord]`
 - [x] `common_sub_strings(seqx: pydna.dseqrecord.Dseqrecord, seqy: pydna.dseqrecord.Dseqrecord, limit=25) -> list[typing.Tuple[int, int, int]]`
-- [ ] `cre_lox_excision(genome: pydna.dseqrecord.Dseqrecord) -> list[pydna.dseqrecord.Dseqrecord]`
-- [ ] `cre_lox_excision_or_inversion(genome: pydna.dseqrecord.Dseqrecord) -> list[pydna.dseqrecord.Dseqrecord]`
-- [ ] `cre_lox_integration(genome: pydna.dseqrecord.Dseqrecord, inserts: list[pydna.dseqrecord.Dseqrecord]) -> list[pydna.dseqrecord.Dseqrecord]`
-- [ ] `crispr_integration(genome: pydna.dseqrecord.Dseqrecord, inserts: list[pydna.dseqrecord.Dseqrecord], guides: list[pydna.primer.Primer], limit: int = 40) -> list[pydna.dseqrecord.Dseqrecord]`
+- [x] `cre_lox_excision(genome: pydna.dseqrecord.Dseqrecord) -> list[pydna.dseqrecord.Dseqrecord]`
+- [x] `cre_lox_excision_or_inversion(genome: pydna.dseqrecord.Dseqrecord) -> list[pydna.dseqrecord.Dseqrecord]`
+- [x] `cre_lox_integration(genome: pydna.dseqrecord.Dseqrecord, inserts: list[pydna.dseqrecord.Dseqrecord]) -> list[pydna.dseqrecord.Dseqrecord]`
+- [x] `crispr_integration(genome: pydna.dseqrecord.Dseqrecord, inserts: list[pydna.dseqrecord.Dseqrecord], guides: list[pydna.primer.Primer], limit: int = 40) -> list[pydna.dseqrecord.Dseqrecord]`
 - [x] `edge_representation2subfragment_representation(assembly: list[typing.Tuple[int, int, ForwardRef('Location | None'), ForwardRef('Location | None')]], is_circular: bool) -> list[typing.Tuple[int, ForwardRef('Location | None'), ForwardRef('Location | None')]]`
 - [x] `ends_from_cutsite(cutsite: Tuple[Tuple[int, int], Bio.Restriction.Restriction.AbstractCut | None | pydna.crispr._cas], seq: pydna.dseq.Dseq) -> tuple[tuple[str, str], tuple[str, str]]`
 - [x] `extract_subfragment(seq: pydna.dseqrecord.Dseqrecord, start_location: Bio.SeqFeature.Location | None, end_location: Bio.SeqFeature.Location | None) -> pydna.dseqrecord.Dseqrecord`
 - [x] `filter_linear_subassemblies(linear_assemblies: list[list[typing.Tuple[int, int, ForwardRef('Location | None'), ForwardRef('Location | None')]]], circular_assemblies: list[list[typing.Tuple[int, int, ForwardRef('Location | None'), ForwardRef('Location | None')]]], fragments: list[pydna.dseqrecord.Dseqrecord]) -> list[list[typing.Tuple[int, int, ForwardRef('Location | None'), ForwardRef('Location | None')]]]`
 - [x] `fusion_pcr_assembly(frags: list[pydna.dseqrecord.Dseqrecord], limit: int = 25, circular_only: bool = False) -> list[pydna.dseqrecord.Dseqrecord]`
-- [ ] `gateway_assembly(frags: list[pydna.dseqrecord.Dseqrecord], reaction_type: Literal['BP', 'LR'], greedy: bool = False, circular_only: bool = False, multi_site_only: bool = False) -> list[pydna.dseqrecord.Dseqrecord]`
+- [x] `gateway_assembly(frags: list[pydna.dseqrecord.Dseqrecord], reaction_type: Literal['BP', 'LR'], greedy: bool = False, circular_only: bool = False, multi_site_only: bool = False) -> list[pydna.dseqrecord.Dseqrecord]`
 - [x] `gather_overlapping_locations(locs: list[Bio.SeqFeature.Location], fragment_length: int) -> list[tuple[Bio.SeqFeature.Location, ...]]`
 - [x] `get_assembly_subfragments(fragments: list[pydna.dseqrecord.Dseqrecord], subfragment_representation: list[typing.Tuple[int, ForwardRef('Location | None'), ForwardRef('Location | None')]]) -> list[pydna.dseqrecord.Dseqrecord]`
 - [x] `gibson_assembly(frags: list[pydna.dseqrecord.Dseqrecord], limit: int = 25, circular_only: bool = False) -> list[pydna.dseqrecord.Dseqrecord]`
 - [x] `gibson_overlap(seqx: pydna.dseqrecord.Dseqrecord, seqy: pydna.dseqrecord.Dseqrecord, limit=25)`
 - [x] `golden_gate_assembly(frags: list[pydna.dseqrecord.Dseqrecord], enzymes: list['AbstractCut'], allow_blunt: bool = True, circular_only: bool = False) -> list[pydna.dseqrecord.Dseqrecord]`
-- [ ] `homologous_recombination_excision(genome: pydna.dseqrecord.Dseqrecord, limit: int = 40) -> list[pydna.dseqrecord.Dseqrecord]`
-- [ ] `homologous_recombination_excision_or_inversion(genome: pydna.dseqrecord.Dseqrecord, limit: int = 40) -> list[pydna.dseqrecord.Dseqrecord]`
-- [ ] `homologous_recombination_integration(genome: pydna.dseqrecord.Dseqrecord, inserts: list[pydna.dseqrecord.Dseqrecord], limit: int = 40) -> list[pydna.dseqrecord.Dseqrecord]`
+- [x] `homologous_recombination_excision(genome: pydna.dseqrecord.Dseqrecord, limit: int = 40) -> list[pydna.dseqrecord.Dseqrecord]`
+- [x] `homologous_recombination_excision_or_inversion(genome: pydna.dseqrecord.Dseqrecord, limit: int = 40) -> list[pydna.dseqrecord.Dseqrecord]`
+- [x] `homologous_recombination_integration(genome: pydna.dseqrecord.Dseqrecord, inserts: list[pydna.dseqrecord.Dseqrecord], limit: int = 40) -> list[pydna.dseqrecord.Dseqrecord]`
 - [x] `in_fusion_assembly(frags: list[pydna.dseqrecord.Dseqrecord], limit: int = 25, circular_only: bool = False) -> list[pydna.dseqrecord.Dseqrecord]`
 - [x] `in_fusion_overlap(seqx: pydna.dseqrecord.Dseqrecord, seqy: pydna.dseqrecord.Dseqrecord, limit=25)`
 - [x] `in_vivo_assembly(frags: list[pydna.dseqrecord.Dseqrecord], limit: int = 25, circular_only: bool = False) -> list[pydna.dseqrecord.Dseqrecord]`
@@ -42,10 +42,10 @@
 - [x] `pcr_assembly(template: pydna.dseqrecord.Dseqrecord, fwd_primer: pydna.primer.Primer, rvs_primer: pydna.primer.Primer, add_primer_features: bool = False, limit: int = 14, mismatches: int = 0) -> list[pydna.dseqrecord.Dseqrecord]`
 - [x] `pcr_fusion_overlap(seqx: pydna.dseqrecord.Dseqrecord, seqy: pydna.dseqrecord.Dseqrecord, limit=25)`
 - [x] `primer_template_overlap(seqx: pydna.dseqrecord.Dseqrecord | pydna.primer.Primer, seqy: pydna.dseqrecord.Dseqrecord | pydna.primer.Primer, limit=25, mismatches=0) -> list[typing.Tuple[int, int, int]]`
-- [ ] `recombinase_assembly(frags: list[pydna.dseqrecord.Dseqrecord], recombinase: pydna.recombinase.Recombinase | pydna.recombinase.RecombinaseCollection, circular_only: bool = False) -> list[pydna.dseqrecord.Dseqrecord]`
-- [ ] `recombinase_excision(genome: pydna.dseqrecord.Dseqrecord, recombinase: pydna.recombinase.Recombinase | pydna.recombinase.RecombinaseCollection) -> list[pydna.dseqrecord.Dseqrecord]`
-- [ ] `recombinase_excision_or_inversion(genome: pydna.dseqrecord.Dseqrecord, recombinase: pydna.recombinase.Recombinase | pydna.recombinase.RecombinaseCollection) -> list[pydna.dseqrecord.Dseqrecord]`
-- [ ] `recombinase_integration(genome: pydna.dseqrecord.Dseqrecord, inserts: list[pydna.dseqrecord.Dseqrecord], recombinase: pydna.recombinase.Recombinase | pydna.recombinase.RecombinaseCollection) -> list[pydna.dseqrecord.Dseqrecord]`
+- [x] `recombinase_assembly(frags: list[pydna.dseqrecord.Dseqrecord], recombinase: pydna.recombinase.Recombinase | pydna.recombinase.RecombinaseCollection, circular_only: bool = False) -> list[pydna.dseqrecord.Dseqrecord]`
+- [x] `recombinase_excision(genome: pydna.dseqrecord.Dseqrecord, recombinase: pydna.recombinase.Recombinase | pydna.recombinase.RecombinaseCollection) -> list[pydna.dseqrecord.Dseqrecord]`
+- [x] `recombinase_excision_or_inversion(genome: pydna.dseqrecord.Dseqrecord, recombinase: pydna.recombinase.Recombinase | pydna.recombinase.RecombinaseCollection) -> list[pydna.dseqrecord.Dseqrecord]`
+- [x] `recombinase_integration(genome: pydna.dseqrecord.Dseqrecord, inserts: list[pydna.dseqrecord.Dseqrecord], recombinase: pydna.recombinase.Recombinase | pydna.recombinase.RecombinaseCollection) -> list[pydna.dseqrecord.Dseqrecord]`
 - [x] `remove_subassemblies(assemblies: list[list[typing.Tuple[int, int, ForwardRef('Location | None'), ForwardRef('Location | None')]]]) -> list[list[typing.Tuple[int, int, ForwardRef('Location | None'), ForwardRef('Location | None')]]]`
 - [x] `restriction_ligation_assembly(frags: list[pydna.dseqrecord.Dseqrecord], enzymes: list['AbstractCut'], allow_blunt: bool = True, circular_only: bool = False) -> list[pydna.dseqrecord.Dseqrecord]`
 - [x] `restriction_ligation_overlap(seqx: pydna.dseqrecord.Dseqrecord, seqy: pydna.dseqrecord.Dseqrecord, enzymes=<class 'Bio.Restriction.Restriction.RestrictionBatch'>, partial=False, allow_blunt=False) -> list[typing.Tuple[int, int, int]]`
@@ -59,7 +59,7 @@
 
 ### pydna.assembly2.Assembly
 
-- [x] `__init__(self, frags: list[pydna.dseqrecord.Dseqrecord], limit: int = 25, algorithm: Callable[[ForwardRef('Dseqrecord'), ForwardRef('Dseqrecord'), int], list[Tuple[int, int, int]]] = <function common_sub_strings at 0x10d371dd0>, use_fragment_order: bool = True, use_all_fragments: bool = False)`
+- [x] `__init__(self, frags: list[pydna.dseqrecord.Dseqrecord], limit: int = 25, algorithm: Callable[[ForwardRef('Dseqrecord'), ForwardRef('Dseqrecord'), int], list[Tuple[int, int, int]]] = <function common_sub_strings at 0x10afdd170>, use_fragment_order: bool = True, use_all_fragments: bool = False)`
 - [x] `__repr__(self)`
 - [x] `add_edges_from_match(self, match: Tuple[int, int, int], u: int, v: int, first: pydna.dseqrecord.Dseqrecord, secnd: pydna.dseqrecord.Dseqrecord)`
 - [x] `assemble_circular(self, only_adjacent_edges: bool = False, max_assemblies: int = 50) -> list[pydna.dseqrecord.Dseqrecord]`
@@ -88,7 +88,7 @@
 
 ### pydna.assembly2.SingleFragmentAssembly
 
-- [x] `__init__(self, frags: list[pydna.dseqrecord.Dseqrecord], limit=25, algorithm=<function common_sub_strings at 0x10d371dd0>)`
+- [x] `__init__(self, frags: list[pydna.dseqrecord.Dseqrecord], limit=25, algorithm=<function common_sub_strings at 0x10afdd170>)`
 - [x] `assemble_inversion(self, max_assemblies: int = 50) -> list[pydna.dseqrecord.Dseqrecord]`
 - [x] `get_circular_assemblies(self, only_adjacent_edges: bool = False, max_assemblies: int = 50) -> list[list[typing.Tuple[int, int, ForwardRef('Location | None'), ForwardRef('Location | None')]]]`
 - [x] `get_insertion_assemblies(self, only_adjacent_edges: bool = False, max_assemblies: int = 50) -> list[list[typing.Tuple[int, int, ForwardRef('Location | None'), ForwardRef('Location | None')]]]`

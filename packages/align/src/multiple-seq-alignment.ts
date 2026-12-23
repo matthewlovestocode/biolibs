@@ -77,7 +77,8 @@ export class MultipleSeqAlignment implements Iterable<SeqRecord> {
   /** Format writers by name, installed by `@biolibs/seqio` so that {@link MultipleSeqAlignment.format} works. */
   static writers = new Map<string, AlignmentWriter>();
 
-  private records: SeqRecord[] = [];
+  /** The records, which a subclass such as `CodonAlignment` works through. */
+  protected records: SeqRecord[] = [];
   /** Alignment-level annotations. */
   annotations: Map<string, unknown>;
   private perColumn: RestrictedDict | null = null;
@@ -124,11 +125,15 @@ export class MultipleSeqAlignment implements Iterable<SeqRecord> {
     }
   }
 
-  private strLine(record: SeqRecord, length = 50): string {
+  /** One record's line in `toString`: its sequence, shortened in the middle when long, then its id. */
+  protected strLine(record: SeqRecord, length = 50): string {
     seqLength(record);
     const text = record.seq!.toString();
     if (text.length <= length) return `${text} ${record.id}`;
-    return `${text.slice(0, length - 6)}...${text.slice(-3)} ${record.id}`;
+    // Biopython asks the sequence for its class name and keeps three more letters of a CodonSeq, so that a
+    // shortened row still breaks on a codon boundary; it asks by name, so this does too.
+    const keep = record.seq!.constructor.name === "CodonSeq" ? length - 3 : length - 6;
+    return `${text.slice(0, keep)}...${text.slice(-3)} ${record.id}`;
   }
 
   /** A summary: the shape, then one line per record (long sequences shortened; more than 20 rows are abbreviated). */

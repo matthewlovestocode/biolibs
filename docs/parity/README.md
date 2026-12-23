@@ -2,7 +2,7 @@
 
 Generated from Biopython 1.88 by `reference/gen_checklist.py`. `[ ]` not started, `[~]` partial (scaffold only), `[x]` verified against Biopython output, `[-]` not applicable (inherited Python/`object`/`BaseException` boilerplate). Comparison, hash and string members that no class but `object` defines are marked `[-]` automatically, from `inventory.py`'s reading of Biopython; a golden case that pins such a member down wins over that and makes it `[x]`. Edit `reference/status.json`, then re-run the script.
 
-**Progress: 2773 / 2773 applicable items verified against Biopython.**
+**Progress: 2938 / 2938 applicable items verified against Biopython.**
 
 Two other libraries are ported too, and counted separately: see the [pydna](../parity-pydna/README.md) and [seguid](../parity-seguid/README.md) checklists.
 
@@ -77,6 +77,11 @@ Two other libraries are ported too, and counted separately: see the [pydna](../p
 | [Bio.PDB.kdtrees](Bio.PDB.kdtrees.md) | 8 | 8 |
 | [Bio.PDB.Selection](Bio.PDB.Selection.md) | 3 | 3 |
 | [Bio.PDB.SASA](Bio.PDB.SASA.md) | 2 | 2 |
+| [Bio.PDB.AbstractPropertyMap](Bio.PDB.AbstractPropertyMap.md) | 8 | 8 |
+| [Bio.PDB.HSExposure](Bio.PDB.HSExposure.md) | 4 | 4 |
+| [Bio.PDB.StructureAlignment](Bio.PDB.StructureAlignment.md) | 3 | 3 |
+| [Bio.PDB.qcprot](Bio.PDB.qcprot.md) | 10 | 10 |
+| [Bio.PDB.Dice](Bio.PDB.Dice.md) | 6 | 6 |
 | [Bio.PDB.internal_coords](Bio.PDB.internal_coords.md) | 103 | 103 |
 | [Bio.Restriction](Bio.Restriction.md) | 491 | 491 |
 | [Bio.motifs](Bio.motifs.md) | 19 | 19 |
@@ -92,3 +97,16 @@ Two other libraries are ported too, and counted separately: see the [pydna](../p
 | [Bio.motifs.xms](Bio.motifs.xms.md) | 4 | 4 |
 | [Bio.motifs.pfm](Bio.motifs.pfm.md) | 5 | 5 |
 | [Bio.PDB.parse_pdb_header](Bio.PDB.parse_pdb_header.md) | 1 | 1 |
+| [Bio.codonalign](Bio.codonalign.md) | 1 | 1 |
+| [Bio.codonalign.codonseq](Bio.codonalign.codonseq.md) | 10 | 10 |
+| [Bio.codonalign.codonalignment](Bio.codonalign.codonalignment.md) | 10 | 10 |
+| [Bio.phenotype](Bio.phenotype.md) | 3 | 3 |
+| [Bio.phenotype.phen_micro](Bio.phenotype.phen_micro.md) | 33 | 33 |
+| [Bio.phenotype.pm_fitting](Bio.phenotype.pm_fitting.md) | 7 | 7 |
+| [Bio.SCOP](Bio.SCOP.md) | 40 | 40 |
+| [Bio.SCOP.Cla](Bio.SCOP.Cla.md) | 5 | 5 |
+| [Bio.SCOP.Des](Bio.SCOP.Des.md) | 3 | 3 |
+| [Bio.SCOP.Dom](Bio.SCOP.Dom.md) | 3 | 3 |
+| [Bio.SCOP.Hie](Bio.SCOP.Hie.md) | 3 | 3 |
+| [Bio.SCOP.Raf](Bio.SCOP.Raf.md) | 14 | 14 |
+| [Bio.SCOP.Residues](Bio.SCOP.Residues.md) | 2 | 2 |

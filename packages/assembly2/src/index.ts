@@ -25,6 +25,9 @@
  * - `pcr.ts` — `PCRAssembly`, `pcrAssembly`, `primerTemplateOverlap`, the zip matches
  * - `methods.ts` — `gibsonAssembly`, `inFusionAssembly`, `fusionPcrAssembly`, `inVivoAssembly`,
  *   `ligationAssembly`, `restrictionLigationAssembly`, `goldenGateAssembly`
+ * - `recombination.ts` — the reactions an enzyme decides: `gatewayAssembly`, `creLoxIntegration`,
+ *   `homologousRecombinationIntegration`, `recombinaseIntegration`, `crisprIntegration`, and the
+ *   excisions and inversions that undo them
  * - `assemble.ts` — turning a walk into a molecule
  * - `insertion.ts` — the shapes an insertion can take
  * - `source.ts` — the provenance a product carries
@@ -59,3 +62,4 @@ export * from "./assembly.js";
 export * from "./single.js";
 export * from "./pcr.js";
 export * from "./methods.js";
+export * from "./recombination.js";

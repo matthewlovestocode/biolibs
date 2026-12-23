@@ -53,6 +53,9 @@
       "path": "packages/cloning"
     },
     {
+      "path": "packages/cluster"
+    },
+    {
       "path": "packages/core"
     },
     {
@@ -89,9 +92,6 @@
       "path": "packages/medline"
     },
     {
-      "path": "packages/cluster"
-    },
-    {
       "path": "packages/motifs"
     },
     {
@@ -113,6 +113,12 @@
       "path": "packages/phylo"
     },
     {
+      "path": "packages/codonalign"
+    },
+    {
+      "path": "packages/recombination"
+    },
+    {
       "path": "packages/restriction"
     },
     {
@@ -120,6 +126,12 @@
     },
     {
       "path": "packages/seguid"
+    },
+    {
+      "path": "packages/phenotype"
+    },
+    {
+      "path": "packages/scop"
     },
     {
       "path": "packages/seq"

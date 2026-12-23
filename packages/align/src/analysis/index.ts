@@ -11,9 +11,13 @@
  * - `lbfgsb/`: L-BFGS-B, the optimizer the ML method hands its likelihood to
  *
  * `calculate_dn_ds_matrix` returns `DistanceMatrix` objects and therefore lives in `@biolibs/phylo`.
+ *
+ * `dnDsFromCodons`, `getCodon2CodonMatrix`, `countReplacement` and `gTest` are the same calculations
+ * reached from a pair of codon lists rather than from an alignment, which is how `@biolibs/codonalign`
+ * uses them: Biopython keeps a second copy of this arithmetic in `Bio.codonalign`, and this package is it.
  */
 
-export { calculateDnDs, mktest } from "./analysis.js";
+export { calculateDnDs, countReplacement, dnDsFromCodons, getCodon2CodonMatrix, gTest, mktest } from "./analysis.js";
 export { erfc } from "./erfc.js";
 export { expm, type Matrix } from "./expm.js";
 export { type Bound, minimizeLbfgsb, type MinimizeOptions, type MinimizeResult } from "./lbfgsb/index.js";

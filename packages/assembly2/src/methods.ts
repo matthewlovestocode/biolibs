@@ -17,7 +17,7 @@ import { Assembly } from "./assembly.js";
 import { cutsiteToLocation } from "./locations.js";
 import { deduplicate } from "./pyutils.js";
 import { SingleFragmentAssembly } from "./single.js";
-import { type AssemblySource, SOURCE_KINDS } from "./source.js";
+import { type AssemblySource, type SourceExtras, SOURCE_KINDS } from "./source.js";
 
 /**
  * Run an assembly and take its products: circles, and the linear molecules that are not merely part of
@@ -27,11 +27,13 @@ import { type AssemblySource, SOURCE_KINDS } from "./source.js";
  * @param limit - The shortest overlap that counts.
  * @param algorithm - How to find overlaps.
  * @param circularOnly - Whether to keep only the circular products.
+ * @param filterResults - Which assemblies to keep, where the method only wants some of them.
  * @param onlyAdjacentEdges - Whether a fragment may only be joined at neighbouring places on itself.
  * @returns The products.
  */
 export function assemblyProducts(fragments: readonly Fragment[], limit: number | null, algorithm: AssemblyAlgorithm,
-                                 circularOnly: boolean, onlyAdjacentEdges = false): Dseqrecord[] {
+                                 circularOnly: boolean, filterResults: ((assembly: EdgeAssembly) => boolean) | null = null,
+                                 onlyAdjacentEdges = false): Dseqrecord[] {
   const single = fragments.length === 1;
   const assembly = single
     ? new SingleFragmentAssembly(fragments, limit, algorithm)
@@ -48,11 +50,12 @@ export function assemblyProducts(fragments: readonly Fragment[], limit: number |
       found = [...found, ...one.getInversionAssemblies()];
     }
   }
+  if (filterResults !== null) found = found.filter((one) => filterResults(one));
   return found.map((one) => assemble(fragments, one));
 }
 
 /** @param products - The products. @param kind - The method that made them. @param extra - What that method records. @returns The products. */
-function recast(products: Dseqrecord[], kind: string, extra: { restrictionEnzymes?: Enzymes[] } = {}): Dseqrecord[] {
+export function recast(products: Dseqrecord[], kind: string, extra: SourceExtras = {}): Dseqrecord[] {
   for (const product of products) product.source = (product.source as AssemblySource).recast(kind, extra);
   return products;
 }
@@ -164,7 +167,7 @@ export function partiallyDigestedInputs(product: Dseqrecord): Fragment[] {
 export function restrictionLigationAssembly(fragments: readonly Fragment[], enzymes: Enzymes[], allowBlunt = true,
                                             circularOnly = false): Dseqrecord[] {
   const algorithm: AssemblyAlgorithm = (x, y) => restrictionLigationOverlap(x, y, enzymes, false, allowBlunt);
-  const products = recast(assemblyProducts(fragments, null, algorithm, circularOnly, true),
+  const products = recast(assemblyProducts(fragments, null, algorithm, circularOnly, null, true),
                           SOURCE_KINDS.restrictionAndLigation, { restrictionEnzymes: enzymes });
   const kept: Dseqrecord[] = [];
   let partial: Fragment[] = [];

@@ -2,10 +2,11 @@
 
 A TypeScript port of Biopython's `Bio.PDB`: the structure hierarchy, the PDB and mmCIF parsers, the PDB,
 PQR and mmCIF writers, the vector and rotation geometry of `Bio.PDB.vectors`, polypeptides, neighbour
-search, surface area, superimposition and internal coordinates.
+search, surface area, superimposition, internal coordinates, how buried each residue is, and the residue
+mapping between two structures.
 
-**All 502 applicable items** across twenty-one modules are verified against Biopython 1.88, on
-**18,674 recorded cases** in ten golden files (58 MB):
+**All 533 applicable items** across twenty-six modules are verified against Biopython 1.88, on
+**19,099 recorded cases** in eleven golden files (61 MB):
 
 | Golden file | Cases | Generator |
 |---|---|---|
@@ -18,6 +19,7 @@ search, surface area, superimposition and internal coordinates.
 | `pdbops.json` | 1,401 | `gen_pdbops_cases.py` |
 | `ickey.json` | 1,316 | `gen_ickey_cases.py` |
 | `sasa.json` | 505 | `gen_sasa_cases.py` |
+| `structprops.json` | 425 | `gen_structprops_cases.py` |
 | `superimposer.json` | 388 | `gen_svd_cases.py` |
 
 `Bio.PDB.internal_coords` was the last module added to the inventory the checklists are generated from,
@@ -277,14 +279,56 @@ Details kept faithful to Biopython:
 - Ordering of entities of different kinds raises `TypeError`, as Python's `NotImplemented` does.
 - A disordered wrapper compares, and is indexed, through its selected child: `length`, `get` and `has` delegate, so every one of them throws on a `DisorderedAtom` (an `Atom` is not a container) while a `DisorderedResidue` reports its residue. With a wrapper on the *right*, Biopython reaches the answer by reflection — the mirrored operator is retried on the wrapper, which delegates it — so the comparison that happens is the mirror of the one asked for, and its `TypeError` names the operands in that mirrored order. `compareThroughWrapper` models exactly that.
 
+## How buried a residue is
+
+Three measures, all of them counting neighbours inside a sphere drawn round the C-alpha atom, and all of
+them answering as a property map — a lookup by `[chainId, residueId]`, the keys in the order they were
+calculated, and the `(residue, value)` pairs.
+
+```ts
+import { ExposureCN, HSExposureCA, HSExposureCB } from "@biolibs/pdb";
+
+const hse = new HSExposureCB(structure.get(0), 12, 0);   // Python: HSExposureCB(model, 12, 0)
+hse.get(["A", [" ", 10, " "]]);                           // [up, down, angle]
+hse.length;                                               // residues measured
+[...hse];                                                 // the (residue, value) pairs
+```
+
+`HSExposureCB` splits the sphere along the real CA-CB vector; `HSExposureCA` approximates that direction
+from three consecutive C-alpha positions, so it works without a side chain, and records the angle between
+the two as a measure of how good the approximation was; `ExposureCN` does not split the sphere at all and
+just counts. Each writes its answer onto the residue's `xtra` as well, under `EXP_HSE_B_U`, `EXP_HSE_A_U`,
+`EXP_CB_PCB_ANGLE`, `EXP_CN` and the rest, which is how the rest of `Bio.PDB` passes these around.
+
+## Comparing two structures
+
+`StructureAlignment` says which residue of one structure answers which of the other, by walking an
+alignment of their sequences. Give it one, or let it work one out with blastp's defaults:
+
+```ts
+const sa = new StructureAlignment(null, model1, model2);
+const [map12, map21] = sa.getMaps();      // each residue to its equivalent, or null for a gap
+[...sa.getIterator()];                     // the columns, in order
+```
+
+`QCPSuperimposer` is the superposition that rests on: the rotation and translation of least RMSD, found
+through the quaternion characteristic polynomial rather than a singular value decomposition, so the RMSD
+alone costs no matrix at all. It takes atoms (`setAtoms`) or bare coordinates (`set` then `run`).
+
+`extract` writes one stretch of one chain on its own, without its water, ligands, hydrogens or other
+chains — it returns the text rather than writing a file, as everything else here does.
+
 ## Not yet ported
 
 `ic_rebuild` — the PIC file format (`read_PIC`, `write_PIC`) and `structure_rebuild_test` — along with
 `PICIO` and `SCADIO`, which write the same format and OpenSCAD. The per-angle accessors of `IC_Residue`
 (`get_angle`, `set_angle`, `pick_angle`) are not ported either; read the values off the hedra and dihedra.
 
-DSSP and NACCESS run external programs and `alphafold_db` downloads from the internet, so none of the
-three is in scope. `PDBList`, which also downloads, is ported as its own package, [pdblist](pdblist.md). Also not ported: `HSExposure`, `ResidueDepth`, `FragmentMapper`,
-`StructureAlignment`/`cealign`, `PDBMLParser`, `binary_cif`/MMTF.
+DSSP, NACCESS, PSEA and `ResidueDepth` run external programs (`mkdssp`, `naccess`, `msms`) and
+`alphafold_db` downloads from the internet, so none of them is in scope. `PDBList`, which also downloads,
+is ported as its own package, [pdblist](pdblist.md). `cealign` is not ported either: the combinatorial
+extension itself is a C++ extension module, `ccealign`, and only the wrapper round it is Python — the
+superposition that wrapper uses, `qcprot`, *is* ported. Also not ported: `FragmentMapper`, `PDBMLParser`,
+`binary_cif`/MMTF.
 
 The SeqIO formats `pdb-atom`, `cif-atom` and `cif-seqres` are in `@biolibs/seqio`.

@@ -492,6 +492,47 @@ if any("ops_out" in c for c in sc):
 if any("result" in r for c in sc for r in c.get("ops_out", [])): mark("Bio.PDB.SASA.ShrakeRupley.compute")
 mark("Bio.PDB.SASA.ShrakeRupley.__repr__", "na")   # default object repr
 
+# ---- Bio.PDB residue properties and structure comparison (packages/pdb/test/golden/structprops.json) ----
+spc = json.load(open(f"{here}/../packages/pdb/test/golden/structprops.json"))["cases"]
+
+# Every property-map case asks one map all of these, whichever subclass it was built from, so one case
+# with a value in it covers the lookups; the subclasses differ only in how they spell an identifier, which
+# is `_translate_id` and is private.
+if any("value" in c["getitem"] for c in spc["propmap"]):
+    for cls in ("AbstractPropertyMap", "AbstractResiduePropertyMap", "AbstractAtomPropertyMap"):
+        for m in inv["Bio.PDB.AbstractPropertyMap"]["classes"][cls]:
+            mark(f"Bio.PDB.AbstractPropertyMap.{cls}.{m}")
+
+# Each exposure class is built, read out in all three shapes and left to write on the residues it measured.
+for kind, cls in (("CA", "HSExposureCA"), ("CB", "HSExposureCB"), ("CN", "ExposureCN")):
+    if any(c["kind"] == kind and "result" in c for c in spc["hse"]):
+        mark(f"Bio.PDB.HSExposure.{cls}.__init__")
+if any(c.get("pymol") for c in spc["hse"]):
+    mark("Bio.PDB.HSExposure.HSExposureCA.pcb_vectors_pymol")
+
+# The alignment-driven mapping: one case that produced a mapping has been through all three of these.
+if any("duos" in c for c in spc["salign"]):
+    for m in ("__init__", "get_maps", "get_iterator"):
+        mark(f"Bio.PDB.StructureAlignment.StructureAlignment.{m}")
+
+# QCP: the calculation on its own, then each method the recorded flows call.
+if any(c["fn"] == "qcp" and "value" in c for c in spc["qcp"]):
+    mark("Bio.PDB.qcprot.qcp")
+    mark("Bio.PDB.qcprot.QCPSuperimposer.__init__")
+QCP_STEPS = {"set": "set", "run": "run", "apply": "apply", "get_rms": "get_rms", "get_rotran": "get_rotran",
+             "get_transformed": "get_transformed", "get_init_rms": "get_init_rms"}
+for step, name in QCP_STEPS.items():
+    if any(step in c.get("flow", []) for c in spc["qcp"]): mark(f"Bio.PDB.qcprot.QCPSuperimposer.{name}")
+if any(c["fn"] == "atoms" for c in spc["qcp"]):
+    for m in ("set_atoms", "apply"): mark(f"Bio.PDB.qcprot.QCPSuperimposer.{m}")
+
+# Dice: every case asks the selector all four questions and then writes the stretch out.
+if spc["dice"]:
+    for m in ("__init__", "accept_model", "accept_chain", "accept_residue", "accept_atom"):
+        mark(f"Bio.PDB.Dice.ChainSelector.{m}")
+if any("value" in c["extract"] for c in spc["dice"]):
+    mark("Bio.PDB.Dice.extract")
+
 # ---- Bio.SVDSuperimposer and Bio.PDB.Superimposer (svd.json, superimposer.json) ----
 svdc = json.load(open(f"{here}/../packages/svdsuperimposer/test/golden/svd.json"))["cases"]
 SVD_OPS = {"set": ("set", "__init__"), "run": ("run",), "transformed": ("get_transformed",), "rotran": ("get_rotran",), "init_rms": ("get_init_rms", "_rms"), "rms": ("get_rms",)}
@@ -820,6 +861,181 @@ for m in inv["Bio.PDB.PDBList"]["classes"]["PDBList"]:
     key = f"Bio.PDB.PDBList.PDBList.{m}"
     if m in PDBLIST_DISK: mark(key, "na")
     elif m in pdblist_kinds or (m == "__init__" and pdblist_kinds): mark(key)
+
+# ---- Bio.codonalign (packages/codonalign/test/golden/codonalign.json) ----
+# Every case is recorded with the answer or the exception it produced, so a member is done once a case
+# that reached it is in the file. The alignment's text and codon count are part of how every alignment
+# case is encoded, which is what covers `__str__` and `get_aln_length`.
+cal = json.load(open(f"{here}/../packages/codonalign/test/golden/codonalign.json"))
+def cal_any(**kw):
+    return any(all(c.get(k) == v for k, v in kw.items()) for c in cal)
+
+if cal_any(kind="build"): mark("Bio.codonalign.build")
+if cal_any(kind="dnds"): mark("Bio.codonalign.codonseq.cal_dn_ds")
+if cal_any(kind="mk"): mark("Bio.codonalign.codonalignment.mktest")
+
+CODONSEQ_OPS = {"__init__": "new", "get_codon": "get_codon", "get_codon_num": "codon_num",
+                "translate": "translate", "toSeq": "to_seq", "get_full_rf_table": "full_rf_table",
+                "full_translate": "full_translate", "ungap": "ungap", "from_seq": "from_seq"}
+for m, op in CODONSEQ_OPS.items():
+    if cal_any(kind="seq", op=op): mark(f"Bio.codonalign.codonseq.CodonSeq.{m}")
+
+ALN_OPS = {"__init__": "new", "__getitem__": "getitem", "__add__": "add",
+           "toMultipleSeqAlignment": "to_msa", "from_msa": "from_msa"}
+for m, op in ALN_OPS.items():
+    if cal_any(kind="aln", op=op): mark(f"Bio.codonalign.codonalignment.CodonAlignment.{m}")
+if cal_any(kind="aln", op="new"):
+    for m in ("__str__", "get_aln_length"): mark(f"Bio.codonalign.codonalignment.CodonAlignment.{m}")
+if cal_any(kind="matrix", op="matrix"): mark("Bio.codonalign.codonalignment.CodonAlignment.get_dn_ds_matrix")
+if cal_any(kind="matrix", op="tree"): mark("Bio.codonalign.codonalignment.CodonAlignment.get_dn_ds_tree")
+
+# ---- Bio.SCOP (packages/scop/test/golden/scop.json) ----
+# Each case records the answer or the exception it produced, so a member is done once a case that
+# reached it is in the file. A record's string form is part of how every record case is encoded, which
+# is what covers each `__str__`, and the residues of a sequence map are built as its line is read,
+# which covers `Res`.
+scp = json.load(open(f"{here}/../packages/scop/test/golden/scop.json"))
+def scp_any(kind, op=None, arg=None):
+    for c in scp:
+        if c["kind"] != kind or (op is not None and c.get("op") != op):
+            continue
+        if arg is not None and (not c.get("args") or c["args"][0] != arg):
+            continue
+        return True
+    return False
+
+SCOP_MARKS = {
+    "Bio.SCOP.cmp_sccs": ("sccs", "cmp", None),
+    "Bio.SCOP.parse_domain": ("sccs", "parse-domain", None),
+    "Bio.SCOP.Scop.__init__": ("scop", "root", None),
+    "Bio.SCOP.Scop.getRoot": ("scop", "root", None),
+    "Bio.SCOP.Scop.getDomainBySid": ("scop", "domain-by-sid", None),
+    "Bio.SCOP.Scop.getNodeBySunid": ("scop", "node-by-sunid", None),
+    "Bio.SCOP.Scop.getDomains": ("scop", "domains", None),
+    "Bio.SCOP.Scop.write_cla": ("scop", "write", "cla"),
+    "Bio.SCOP.Scop.write_des": ("scop", "write", "des"),
+    "Bio.SCOP.Scop.write_hie": ("scop", "write", "hie"),
+    "Bio.SCOP.Scop.getDomainFromSQL": ("sql", "domain-by-sid", None),
+    "Bio.SCOP.Scop.getAscendentFromSQL": ("sql", "ascendent", None),
+    "Bio.SCOP.Scop.getDescendentsFromSQL": ("sql", "descendents", None),
+    "Bio.SCOP.Scop.write_cla_sql": ("sql", "write-sql", "cla"),
+    "Bio.SCOP.Scop.write_des_sql": ("sql", "write-sql", "des"),
+    "Bio.SCOP.Scop.write_hie_sql": ("sql", "write-sql", "hie"),
+    "Bio.SCOP.Node.__init__": ("scop", "root", None),
+    "Bio.SCOP.Node.__str__": ("scop", "str", None),
+    "Bio.SCOP.Node.getAscendent": ("scop", "ascendent", None),
+    "Bio.SCOP.Node.getDescendents": ("scop", "descendents", None),
+    "Bio.SCOP.Node.getChildren": ("scop", "children", None),
+    "Bio.SCOP.Node.getParent": ("scop", "parent", None),
+    "Bio.SCOP.Node.toDesRecord": ("scop", "to-des", None),
+    "Bio.SCOP.Node.toHieRecord": ("scop", "to-hie", None),
+    "Bio.SCOP.Domain.__init__": ("scop", "domain-by-sid", None),
+    "Bio.SCOP.Domain.__str__": ("scop", "str", "sid:d1dlwa_"),
+    "Bio.SCOP.Domain.toDesRecord": ("scop", "to-des", 14982),
+    "Bio.SCOP.Domain.toClaRecord": ("scop", "to-cla", None),
+    "Bio.SCOP.Astral.__init__": ("astral", "seq-by-sid", None),
+    "Bio.SCOP.Astral.getSeqBySid": ("astral", "seq-by-sid", None),
+    "Bio.SCOP.Astral.getSeq": ("astral", "seq", None),
+    "Bio.SCOP.Astral.domainsClusteredById": ("astral", "clustered-id", None),
+    "Bio.SCOP.Astral.domainsClusteredByEv": ("astral", "clustered-ev", None),
+    "Bio.SCOP.Astral.getAstralDomainsFromFile": ("astral", "domains-from-text", None),
+    "Bio.SCOP.Astral.hashedDomainsById": ("astral", "hashed-id", None),
+    "Bio.SCOP.Astral.hashedDomainsByEv": ("astral", "hashed-ev", None),
+    "Bio.SCOP.Astral.isDomainInId": ("astral", "in-id", None),
+    "Bio.SCOP.Astral.isDomainInEv": ("astral", "in-ev", None),
+    "Bio.SCOP.Astral.getAstralDomainsFromSQL": ("sql", "astral-column", None),
+    "Bio.SCOP.Astral.writeToSQL": ("sql", "astral-write", None),
+    "Bio.SCOP.Cla.parse": ("records", "cla-parse", None),
+    "Bio.SCOP.Cla.Record.__init__": ("records", "cla", None),
+    "Bio.SCOP.Cla.Record.__str__": ("records", "cla", None),
+    "Bio.SCOP.Cla.Index.__init__": ("index", "cla-index", None),
+    "Bio.SCOP.Cla.Index.__getitem__": ("index", "cla-index", None),
+    "Bio.SCOP.Des.parse": ("records", "des-parse", None),
+    "Bio.SCOP.Des.Record.__init__": ("records", "des", None),
+    "Bio.SCOP.Des.Record.__str__": ("records", "des", None),
+    "Bio.SCOP.Dom.parse": ("records", "dom-parse", None),
+    "Bio.SCOP.Dom.Record.__init__": ("records", "dom", None),
+    "Bio.SCOP.Dom.Record.__str__": ("records", "dom", None),
+    "Bio.SCOP.Hie.parse": ("records", "hie-parse", None),
+    "Bio.SCOP.Hie.Record.__init__": ("records", "hie", None),
+    "Bio.SCOP.Hie.Record.__str__": ("records", "hie", None),
+    "Bio.SCOP.Raf.normalize_letters": ("raf", "normalize", None),
+    "Bio.SCOP.Raf.parse": ("raf", "parse", None),
+    "Bio.SCOP.Raf.SeqMap.__init__": ("raf", "seqmap", None),
+    "Bio.SCOP.Raf.SeqMap.__getitem__": ("raf", "slice", None),
+    "Bio.SCOP.Raf.SeqMap.__add__": ("raf", "add", None),
+    "Bio.SCOP.Raf.SeqMap.__iadd__": ("raf", "iadd", None),
+    "Bio.SCOP.Raf.SeqMap.append": ("raf", "append", None),
+    "Bio.SCOP.Raf.SeqMap.extend": ("raf", "extend", None),
+    "Bio.SCOP.Raf.SeqMap.getAtoms": ("raf", "getatoms", None),
+    "Bio.SCOP.Raf.SeqMap.index": ("raf", "index", None),
+    "Bio.SCOP.Raf.Res.__init__": ("raf", "append", None),
+    "Bio.SCOP.Raf.SeqMapIndex.__init__": ("index", "raf-index", None),
+    "Bio.SCOP.Raf.SeqMapIndex.__getitem__": ("index", "raf-index", None),
+    "Bio.SCOP.Raf.SeqMapIndex.getSeqMap": ("index", "raf-index", None),
+    "Bio.SCOP.Residues.Residues.__init__": ("residues", "parse", None),
+    "Bio.SCOP.Residues.Residues.__str__": ("residues", "parse", None),
+}
+for key, (kind, op, arg) in SCOP_MARKS.items():
+    if scp_any(kind, op, arg): mark(key)
+
+
+# ---- Bio.phenotype (packages/phenotype/test/golden/phenotype.json) ----
+# Each case records a record, a parsed file or a written one, encoded field by field and as both text
+# forms, so a member is done once a case that reached it is in the file. The writer's two methods are
+# covered by the write cases, and `as_handle` is Bio.File's and not listed.
+phen = json.load(open(f"{here}/../packages/phenotype/test/golden/phenotype.json"))
+def phen_any(kind, op=None):
+    return any(c["kind"] == kind and (op is None or c.get("op") == op) for c in phen)
+
+PHEN_MARKS = {
+    "Bio.phenotype.parse": ("parse", "parse"),
+    "Bio.phenotype.read": ("read", "read"),
+    "Bio.phenotype.write": ("write", None),
+    "Bio.phenotype.phen_micro.CsvIterator": ("parse", "parse"),
+    "Bio.phenotype.phen_micro.JsonIterator": ("parse", "parse"),
+    "Bio.phenotype.phen_micro.JsonWriter.__init__": ("write", None),
+    "Bio.phenotype.phen_micro.JsonWriter.write": ("write", None),
+    "Bio.phenotype.phen_micro.PlateRecord.__init__": ("plate", "new"),
+    "Bio.phenotype.phen_micro.PlateRecord.__getitem__": ("plate", "get-well"),
+    "Bio.phenotype.phen_micro.PlateRecord.__setitem__": ("plate", "set"),
+    "Bio.phenotype.phen_micro.PlateRecord.__delitem__": ("plate", "delete"),
+    "Bio.phenotype.phen_micro.PlateRecord.__iter__": ("plate", "from-csv"),
+    "Bio.phenotype.phen_micro.PlateRecord.__contains__": ("plate", "contains"),
+    "Bio.phenotype.phen_micro.PlateRecord.__len__": ("plate", "from-csv"),
+    "Bio.phenotype.phen_micro.PlateRecord.__eq__": ("plate", "eq"),
+    "Bio.phenotype.phen_micro.PlateRecord.__add__": ("plate", "add"),
+    "Bio.phenotype.phen_micro.PlateRecord.__sub__": ("plate", "sub"),
+    "Bio.phenotype.phen_micro.PlateRecord.__repr__": ("plate", "from-csv"),
+    "Bio.phenotype.phen_micro.PlateRecord.__str__": ("plate", "from-csv"),
+    "Bio.phenotype.phen_micro.PlateRecord.get_row": ("plate", "row"),
+    "Bio.phenotype.phen_micro.PlateRecord.get_column": ("plate", "column"),
+    "Bio.phenotype.phen_micro.PlateRecord.subtract_control": ("plate", "subtract-control"),
+    "Bio.phenotype.phen_micro.WellRecord.__init__": ("well", "new"),
+    "Bio.phenotype.phen_micro.WellRecord.__getitem__": ("well", "get"),
+    "Bio.phenotype.phen_micro.WellRecord.__setitem__": ("well", "set"),
+    "Bio.phenotype.phen_micro.WellRecord.__iter__": ("well", "new"),
+    "Bio.phenotype.phen_micro.WellRecord.__len__": ("well", "new"),
+    "Bio.phenotype.phen_micro.WellRecord.__eq__": ("well", "eq"),
+    "Bio.phenotype.phen_micro.WellRecord.__add__": ("well", "add"),
+    "Bio.phenotype.phen_micro.WellRecord.__sub__": ("well", "sub"),
+    "Bio.phenotype.phen_micro.WellRecord.__repr__": ("well", "new"),
+    "Bio.phenotype.phen_micro.WellRecord.__str__": ("well", "new"),
+    "Bio.phenotype.phen_micro.WellRecord.get_raw": ("well", "new"),
+    "Bio.phenotype.phen_micro.WellRecord.get_times": ("well", "new"),
+    "Bio.phenotype.phen_micro.WellRecord.get_signals": ("well", "new"),
+    "Bio.phenotype.phen_micro.WellRecord.fit": ("fit", "fit"),
+    "Bio.phenotype.pm_fitting.logistic": ("model", "logistic"),
+    "Bio.phenotype.pm_fitting.gompertz": ("model", "gompertz"),
+    "Bio.phenotype.pm_fitting.richards": ("model", "richards"),
+    "Bio.phenotype.pm_fitting.guess_lag": ("guesses", "lag"),
+    "Bio.phenotype.pm_fitting.guess_plateau": ("guesses", "plateau"),
+    "Bio.phenotype.pm_fitting.get_area": ("numpy", "trapezoid"),
+    "Bio.phenotype.pm_fitting.fit": ("fit", "fit"),
+}
+for key, (kind, op) in PHEN_MARKS.items():
+    if phen_any(kind, op): mark(key)
+
 
 json.dump(status, open(f"{here}/status.json", "w"), indent=1, sort_keys=True)
 print({s: sum(v == s for v in status.values()) for s in ("done", "partial", "na")})

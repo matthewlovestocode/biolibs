@@ -1,0 +1,53 @@
+{
+  "bugs": {
+    "url": "https://github.com/matthewlovestocode/biolibs/issues"
+  },
+  "dependencies": {
+    "@biolibs/core": "^1.1.0",
+    "@biolibs/seq": "^1.0.0",
+    "@biolibs/seqfeature": "^1.0.0",
+    "@biolibs/dseq": "^1.0.0",
+    "@biolibs/dseqrecord": "^1.1.0"
+  },
+  "description": "Site-specific recombination as pydna does it: loxP, Gateway att sites, any recombinase given its two sites, and Cas9 target search (pydna.recombinase, pydna.cre_lox, pydna.gateway, pydna.crispr, pydna.sequence_regex)",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "homepage": "https://github.com/matthewlovestocode/biolibs/tree/main/packages/recombination#readme",
+  "keywords": [
+    "bioinformatics",
+    "biology",
+    "typescript",
+    "pydna",
+    "cloning",
+    "recombinase",
+    "gateway",
+    "cre-lox",
+    "crispr",
+    "cas9"
+  ],
+  "license": "MIT",
+  "main": "dist/index.js",
+  "name": "@biolibs/recombination",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matthewlovestocode/biolibs.git",
+    "directory": "packages/recombination"
+  },
+  "type": "module",
+  "types": "dist/index.d.ts",
+  "version": "0.1.0"
+}

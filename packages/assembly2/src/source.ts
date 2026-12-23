@@ -18,8 +18,11 @@ import type { Fragment, SubFragmentAssembly } from "./assemble.js";
 export interface SourceInput {
   /** The fragment itself. */
   sequence: Fragment;
-  /** Whether it was used the other way round. */
-  reverseComplemented: boolean;
+  /**
+   * Whether it was used the other way round, or null for an input that is not a piece of the molecule
+   * at all — the guide RNAs a CRISPR product records, which were needed to make it but are not in it.
+   */
+  reverseComplemented: boolean | null;
   /** The stretch shared with what came before, or null at the start of a linear product. */
   leftLocation: Location | null;
   /** The stretch shared with what came after, or null at the end of one. */
@@ -29,6 +32,20 @@ export interface SourceInput {
    * a class for each case rather than a flag; what is written down differs, so the difference is kept.
    */
   assemblyFragment: boolean;
+}
+
+/** What a method records beyond the joins themselves, which differs from method to method. */
+export interface SourceExtras {
+  /** The enzymes a digest used. */
+  restrictionEnzymes?: Enzymes[];
+  /** Whether a PCR marked its primers on the product. */
+  addPrimerFeatures?: boolean;
+  /** The recombinase, or recombinases, a recombination used. */
+  recombinases?: unknown;
+  /** Which Gateway reaction was run. */
+  reactionType?: string;
+  /** Whether it used the looser reading of the attP site. */
+  greedy?: boolean;
 }
 
 /**
@@ -51,6 +68,12 @@ export class AssemblySource {
   restrictionEnzymes: Enzymes[] | null = null;
   /** Whether the primers were marked on the product, for a PCR. */
   addPrimerFeatures: boolean | null = null;
+  /** The recombinases used, where a recombinase made it. */
+  recombinases: unknown = null;
+  /** Which Gateway reaction made it, where one did. */
+  reactionType: string | null = null;
+  /** Whether that reaction used the looser reading of the attP site. */
+  greedy: boolean | null = null;
 
   /** @param input - The inputs. @param circular - Whether the product is circular. */
   constructor(input: SourceInput[], circular: boolean) {
@@ -82,11 +105,14 @@ export class AssemblySource {
    * @param extra - What that method records beyond the joins.
    * @returns The recast provenance.
    */
-  recast(kind: string, extra: { restrictionEnzymes?: Enzymes[]; addPrimerFeatures?: boolean } = {}): AssemblySource {
+  recast(kind: string, extra: SourceExtras = {}): AssemblySource {
     const out = new AssemblySource(this.input, this.circular);
     (out as { kind: string }).kind = kind;
     out.restrictionEnzymes = extra.restrictionEnzymes ?? this.restrictionEnzymes;
     out.addPrimerFeatures = extra.addPrimerFeatures ?? this.addPrimerFeatures;
+    out.recombinases = extra.recombinases ?? this.recombinases;
+    out.reactionType = extra.reactionType ?? this.reactionType;
+    out.greedy = extra.greedy ?? this.greedy;
     return out;
   }
 }
@@ -107,4 +133,14 @@ export const SOURCE_KINDS = {
   restrictionAndLigation: "RestrictionAndLigationSource",
   /** A PCR. */
   pcr: "PCRSource",
+  /** A Gateway reaction, B×P or L×R. */
+  gateway: "GatewaySource",
+  /** Homologous recombination, in a cell. */
+  homologousRecombination: "HomologousRecombinationSource",
+  /** Cre acting on lox sites. */
+  creLox: "CreLoxRecombinationSource",
+  /** Any other recombinase, given its two sites. */
+  recombinase: "RecombinaseSource",
+  /** Homologous recombination at a break the guides made. */
+  crispr: "CRISPRSource",
 } as const;

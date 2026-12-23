@@ -1,6 +1,6 @@
 # @biolibs/assembly2
 
-A TypeScript port of pydna's assembly engine, `pydna.assembly2`, with `pydna.primer` and the part of `pydna.utils` the engine rests on. **89 of 105 applicable items** are at parity, verified against pydna 5.5.16 with **1,197 recorded cases** — 502 of the helpers, 283 of the seven cloning methods, 198 of `Assembly` itself, 110 of the overlap finders, 46 of PCR, 39 of a single fragment on its own and 19 of `Primer`. The sixteen items not ported are the ones that join DNA by recombination: Gateway, Cre-lox, the recombinases, CRISPR, and the integration helpers they share. See [the checklist](parity-pydna/pydna.assembly2.md), and [the package README](../packages/assembly2/README.md) for the API with worked examples.
+A TypeScript port of pydna's assembly engine, `pydna.assembly2`, with `pydna.primer` and the part of `pydna.utils` the engine rests on. **105 of 105 applicable items** are at parity, verified against pydna 5.5.16 with **1,355 recorded cases** — 502 of the helpers, 283 of the seven cloning methods, 198 of `Assembly` itself, 158 of the recombination reactions, 110 of the overlap finders, 46 of PCR, 39 of a single fragment on its own and 19 of `Primer`. The reactions a recombinase decides — Gateway, Cre-lox, homologous recombination, any recombinase and CRISPR — are here too, taking their overlap finders from [`@biolibs/recombination`](recombination.md). See [the checklist](parity-pydna/pydna.assembly2.md), and [the package README](../packages/assembly2/README.md) for the API with worked examples.
 
 ```ts
 import { Dseqrecord } from "@biolibs/dseqrecord";
@@ -28,7 +28,7 @@ networkx drives its cycle search one strongly connected component at a time and 
 
 ## From Python
 
-- **Not ported:** `gateway_assembly`, `cre_lox_integration`, `cre_lox_excision`, `cre_lox_excision_or_inversion`, `recombinase_assembly`, `recombinase_integration`, `recombinase_excision`, `recombinase_excision_or_inversion`, `crispr_integration`, `homologous_recombination_integration`, `homologous_recombination_excision`, `homologous_recombination_excision_or_inversion`, `common_function_integration_products`, `common_function_excision_or_inversion_products`, `common_handle_insertion_fragments`, `assembly_is_multi_site`. Joining fragments by shared homology *is* ported, and is what `inVivoAssembly` does.
+- **Recombination is the same engine with a recombinase's sites as its rule.** `gatewayAssembly`, the `creLox*`, `recombinase*` and `homologousRecombination*` functions and `crisprIntegration` are ported, with the `common*` helpers they share; where a site is found is [`@biolibs/recombination`](recombination.md)'s job. An **integration** is an insertion into the first fragment, which is the genome; an **excision or inversion** is one molecule recombining with itself; an **assembly** is neither, and is read off as for any other method. pydna's deprecated `*_excision` names are kept, warning as upstream warns.
 - **The provenance is the engine's half of pydna's.** pydna's `source` also maps onto the [OpenCloning](https://opencloning.org) data model, which records where each input itself came from and serialises a whole project to JSON. That layer, and `CloningStrategy` with it, is not ported yet.
 - **A record holds a `Dseq`, which is not a `Seq`**, so where pydna assigns to `record.seq` this builds a new record (`withSeq`). Chewing an end back leaves the molecule the same length, so the features keep their places.
 - **Errors.** `ValueError` is core's. `NotImplementedError` is defined here, for the combinations pydna refuses — a PCR has no circular products, one fragment has no linear ones. pydna's bare `Exception` for an unknown assembly format is a `BioError` named `Exception`. `TypeError` is JavaScript's own.
@@ -45,6 +45,7 @@ packages/assembly2/src/
   pcr.ts          PCRAssembly, pcrAssembly, primerTemplateOverlap, zipMatchLeftwards/Rightwards
   methods.ts      gibsonAssembly, inFusionAssembly, fusionPcrAssembly, inVivoAssembly,
                   ligationAssembly, restrictionLigationAssembly, goldenGateAssembly
+  recombination.ts  gatewayAssembly, creLox*, homologousRecombination*, recombinase*, crisprIntegration
   assemble.ts     turning a walk into a molecule, and the two ways of writing one down
   insertion.ts    the shapes an insertion can take, and the overlapping-arms edge case
   source.ts       AssemblySource: the provenance a product carries
@@ -58,4 +59,4 @@ packages/assembly2/src/
   pyset.ts        CPython's set of integers, for its iteration order
 ```
 
-Golden cases: `packages/assembly2/test/golden/assembly2.json`, built by `reference/golden/gen_assembly2_cases.py`.
+Golden cases: `packages/assembly2/test/golden/assembly2.json`, built by `reference/golden/gen_assembly2_cases.py`, and `recombination.json`, built by `reference/golden/gen_recombination_cases.py`.

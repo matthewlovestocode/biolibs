@@ -3,8 +3,10 @@
     "url": "https://github.com/matthewlovestocode/biolibs/issues"
   },
   "dependencies": {
+    "@biolibs/align": "^1.0.0",
     "@biolibs/core": "^1.0.0",
     "@biolibs/seq": "^1.0.0",
+    "@biolibs/seqrecord": "^1.1.0",
     "@biolibs/svdsuperimposer": "^1.0.0"
   },
   "description": "Macromolecular structures, verified against Biopython: the Structure/Model/Chain/Residue/Atom hierarchy, PDB and mmCIF both ways, polypeptides, neighbour search, surface area, superimposition, internal coordinates (Bio.PDB)",

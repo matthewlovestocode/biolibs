@@ -2354,7 +2354,7 @@
     "iterhit_keys": "(self)",
     "iterhits": "(self)",
     "iteritems": "(self)",
-    "pop": "(self, hit_key=-1, default=<object object at 0x10939ff50>)",
+    "pop": "(self, hit_key=-1, default=<object object at 0x109d36eb0>)",
     "sort": "(self, key=None, reverse=False, in_place=True)"
    },
    "Hit": {
@@ -3523,6 +3523,350 @@
     "__str__": "(self, /)",
     "compute": "(self, entity, level='A')"
    }
+  }
+ },
+ "Bio.PDB.AbstractPropertyMap": {
+  "classes": {
+   "AbstractPropertyMap": {
+    "__init__": "(self, property_dict, property_keys, property_list)",
+    "__contains__": "(self, id)",
+    "__getitem__": "(self, key)",
+    "keys": "(self)",
+    "__iter__": "(self)",
+    "__len__": "(self)"
+   },
+   "AbstractResiduePropertyMap": {
+    "__init__": "(self, property_dict, property_keys, property_list)"
+   },
+   "AbstractAtomPropertyMap": {
+    "__init__": "(self, property_dict, property_keys, property_list)"
+   }
+  }
+ },
+ "Bio.PDB.HSExposure": {
+  "classes": {
+   "HSExposureCA": {
+    "__init__": "(self, model, radius=12, offset=0)",
+    "pcb_vectors_pymol": "(self, filename='hs_exp.py')"
+   },
+   "HSExposureCB": {
+    "__init__": "(self, model, radius=12, offset=0)"
+   },
+   "ExposureCN": {
+    "__init__": "(self, model, radius=12.0, offset=0)"
+   }
+  }
+ },
+ "Bio.PDB.StructureAlignment": {
+  "classes": {
+   "StructureAlignment": {
+    "__init__": "(self, fasta_align: Bio.Align.MultipleSeqAlignment | Bio.Align.Alignment | None = None, m1: Bio.PDB.Model.Model | None = None, m2: Bio.PDB.Model.Model | None = None, si: int = 0, sj: int = 1, aligner: Bio.Align.PairwiseAligner | None = None) -> None",
+    "get_maps": "(self)",
+    "get_iterator": "(self)"
+   }
+  }
+ },
+ "Bio.PDB.qcprot": {
+  "functions": {
+   "qcp": "(coords1, coords2, natoms)"
+  },
+  "classes": {
+   "QCPSuperimposer": {
+    "__init__": "(self)",
+    "set_atoms": "(self, fixed, moving)",
+    "apply": "(self, atom_list)",
+    "set": "(self, reference_coords, coords)",
+    "run": "(self)",
+    "get_transformed": "(self)",
+    "get_rotran": "(self)",
+    "get_init_rms": "(self)",
+    "get_rms": "(self)"
+   }
+  }
+ },
+ "Bio.PDB.Dice": {
+  "functions": {
+   "extract": "(structure, chain_id, start, end, filename)"
+  },
+  "classes": {
+   "ChainSelector": {
+    "__init__": "(self, chain_id, start, end, model_id=0)",
+    "accept_model": "(self, model)",
+    "accept_chain": "(self, chain)",
+    "accept_residue": "(self, residue)",
+    "accept_atom": "(self, atom)"
+   }
+  }
+ },
+ "Bio.codonalign": {
+  "functions": {
+   "build": "(pro_align, nucl_seqs, corr_dict=None, gap_char='-', unknown='X', codon_table=None, complete_protein=False, anchor_len=10, max_score=10)"
+  }
+ },
+ "Bio.codonalign.codonseq": {
+  "functions": {
+   "cal_dn_ds": "(codon_seq1, codon_seq2, method='NG86', codon_table=None, k=1, cfreq=None)"
+  },
+  "classes": {
+   "CodonSeq": {
+    "__init__": "(self, data='', gap_char='-', rf_table=None)",
+    "get_codon": "(self, index)",
+    "get_codon_num": "(self)",
+    "translate": "(self, codon_table=None, stop_symbol='*', rf_table=None, ungap_seq=True)",
+    "toSeq": "(self)",
+    "get_full_rf_table": "(self)",
+    "full_translate": "(self, codon_table=None, stop_symbol='*')",
+    "ungap": "(self, gap='-')",
+    "from_seq": "(seq, rf_table=None)"
+   }
+  }
+ },
+ "Bio.codonalign.codonalignment": {
+  "functions": {
+   "mktest": "(codon_alns, codon_table=None, alpha=0.05)"
+  },
+  "classes": {
+   "CodonAlignment": {
+    "__init__": "(self, records='', name=None)",
+    "__str__": "(self)",
+    "__getitem__": "(self, index)",
+    "get_aln_length": "(self)",
+    "toMultipleSeqAlignment": "(self)",
+    "get_dn_ds_matrix": "(self, method='NG86', codon_table=None)",
+    "get_dn_ds_tree": "(self, dn_ds_method='NG86', tree_method='UPGMA', codon_table=None)",
+    "__add__": "(self, other)",
+    "from_msa": "(align)"
+   }
+  }
+ },
+ "Bio.SCOP": {
+  "functions": {
+   "cmp_sccs": "(sccs1, sccs2)",
+   "parse_domain": "(term)"
+  },
+  "classes": {
+   "Scop": {
+    "__eq__": "(self, value, /)",
+    "__ge__": "(self, value, /)",
+    "__gt__": "(self, value, /)",
+    "__hash__": "(self, /)",
+    "__init__": "(self, cla_handle=None, des_handle=None, hie_handle=None, dir_path=None, db_handle=None, version=None)",
+    "__le__": "(self, value, /)",
+    "__lt__": "(self, value, /)",
+    "__repr__": "(self, /)",
+    "__str__": "(self, /)",
+    "getAscendentFromSQL": "(self, node, type)",
+    "getDescendentsFromSQL": "(self, node, type)",
+    "getDomainBySid": "(self, sid)",
+    "getDomainFromSQL": "(self, sunid=None, sid=None)",
+    "getDomains": "(self)",
+    "getNodeBySunid": "(self, sunid)",
+    "getRoot": "(self)",
+    "write_cla": "(self, handle)",
+    "write_cla_sql": "(self, handle)",
+    "write_des": "(self, handle)",
+    "write_des_sql": "(self, handle)",
+    "write_hie": "(self, handle)",
+    "write_hie_sql": "(self, handle)"
+   },
+   "Node": {
+    "__eq__": "(self, value, /)",
+    "__ge__": "(self, value, /)",
+    "__gt__": "(self, value, /)",
+    "__hash__": "(self, /)",
+    "__init__": "(self, scop=None)",
+    "__le__": "(self, value, /)",
+    "__lt__": "(self, value, /)",
+    "__repr__": "(self, /)",
+    "__str__": "(self)",
+    "getAscendent": "(self, node_type)",
+    "getChildren": "(self)",
+    "getDescendents": "(self, node_type)",
+    "getParent": "(self)",
+    "toDesRecord": "(self)",
+    "toHieRecord": "(self)"
+   },
+   "Domain": {
+    "__init__": "(self, scop=None)",
+    "__str__": "(self)",
+    "toDesRecord": "(self)",
+    "toClaRecord": "(self)"
+   },
+   "Astral": {
+    "__eq__": "(self, value, /)",
+    "__ge__": "(self, value, /)",
+    "__gt__": "(self, value, /)",
+    "__hash__": "(self, /)",
+    "__init__": "(self, dir_path=None, version=None, scop=None, astral_file=None, db_handle=None)",
+    "__le__": "(self, value, /)",
+    "__lt__": "(self, value, /)",
+    "__repr__": "(self, /)",
+    "__str__": "(self, /)",
+    "domainsClusteredByEv": "(self, id)",
+    "domainsClusteredById": "(self, id)",
+    "getAstralDomainsFromFile": "(self, filename=None, file_handle=None)",
+    "getAstralDomainsFromSQL": "(self, column)",
+    "getSeq": "(self, domain)",
+    "getSeqBySid": "(self, domain)",
+    "hashedDomainsByEv": "(self, id)",
+    "hashedDomainsById": "(self, id)",
+    "isDomainInEv": "(self, dom, id)",
+    "isDomainInId": "(self, dom, id)",
+    "writeToSQL": "(self, db_handle)"
+   }
+  }
+ },
+ "Bio.SCOP.Cla": {
+  "functions": {
+   "parse": "(handle)"
+  },
+  "classes": {
+   "Record": {
+    "__init__": "(self, line=None)",
+    "__str__": "(self)"
+   },
+   "Index": {
+    "__init__": "(self, filename)",
+    "__getitem__": "(self, key)"
+   }
+  }
+ },
+ "Bio.SCOP.Des": {
+  "functions": {
+   "parse": "(handle)"
+  },
+  "classes": {
+   "Record": {
+    "__init__": "(self, line=None)",
+    "__str__": "(self)"
+   }
+  }
+ },
+ "Bio.SCOP.Dom": {
+  "functions": {
+   "parse": "(handle)"
+  },
+  "classes": {
+   "Record": {
+    "__init__": "(self, line=None)",
+    "__str__": "(self)"
+   }
+  }
+ },
+ "Bio.SCOP.Hie": {
+  "functions": {
+   "parse": "(handle)"
+  },
+  "classes": {
+   "Record": {
+    "__init__": "(self, line=None)",
+    "__str__": "(self)"
+   }
+  }
+ },
+ "Bio.SCOP.Raf": {
+  "functions": {
+   "normalize_letters": "(one_letter_code)",
+   "parse": "(handle)"
+  },
+  "classes": {
+   "SeqMap": {
+    "__add__": "(self, other)",
+    "__eq__": "(self, value, /)",
+    "__ge__": "(self, value, /)",
+    "__getitem__": "(self, index)",
+    "__gt__": "(self, value, /)",
+    "__hash__": "(self, /)",
+    "__iadd__": "(self, other)",
+    "__init__": "(self, line=None)",
+    "__le__": "(self, value, /)",
+    "__lt__": "(self, value, /)",
+    "__repr__": "(self, /)",
+    "__str__": "(self, /)",
+    "append": "(self, res)",
+    "extend": "(self, other)",
+    "getAtoms": "(self, pdb_handle, out_handle)",
+    "index": "(self, resid, chainid='_')"
+   },
+   "Res": {
+    "__init__": "(self)"
+   },
+   "SeqMapIndex": {
+    "__init__": "(self, filename)",
+    "__getitem__": "(self, key)",
+    "getSeqMap": "(self, residues)"
+   }
+  }
+ },
+ "Bio.SCOP.Residues": {
+  "classes": {
+   "Residues": {
+    "__init__": "(self, str=None)",
+    "__str__": "(self)"
+   }
+  }
+ },
+ "Bio.phenotype": {
+  "functions": {
+   "parse": "(handle, format)",
+   "read": "(handle, format)",
+   "write": "(plates, handle, format)"
+  }
+ },
+ "Bio.phenotype.phen_micro": {
+  "functions": {
+   "CsvIterator": "(handle)",
+   "JsonIterator": "(handle)"
+  },
+  "classes": {
+   "PlateRecord": {
+    "__init__": "(self, plateid, wells=None)",
+    "__getitem__": "(self, index)",
+    "__iter__": "(self)",
+    "__contains__": "(self, wellid)",
+    "__eq__": "(self, other)",
+    "get_row": "(self, row)",
+    "get_column": "(self, column)",
+    "subtract_control": "(self, control='A01', wells=None)",
+    "__repr__": "(self)",
+    "__str__": "(self)",
+    "__setitem__": "(self, key, value)",
+    "__delitem__": "(self, key)",
+    "__len__": "(self)",
+    "__add__": "(self, plate)",
+    "__sub__": "(self, plate)"
+   },
+   "WellRecord": {
+    "__init__": "(self, wellid, plate=None, signals=None)",
+    "__getitem__": "(self, time)",
+    "__iter__": "(self)",
+    "__eq__": "(self, other)",
+    "__repr__": "(self)",
+    "__str__": "(self)",
+    "get_raw": "(self)",
+    "get_times": "(self)",
+    "get_signals": "(self)",
+    "fit": "(self, function=('gompertz', 'logistic', 'richards'))",
+    "__setitem__": "(self, time, signal)",
+    "__len__": "(self)",
+    "__add__": "(self, well)",
+    "__sub__": "(self, well)"
+   },
+   "JsonWriter": {
+    "__init__": "(self, plates)",
+    "write": "(self, handle)"
+   }
+  }
+ },
+ "Bio.phenotype.pm_fitting": {
+  "functions": {
+   "fit": "(function, x, y)",
+   "get_area": "(y, x)",
+   "gompertz": "(x, A, u, d, v, y0)",
+   "guess_lag": "(x, y)",
+   "guess_plateau": "(x, y)",
+   "logistic": "(x, A, u, d, v, y0)",
+   "richards": "(x, A, u, d, v, y0)"
   }
  },
  "Bio.Restriction": {
@@ -5607,6 +5951,37 @@
   "Bio.Restriction.PrintFormat.__lt__",
   "Bio.Restriction.PrintFormat.__repr__",
   "Bio.Restriction.PrintFormat.__str__",
+  "Bio.SCOP.Astral.__eq__",
+  "Bio.SCOP.Astral.__ge__",
+  "Bio.SCOP.Astral.__gt__",
+  "Bio.SCOP.Astral.__hash__",
+  "Bio.SCOP.Astral.__le__",
+  "Bio.SCOP.Astral.__lt__",
+  "Bio.SCOP.Astral.__repr__",
+  "Bio.SCOP.Astral.__str__",
+  "Bio.SCOP.Node.__eq__",
+  "Bio.SCOP.Node.__ge__",
+  "Bio.SCOP.Node.__gt__",
+  "Bio.SCOP.Node.__hash__",
+  "Bio.SCOP.Node.__le__",
+  "Bio.SCOP.Node.__lt__",
+  "Bio.SCOP.Node.__repr__",
+  "Bio.SCOP.Raf.SeqMap.__eq__",
+  "Bio.SCOP.Raf.SeqMap.__ge__",
+  "Bio.SCOP.Raf.SeqMap.__gt__",
+  "Bio.SCOP.Raf.SeqMap.__hash__",
+  "Bio.SCOP.Raf.SeqMap.__le__",
+  "Bio.SCOP.Raf.SeqMap.__lt__",
+  "Bio.SCOP.Raf.SeqMap.__repr__",
+  "Bio.SCOP.Raf.SeqMap.__str__",
+  "Bio.SCOP.Scop.__eq__",
+  "Bio.SCOP.Scop.__ge__",
+  "Bio.SCOP.Scop.__gt__",
+  "Bio.SCOP.Scop.__hash__",
+  "Bio.SCOP.Scop.__le__",
+  "Bio.SCOP.Scop.__lt__",
+  "Bio.SCOP.Scop.__repr__",
+  "Bio.SCOP.Scop.__str__",
   "Bio.SVDSuperimposer.SVDSuperimposer.__eq__",
   "Bio.SVDSuperimposer.SVDSuperimposer.__ge__",
   "Bio.SVDSuperimposer.SVDSuperimposer.__gt__",

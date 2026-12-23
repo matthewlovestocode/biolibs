@@ -1,6 +1,6 @@
 /** `Bio.Align.analysis`: dN/dS (NG86, LWL85, YN00 and ML) and the McDonald-Kreitman test. */
 
-import { KeyError, ValueError, pyFloatRepr } from "@biolibs/core";
+import { KeyError, RuntimeError as RuntimeErrorLike, ValueError, pyFloatRepr } from "@biolibs/core";
 import { CodonTable } from "@biolibs/seq";
 import type { Alignment } from "../alignment/alignment.js";
 import { erfc } from "./erfc.js";
@@ -61,10 +61,36 @@ export function calculateDnDs(alignment: Alignment, method = "NG86", codonTable:
   }
   for (const c of codons1) if (![...c].every((n) => BASES.has(n))) throw new ValueError(`Unrecognized character in ${c} in the target sequence (Codons consist of A, T, C or G)`);
   for (const c of codons2) if (![...c].every((n) => BASES.has(n))) throw new ValueError(`Unrecognized character in ${c} in the query sequence (Codons consist of A, T, C or G)`);
-  if (method === "NG86") return ng86(codons1, codons2, k, table);
+  return dnDsFromCodons(codons1, codons2, method, table, k, cfreq);
+}
+
+/**
+ * dN and dS of two lists of codons, which is where every method actually starts.
+ *
+ * {@link calculateDnDs} reaches this after it has turned an alignment into codons and checked them;
+ * `@biolibs/codonalign` reaches it from a pair of `CodonSeq` objects, whose own checks differ. The
+ * estimators themselves are the same either way, which is why they live here and not in both packages.
+ *
+ * @param codons1 - The first sequence's codons, in frame and the same length as the second's.
+ * @param codons2 - The second sequence's codons.
+ * @param method - `"NG86"`, `"LWL85"`, `"YN00"` or `"ML"`.
+ * @param table - The genetic code.
+ * @param k - Transition/transversion rate ratio (NG86 only).
+ * @param cfreq - Codon frequency model (ML only): `"F1x4"`, `"F3x4"` or `"F61"`.
+ * @param strictCodons - Check each codon pair the way `Bio.codonalign` still does: that both are three
+ *   letters of A, C, G or T, and that a `---` pair counts as no difference. `Bio.Align.analysis` dropped
+ *   those checks because it validates the whole alignment up front, so they are off by default.
+ * @returns `[dN, dS]`.
+ * @throws ValueError for a method name none of the four answers to.
+ * @throws TypeError if YN00's iteration does not settle in twenty rounds, which leaves Biopython's own
+ *   function returning nothing for its caller to unpack.
+ */
+export function dnDsFromCodons(codons1: string[], codons2: string[], method: string, table: Table, k = 1, cfreq = "F3x4", strictCodons = false): [number, number] {
+  const countDiff = strictCodons ? countDiffNG86Strict : countDiffNG86;
+  if (method === "NG86") return ng86(codons1, codons2, k, table, countDiff);
   if (method === "LWL85") return lwl85(codons1, codons2, table);
   if (method === "YN00") {
-    installYn00Helpers(getCodonFold, countDiffNG86);
+    installYn00Helpers(getCodonFold, countDiff);
     const out = yn00(codons1, codons2, table);
     // Twenty rounds without the iteration settling leaves Biopython's function returning nothing at all, and
     // the caller's `dN, dS = _yn00(...)` then fails on unpacking that `None`.
@@ -75,14 +101,14 @@ export function calculateDnDs(alignment: Alignment, method = "NG86", codonTable:
   throw new ValueError(`Unknown method '${method}'`);
 }
 
-function ng86(codons1: string[], codons2: string[], k: number, table: Table): [number, number] {
+function ng86(codons1: string[], codons2: string[], k: number, table: Table, countDiff = countDiffNG86): [number, number] {
   const [s1, n1] = countSiteNG86(codons1, table, k);
   const [s2, n2] = countSiteNG86(codons2, table, k);
   const sSites = (s1 + s2) / 2.0, nSites = (n1 + n2) / 2.0;
   let sn: [number, number] = [0, 0];
   const n = Math.min(codons1.length, codons2.length);
   for (let i = 0; i < n; i++) {
-    const d = countDiffNG86(codons1[i]!, codons2[i]!, table);
+    const d = countDiff(codons1[i]!, codons2[i]!, table);
     sn = [sn[0] + d[0], sn[1] + d[1]];
   }
   const ps = div(sn[0], sSites), pn = div(sn[1], nSites);
@@ -124,6 +150,26 @@ function countSiteNG86(codons: string[], table: Table, k = 1): [number, number] 
     nSite += div(thisN, norm);
   }
   return [sSite, nSite];
+}
+
+/**
+ * {@link countDiffNG86} with the checks `Bio.codonalign` kept: three letters, all of them bases.
+ *
+ * @param codon1 - One codon. @param codon2 - The other. @param table - The genetic code.
+ * @returns `[synonymous, non-synonymous]`; a `---` on either side counts as neither.
+ * @throws ValueError if either codon is not three letters, or holds anything but A, C, G or T.
+ */
+function countDiffNG86Strict(codon1: string, codon2: string, table: Table): [number, number] {
+  if (codon1.length !== 3 || codon2.length !== 3) {
+    throw new RuntimeErrorLike(`codon should be three letter string (${codon1.length}, ${codon2.length} detected)`);
+  }
+  if (codon1 === "---" || codon2 === "---") return [0, 0];
+  for (const [n, codon] of [["codon1", codon1], ["codon2", codon2]] as [string, string][]) {
+    if (![...codon].every((c) => BASES.has(c))) {
+      throw new RuntimeErrorLike(`Unrecognized character detected in ${n} ${codon} (Codons consist of A, T, C or G)`);
+    }
+  }
+  return countDiffNG86(codon1, codon2, table);
 }
 
 /** Synonymous and non-synonymous differences between two codons, over all pathways. */
@@ -267,8 +313,13 @@ export function mktest(alignment: Alignment, species: unknown[] | null = null, c
   return gTest([synFix, nonsynFix, synPoly, nonsynPoly]);
 }
 
-/** Codon-to-codon substitution counts (all codons, and counting only non-synonymous changes). */
-function getCodon2CodonMatrix(table: Table): [Map<string, Map<string, number>>, Map<string, Map<string, number>>] {
+/**
+ * Codon-to-codon substitution counts: how many changes separate every pair of codons.
+ *
+ * @param table - The genetic code.
+ * @returns Two graphs, the first over all changes and the second counting only the non-synonymous ones.
+ */
+export function getCodon2CodonMatrix(table: Table): [Map<string, Map<string, number>>, Map<string, Map<string, number>>] {
   const forward = table.forwardTable as unknown as Map<string, string>;
   const codons = [...forward.keys(), ...table.stopCodons].filter((c) => !c.includes("U"));
   const dict = new Map(forward);
@@ -326,8 +377,14 @@ function dijkstra(graph: Graph, start: string, end: string): number {
   return distance;
 }
 
-/** Substitutions needed for a set of codons (the sum of the floors of a spanning tree for three or more). */
-function countReplacement(codons: Set<string>, G: Map<string, Map<string, number>>): number {
+/**
+ * Substitutions needed for a set of codons: the sum of the floors of a spanning tree for three or more.
+ *
+ * @param codons - The codons seen at one position. @param G - A graph from {@link getCodon2CodonMatrix}.
+ * @returns How many changes it takes to account for them.
+ * @throws KeyError for a codon the graph does not hold, a gap or an ambiguous letter included.
+ */
+export function countReplacement(codons: Set<string>, G: Map<string, Map<string, number>>): number {
   if (codons.size === 1) return 0;
   const row = (c: string): Map<string, number> => { const r = G.get(c); if (r === undefined) throw new KeyError(c); return r; };
   if (codons.size === 2) {
@@ -384,8 +441,13 @@ function prim(G: Graph): number {
   return length;
 }
 
-/** The G test of a 2x2 table `[syn_fix, nonsyn_fix, syn_poly, nonsyn_poly]`; returns the p-value. */
-function gTest(counts: number[]): number {
+/**
+ * The G test of the McDonald-Kreitman 2x2 table.
+ *
+ * @param counts - `[synFix, nonsynFix, synPoly, nonsynPoly]`.
+ * @returns The p-value, from the chi-squared survival function with one degree of freedom.
+ */
+export function gTest(counts: number[]): number {
   const tot = counts[0]! + counts[1]! + counts[2]! + counts[3]!;
   const totSyn = counts[0]! + counts[2]!, totNon = counts[1]! + counts[3]!;
   const totFix = counts[0]! + counts[1]!, totPoly = counts[2]! + counts[3]!;

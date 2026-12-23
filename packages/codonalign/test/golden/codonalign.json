@@ -1,0 +1,16065 @@
+[
+{
+"kind": "seq",
+"op": "new",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"value": {
+"str": "AAATTTGGGCCAAATTT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+8
+],
+[
+"i",
+11
+],
+[
+"i",
+14
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "codon_num",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"value": 6,
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_rf_table",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "to_seq",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"value": "AAATTTGGGCCAAATTT",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"value": "KFGAKF",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"table": 2,
+"value": "KFGAKF",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"stop": "@",
+"value": "KFGAKF",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"ungap": false,
+"value": "KFGAKF",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"table": 11,
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"value": {
+"str": "AAATTTGGGCCAAATTT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+8
+],
+[
+"i",
+11
+],
+[
+"i",
+14
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"gap": "A",
+"value": {
+"str": "TTTGGGCCTTT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+8
+],
+[
+"i",
+11
+],
+[
+"i",
+14
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"gap": "--",
+"exc": {
+"type": "ValueError",
+"msg": "Unexpected gap character, '--'"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "from_seq",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "codonlist",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"index": 0,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"index": 1,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"index": -1,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"index": 2,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"index": 10,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"index": {
+"start": 0,
+"stop": 2
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"index": {
+"start": 1
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"index": {
+"step": -1
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTGGGCCAAATTT",
+"rf": [
+0,
+3,
+6,
+8,
+11,
+14
+]
+},
+"index": {
+"start": 0,
+"stop": 3,
+"step": 2
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "new",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"value": {
+"str": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+11
+],
+[
+"i",
+14
+],
+[
+"i",
+17
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "codon_num",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"value": 7,
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_rf_table",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"value": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+]
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "to_seq",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"value": "AAATTTCCCGG-TGGGTTTAA",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"value": "KFPGWV*",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"table": 2,
+"value": "KFPGWV*",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"stop": "@",
+"value": "KFPGWV@",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"ungap": false,
+"value": "KFPPPGL",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"value": "KFPPWV*",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"table": 11,
+"value": "KFPPWV*",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"value": {
+"str": "AAATTTCCCGGTGGGTTTAA",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+11
+],
+[
+"i",
+14
+],
+[
+"i",
+17
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"gap": "A",
+"value": {
+"str": "TTTCCCGG-TGGGTTT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+11
+],
+[
+"i",
+14
+],
+[
+"i",
+17
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"gap": "--",
+"exc": {
+"type": "ValueError",
+"msg": "Unexpected gap character, '--'"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "from_seq",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"value": {
+"str": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "codonlist",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"value": [
+"AAA",
+"TTT",
+"CCC",
+"GG-",
+"TGG",
+"GTT",
+"TAA"
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"index": 0,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"index": 1,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"index": -1,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"index": 2,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"index": 10,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"index": {
+"start": 0,
+"stop": 2
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"index": {
+"start": 1
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"index": {
+"step": -1
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTCCCGG-TGGGTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+11,
+14,
+17
+]
+},
+"index": {
+"start": 0,
+"stop": 3,
+"step": 2
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "new",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"value": {
+"str": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+14
+],
+[
+"i",
+17
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "codon_num",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"value": 6,
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_rf_table",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"value": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"f",
+12.0
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+]
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "to_seq",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"value": "AAATTTCCCGGGAA-TTTTAA",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"value": "KFPGF*",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"table": 2,
+"value": "KFPGF*",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"stop": "@",
+"value": "KFPGF@",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"ungap": false,
+"value": "KFPGGL",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"value": "KFPG-F*",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"table": 11,
+"value": "KFPG-F*",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"value": {
+"str": "AAATTTCCCGGGAATTTTAA",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+14
+],
+[
+"i",
+17
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"gap": "A",
+"value": {
+"str": "TTTCCCGGG-TTTT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+14
+],
+[
+"i",
+17
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"gap": "--",
+"exc": {
+"type": "ValueError",
+"msg": "Unexpected gap character, '--'"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "from_seq",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"value": {
+"str": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "codonlist",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"value": [
+"AAA",
+"TTT",
+"CCC",
+"GGG",
+"AA-",
+"TTT",
+"TAA"
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"index": 0,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"index": 1,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"index": -1,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"index": 2,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"index": 10,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"index": {
+"start": 0,
+"stop": 2
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"index": {
+"start": 1
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"index": {
+"step": -1
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAATTTCCCGGGAA-TTTTAA",
+"rf": [
+0,
+3,
+6,
+9,
+14,
+17
+]
+},
+"index": {
+"start": 0,
+"stop": 3,
+"step": 2
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "new",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"value": {
+"str": "AAA------------TAA",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "codon_num",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"value": 2,
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_rf_table",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"value": [
+[
+"i",
+0
+],
+[
+"f",
+3.0
+],
+[
+"f",
+6.0
+],
+[
+"f",
+9.0
+],
+[
+"f",
+12.0
+],
+[
+"i",
+15
+]
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "to_seq",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"value": "AAA------------TAA",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"value": "K*",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"table": 2,
+"value": "K*",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"stop": "@",
+"value": "K@",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"ungap": false,
+"value": "KK",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"value": "K----*",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"table": 11,
+"value": "K----*",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"value": {
+"str": "AAATAA",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"gap": "A",
+"value": {
+"str": "------------T",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"gap": "--",
+"exc": {
+"type": "ValueError",
+"msg": "Unexpected gap character, '--'"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "from_seq",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"value": {
+"str": "AAA------------TAA",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "codonlist",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"value": [
+"AAA",
+"---",
+"---",
+"---",
+"---",
+"TAA"
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"index": 0,
+"value": {
+"str": "AAA",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"index": 1,
+"value": {
+"str": "---",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"index": -1,
+"value": {
+"str": "TAA",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"index": 2,
+"value": {
+"str": "---",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"index": 10,
+"value": {
+"str": "",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"index": {
+"start": 0,
+"stop": 2
+},
+"value": {
+"str": "AAA---",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"index": {
+"start": 1
+},
+"value": {
+"str": "------------TAA",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"index": {
+"step": -1
+},
+"value": {
+"str": "TAA------------AAA",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AAA------------TAA",
+"rf": [
+0,
+3
+]
+},
+"index": {
+"start": 0,
+"stop": 3,
+"step": 2
+},
+"value": {
+"str": "AAA---",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "new",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"value": {
+"str": "ATGAAACCCTTTGGG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "codon_num",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"value": 5,
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_rf_table",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"value": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+]
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "to_seq",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"value": "ATGAAACCCTTTGGG",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"value": "MKPFG",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"table": 2,
+"value": "MKPFG",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"stop": "@",
+"value": "MKPFG",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"ungap": false,
+"value": "MKPFG",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"value": "MKPFG",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"table": 11,
+"value": "MKPFG",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"value": {
+"str": "ATGAAACCCTTTGGG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"gap": "A",
+"value": {
+"str": "TGCCCTTTGGG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"gap": "--",
+"exc": {
+"type": "ValueError",
+"msg": "Unexpected gap character, '--'"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "from_seq",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"value": {
+"str": "ATGAAACCCTTTGGG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "codonlist",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"value": [
+"ATG",
+"AAA",
+"CCC",
+"TTT",
+"GGG"
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"index": 0,
+"value": {
+"str": "ATG",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"index": 1,
+"value": {
+"str": "AAA",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"index": -1,
+"value": {
+"str": "GGG",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"index": 2,
+"value": {
+"str": "CCC",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"index": 10,
+"value": {
+"str": "",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"index": {
+"start": 0,
+"stop": 2
+},
+"value": {
+"str": "ATGAAA",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"index": {
+"start": 1
+},
+"value": {
+"str": "AAACCCTTTGGG",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"index": {
+"step": -1
+},
+"value": {
+"str": "GGGTTTCCCAAAATG",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCCTTTGGG"
+},
+"index": {
+"start": 0,
+"stop": 3,
+"step": 2
+},
+"value": {
+"str": "ATGCCC",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "new",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"value": {
+"str": "ATG---CCCTTT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "codon_num",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"value": 3,
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_rf_table",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"value": [
+[
+"i",
+0
+],
+[
+"f",
+3.0
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+]
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "to_seq",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"value": "ATG---CCCTTT",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"value": "MPF",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"table": 2,
+"value": "MPF",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"stop": "@",
+"value": "MPF",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"ungap": false,
+"value": "MMP",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"value": "M-PF",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"table": 11,
+"value": "M-PF",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"value": {
+"str": "ATGCCCTTT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"gap": "A",
+"value": {
+"str": "TG---CCCTTT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"gap": "--",
+"exc": {
+"type": "ValueError",
+"msg": "Unexpected gap character, '--'"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "from_seq",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"value": {
+"str": "ATG---CCCTTT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "codonlist",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"value": [
+"ATG",
+"---",
+"CCC",
+"TTT"
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"index": 0,
+"value": {
+"str": "ATG",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"index": 1,
+"value": {
+"str": "---",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"index": -1,
+"value": {
+"str": "TTT",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"index": 2,
+"value": {
+"str": "CCC",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"index": 10,
+"value": {
+"str": "",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"index": {
+"start": 0,
+"stop": 2
+},
+"value": {
+"str": "ATG---",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"index": {
+"start": 1
+},
+"value": {
+"str": "---CCCTTT",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"index": {
+"step": -1
+},
+"value": {
+"str": "TTTCCC---ATG",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATG---CCCTTT"
+},
+"index": {
+"start": 0,
+"stop": 3,
+"step": 2
+},
+"value": {
+"str": "ATGCCC",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "new",
+"seq": {
+"data": "---------"
+},
+"value": {
+"str": "---------",
+"rf": [],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "codon_num",
+"seq": {
+"data": "---------"
+},
+"value": 0,
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_rf_table",
+"seq": {
+"data": "---------"
+},
+"exc": {
+"type": "IndexError",
+"msg": "list index out of range"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "to_seq",
+"seq": {
+"data": "---------"
+},
+"value": "---------",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "---------"
+},
+"value": "",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "---------"
+},
+"table": 2,
+"value": "",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "---------"
+},
+"stop": "@",
+"value": "",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "---------"
+},
+"ungap": false,
+"value": "",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "---------"
+},
+"exc": {
+"type": "IndexError",
+"msg": "list index out of range"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "---------"
+},
+"table": 11,
+"exc": {
+"type": "IndexError",
+"msg": "list index out of range"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "---------"
+},
+"value": {
+"str": "",
+"rf": [],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "---------"
+},
+"gap": "A",
+"value": {
+"str": "---------",
+"rf": [],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "---------"
+},
+"gap": "--",
+"exc": {
+"type": "ValueError",
+"msg": "Unexpected gap character, '--'"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "from_seq",
+"seq": {
+"data": "---------"
+},
+"value": {
+"str": "---------",
+"rf": [],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "codonlist",
+"seq": {
+"data": "---------"
+},
+"exc": {
+"type": "IndexError",
+"msg": "list index out of range"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "---------"
+},
+"index": 0,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "---------"
+},
+"index": 1,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "---------"
+},
+"index": -1,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "---------"
+},
+"index": 2,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "---------"
+},
+"index": 10,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "---------"
+},
+"index": {
+"start": 0,
+"stop": 2
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "---------"
+},
+"index": {
+"start": 1
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "---------"
+},
+"index": {
+"step": -1
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "---------"
+},
+"index": {
+"start": 0,
+"stop": 3,
+"step": 2
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "new",
+"seq": {
+"data": ""
+},
+"value": {
+"str": "",
+"rf": [],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "codon_num",
+"seq": {
+"data": ""
+},
+"value": 0,
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_rf_table",
+"seq": {
+"data": ""
+},
+"exc": {
+"type": "IndexError",
+"msg": "list index out of range"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "to_seq",
+"seq": {
+"data": ""
+},
+"value": "",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": ""
+},
+"value": "",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": ""
+},
+"table": 2,
+"value": "",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": ""
+},
+"stop": "@",
+"value": "",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": ""
+},
+"ungap": false,
+"value": "",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": ""
+},
+"exc": {
+"type": "IndexError",
+"msg": "list index out of range"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": ""
+},
+"table": 11,
+"exc": {
+"type": "IndexError",
+"msg": "list index out of range"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": ""
+},
+"value": {
+"str": "",
+"rf": [],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": ""
+},
+"gap": "A",
+"value": {
+"str": "",
+"rf": [],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": ""
+},
+"gap": "--",
+"exc": {
+"type": "ValueError",
+"msg": "Unexpected gap character, '--'"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "from_seq",
+"seq": {
+"data": ""
+},
+"value": {
+"str": "",
+"rf": [],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "codonlist",
+"seq": {
+"data": ""
+},
+"exc": {
+"type": "IndexError",
+"msg": "list index out of range"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": ""
+},
+"index": 0,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": ""
+},
+"index": 1,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": ""
+},
+"index": -1,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": ""
+},
+"index": 2,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": ""
+},
+"index": 10,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": ""
+},
+"index": {
+"start": 0,
+"stop": 2
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": ""
+},
+"index": {
+"start": 1
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": ""
+},
+"index": {
+"step": -1
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": ""
+},
+"index": {
+"start": 0,
+"stop": 3,
+"step": 2
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "new",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"value": {
+"str": "ATGAAA",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+]
+],
+"gap": "."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "codon_num",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"value": 2,
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_rf_table",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"value": [
+[
+"i",
+0
+],
+[
+"i",
+3
+]
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "to_seq",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"value": "ATGAAA",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"value": "MK",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"table": 2,
+"value": "MK",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"stop": "@",
+"value": "MK",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"ungap": false,
+"value": "MK",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"value": "MK",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"table": 11,
+"value": "MK",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"value": {
+"str": "ATGAAA",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"gap": "A",
+"value": {
+"str": "TG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"gap": "--",
+"exc": {
+"type": "ValueError",
+"msg": "Unexpected gap character, '--'"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "from_seq",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"value": {
+"str": "ATGAAA",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "codonlist",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"value": [
+"ATG",
+"AAA"
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"index": 0,
+"value": {
+"str": "ATG",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"index": 1,
+"value": {
+"str": "AAA",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"index": -1,
+"value": {
+"str": "AAA",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"index": 2,
+"value": {
+"str": "",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"index": 10,
+"value": {
+"str": "",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"index": {
+"start": 0,
+"stop": 2
+},
+"value": {
+"str": "ATGAAA",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"index": {
+"start": 1
+},
+"value": {
+"str": "AAA",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"index": {
+"step": -1
+},
+"value": {
+"str": "AAAATG",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAA",
+"gap": "."
+},
+"index": {
+"start": 0,
+"stop": 3,
+"step": 2
+},
+"value": {
+"str": "ATG",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "new",
+"seq": {
+"data": "atgaaaccc"
+},
+"value": {
+"str": "ATGAAACCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "codon_num",
+"seq": {
+"data": "atgaaaccc"
+},
+"value": 3,
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_rf_table",
+"seq": {
+"data": "atgaaaccc"
+},
+"value": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "to_seq",
+"seq": {
+"data": "atgaaaccc"
+},
+"value": "ATGAAACCC",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "atgaaaccc"
+},
+"value": "MKP",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "atgaaaccc"
+},
+"table": 2,
+"value": "MKP",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "atgaaaccc"
+},
+"stop": "@",
+"value": "MKP",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "atgaaaccc"
+},
+"ungap": false,
+"value": "MKP",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "atgaaaccc"
+},
+"value": "MKP",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "atgaaaccc"
+},
+"table": 11,
+"value": "MKP",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "atgaaaccc"
+},
+"value": {
+"str": "ATGAAACCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "atgaaaccc"
+},
+"gap": "A",
+"value": {
+"str": "TGCCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "atgaaaccc"
+},
+"gap": "--",
+"exc": {
+"type": "ValueError",
+"msg": "Unexpected gap character, '--'"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "from_seq",
+"seq": {
+"data": "atgaaaccc"
+},
+"value": {
+"str": "ATGAAACCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "codonlist",
+"seq": {
+"data": "atgaaaccc"
+},
+"value": [
+"ATG",
+"AAA",
+"CCC"
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "atgaaaccc"
+},
+"index": 0,
+"value": {
+"str": "ATG",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "atgaaaccc"
+},
+"index": 1,
+"value": {
+"str": "AAA",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "atgaaaccc"
+},
+"index": -1,
+"value": {
+"str": "CCC",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "atgaaaccc"
+},
+"index": 2,
+"value": {
+"str": "CCC",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "atgaaaccc"
+},
+"index": 10,
+"value": {
+"str": "",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "atgaaaccc"
+},
+"index": {
+"start": 0,
+"stop": 2
+},
+"value": {
+"str": "ATGAAA",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "atgaaaccc"
+},
+"index": {
+"start": 1
+},
+"value": {
+"str": "AAACCC",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "atgaaaccc"
+},
+"index": {
+"step": -1
+},
+"value": {
+"str": "CCCAAAATG",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "atgaaaccc"
+},
+"index": {
+"start": 0,
+"stop": 3,
+"step": 2
+},
+"value": {
+"str": "ATGCCC",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "new",
+"seq": {
+"data": "ATGAAATT"
+},
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "codon_num",
+"seq": {
+"data": "ATGAAATT"
+},
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_rf_table",
+"seq": {
+"data": "ATGAAATT"
+},
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "to_seq",
+"seq": {
+"data": "ATGAAATT"
+},
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAATT"
+},
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAATT"
+},
+"table": 2,
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAATT"
+},
+"stop": "@",
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAATT"
+},
+"ungap": false,
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "ATGAAATT"
+},
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "ATGAAATT"
+},
+"table": 11,
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGAAATT"
+},
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGAAATT"
+},
+"gap": "A",
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGAAATT"
+},
+"gap": "--",
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "from_seq",
+"seq": {
+"data": "ATGAAATT"
+},
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "codonlist",
+"seq": {
+"data": "ATGAAATT"
+},
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAATT"
+},
+"index": 0,
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAATT"
+},
+"index": 1,
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAATT"
+},
+"index": -1,
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAATT"
+},
+"index": 2,
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAATT"
+},
+"index": 10,
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAATT"
+},
+"index": {
+"start": 0,
+"stop": 2
+},
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAATT"
+},
+"index": {
+"start": 1
+},
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAATT"
+},
+"index": {
+"step": -1
+},
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAATT"
+},
+"index": {
+"start": 0,
+"stop": 3,
+"step": 2
+},
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "new",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"value": {
+"str": "ATGAAACCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "codon_num",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"value": 5,
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_rf_table",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"value": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "to_seq",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"value": "ATGAAACCC",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "Unknown codon detected (). Did you forget to specify the ungap_seq argument?"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"table": 2,
+"exc": {
+"type": "RuntimeError",
+"msg": "Unknown codon detected (). Did you forget to specify the ungap_seq argument?"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"stop": "@",
+"exc": {
+"type": "RuntimeError",
+"msg": "Unknown codon detected (). Did you forget to specify the ungap_seq argument?"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"ungap": false,
+"exc": {
+"type": "RuntimeError",
+"msg": "Unknown codon detected (). Did you forget to specify the ungap_seq argument?"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"value": "MKP",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"table": 11,
+"value": "MKP",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"value": {
+"str": "ATGAAACCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"gap": "A",
+"value": {
+"str": "TGCCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"gap": "--",
+"exc": {
+"type": "ValueError",
+"msg": "Unexpected gap character, '--'"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "from_seq",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"value": {
+"str": "ATGAAACCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "codonlist",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"value": [
+"ATG",
+"AAA",
+"CCC"
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"index": 0,
+"value": {
+"str": "ATG",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"index": 1,
+"value": {
+"str": "AAA",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"index": -1,
+"value": {
+"str": "CCC",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"index": 2,
+"value": {
+"str": "CCC",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"index": 10,
+"value": {
+"str": "",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"index": {
+"start": 0,
+"stop": 2
+},
+"value": {
+"str": "ATGAAA",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"index": {
+"start": 1
+},
+"value": {
+"str": "AAACCC",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"index": {
+"step": -1
+},
+"value": {
+"str": "CCCAAAATG",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+0,
+3,
+6,
+9,
+12
+]
+},
+"index": {
+"start": 0,
+"stop": 3,
+"step": 2
+},
+"value": {
+"str": "ATGCCC",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "new",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"value": {
+"str": "ATGAAACCC",
+"rf": [],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "codon_num",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"value": 0,
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_rf_table",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"exc": {
+"type": "IndexError",
+"msg": "list index out of range"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "to_seq",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"value": "ATGAAACCC",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"value": "",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"table": 2,
+"value": "",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"stop": "@",
+"value": "",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"ungap": false,
+"value": "",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"exc": {
+"type": "IndexError",
+"msg": "list index out of range"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"table": 11,
+"exc": {
+"type": "IndexError",
+"msg": "list index out of range"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"value": {
+"str": "ATGAAACCC",
+"rf": [],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"gap": "A",
+"value": {
+"str": "TGCCC",
+"rf": [],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"gap": "--",
+"exc": {
+"type": "ValueError",
+"msg": "Unexpected gap character, '--'"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "from_seq",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"value": {
+"str": "ATGAAACCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "codonlist",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"exc": {
+"type": "IndexError",
+"msg": "list index out of range"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"index": 0,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"index": 1,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"index": -1,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"index": 2,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"index": 10,
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"index": {
+"start": 0,
+"stop": 2
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"index": {
+"start": 1
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"index": {
+"step": -1
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": []
+},
+"index": {
+"start": 0,
+"stop": 3,
+"step": 2
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "frameshift detected. CodonSeq object is not able to deal with codon sequence with frameshift. Please use normal slice option."
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "new",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"value": {
+"str": "ATGAAACCC",
+"rf": [
+[
+"i",
+1
+],
+[
+"i",
+4
+],
+[
+"i",
+7
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "codon_num",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"value": 3,
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_rf_table",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"value": [
+[
+"f",
+0.0
+],
+[
+"i",
+1
+],
+[
+"i",
+6
+]
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "to_seq",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"value": "ATGAAACCC",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "Unknown codon detected (CC). Did you forget to specify the ungap_seq argument?"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"table": 2,
+"exc": {
+"type": "RuntimeError",
+"msg": "Unknown codon detected (CC). Did you forget to specify the ungap_seq argument?"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"stop": "@",
+"exc": {
+"type": "RuntimeError",
+"msg": "Unknown codon detected (CC). Did you forget to specify the ungap_seq argument?"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"ungap": false,
+"exc": {
+"type": "RuntimeError",
+"msg": "Unknown codon detected (CC). Did you forget to specify the ungap_seq argument?"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"value": "-*P",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"table": 11,
+"value": "-*P",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"value": {
+"str": "ATGAAACCC",
+"rf": [
+[
+"i",
+1
+],
+[
+"i",
+4
+],
+[
+"i",
+7
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"gap": "A",
+"value": {
+"str": "TGCCC",
+"rf": [
+[
+"i",
+1
+],
+[
+"i",
+4
+],
+[
+"i",
+7
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"gap": "--",
+"exc": {
+"type": "ValueError",
+"msg": "Unexpected gap character, '--'"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "from_seq",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"value": {
+"str": "ATGAAACCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "codonlist",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"index": 0,
+"value": {
+"str": "ATG",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"index": 1,
+"value": {
+"str": "AAA",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"index": -1,
+"value": {
+"str": "CCC",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"index": 2,
+"value": {
+"str": "CCC",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"index": 10,
+"value": {
+"str": "",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"index": {
+"start": 0,
+"stop": 2
+},
+"value": {
+"str": "ATGAAA",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"index": {
+"start": 1
+},
+"value": {
+"str": "AAACCC",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"index": {
+"step": -1
+},
+"value": {
+"str": "CCCAAAATG",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGAAACCC",
+"rf": [
+1,
+4,
+7
+]
+},
+"index": {
+"start": 0,
+"stop": 3,
+"step": 2
+},
+"value": {
+"str": "ATGCCC",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "new",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"value": {
+"str": "ATGNNNCCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "codon_num",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"value": 3,
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_rf_table",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"value": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "to_seq",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"value": "ATGNNNCCC",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "Unknown codon detected (NNN). Did you forget to specify the ungap_seq argument?"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"table": 2,
+"exc": {
+"type": "RuntimeError",
+"msg": "Unknown codon detected (NNN). Did you forget to specify the ungap_seq argument?"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"stop": "@",
+"exc": {
+"type": "RuntimeError",
+"msg": "Unknown codon detected (NNN). Did you forget to specify the ungap_seq argument?"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"ungap": false,
+"exc": {
+"type": "RuntimeError",
+"msg": "Unknown codon detected (NNN). Did you forget to specify the ungap_seq argument?"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "Unknown codon detected (NNN). Did you forget to specify the ungap_seq argument?"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"table": 11,
+"exc": {
+"type": "RuntimeError",
+"msg": "Unknown codon detected (NNN). Did you forget to specify the ungap_seq argument?"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"value": {
+"str": "ATGNNNCCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"gap": "A",
+"value": {
+"str": "TGNNNCCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"gap": "--",
+"exc": {
+"type": "ValueError",
+"msg": "Unexpected gap character, '--'"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "from_seq",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"value": {
+"str": "ATGNNNCCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "codonlist",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"value": [
+"ATG",
+"NNN",
+"CCC"
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"index": 0,
+"value": {
+"str": "ATG",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"index": 1,
+"value": {
+"str": "NNN",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"index": -1,
+"value": {
+"str": "CCC",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"index": 2,
+"value": {
+"str": "CCC",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"index": 10,
+"value": {
+"str": "",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"index": {
+"start": 0,
+"stop": 2
+},
+"value": {
+"str": "ATGNNN",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"index": {
+"start": 1
+},
+"value": {
+"str": "NNNCCC",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"index": {
+"step": -1
+},
+"value": {
+"str": "CCCNNNATG",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGNNNCCC"
+},
+"index": {
+"start": 0,
+"stop": 3,
+"step": 2
+},
+"value": {
+"str": "ATGCCC",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "new",
+"seq": {
+"data": "ATGTAACCC"
+},
+"value": {
+"str": "ATGTAACCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "codon_num",
+"seq": {
+"data": "ATGTAACCC"
+},
+"value": 3,
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_rf_table",
+"seq": {
+"data": "ATGTAACCC"
+},
+"value": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "to_seq",
+"seq": {
+"data": "ATGTAACCC"
+},
+"value": "ATGTAACCC",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGTAACCC"
+},
+"value": "M*P",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGTAACCC"
+},
+"table": 2,
+"value": "M*P",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGTAACCC"
+},
+"stop": "@",
+"value": "M@P",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGTAACCC"
+},
+"ungap": false,
+"value": "M*P",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "ATGTAACCC"
+},
+"value": "M*P",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "ATGTAACCC"
+},
+"table": 11,
+"value": "M*P",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGTAACCC"
+},
+"value": {
+"str": "ATGTAACCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGTAACCC"
+},
+"gap": "A",
+"value": {
+"str": "TGTCCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "ATGTAACCC"
+},
+"gap": "--",
+"exc": {
+"type": "ValueError",
+"msg": "Unexpected gap character, '--'"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "from_seq",
+"seq": {
+"data": "ATGTAACCC"
+},
+"value": {
+"str": "ATGTAACCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "codonlist",
+"seq": {
+"data": "ATGTAACCC"
+},
+"value": [
+"ATG",
+"TAA",
+"CCC"
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGTAACCC"
+},
+"index": 0,
+"value": {
+"str": "ATG",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGTAACCC"
+},
+"index": 1,
+"value": {
+"str": "TAA",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGTAACCC"
+},
+"index": -1,
+"value": {
+"str": "CCC",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGTAACCC"
+},
+"index": 2,
+"value": {
+"str": "CCC",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGTAACCC"
+},
+"index": 10,
+"value": {
+"str": "",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGTAACCC"
+},
+"index": {
+"start": 0,
+"stop": 2
+},
+"value": {
+"str": "ATGTAA",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGTAACCC"
+},
+"index": {
+"start": 1
+},
+"value": {
+"str": "TAACCC",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGTAACCC"
+},
+"index": {
+"step": -1
+},
+"value": {
+"str": "CCCTAAATG",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "ATGTAACCC"
+},
+"index": {
+"start": 0,
+"stop": 3,
+"step": 2
+},
+"value": {
+"str": "ATGCCC",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "new",
+"seq": {
+"data": "AUGAAACCC"
+},
+"value": {
+"str": "AUGAAACCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "codon_num",
+"seq": {
+"data": "AUGAAACCC"
+},
+"value": 3,
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_rf_table",
+"seq": {
+"data": "AUGAAACCC"
+},
+"value": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "to_seq",
+"seq": {
+"data": "AUGAAACCC"
+},
+"value": "AUGAAACCC",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "AUGAAACCC"
+},
+"value": "MKP",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "AUGAAACCC"
+},
+"table": 2,
+"value": "MKP",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "AUGAAACCC"
+},
+"stop": "@",
+"value": "MKP",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "AUGAAACCC"
+},
+"ungap": false,
+"value": "MKP",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "AUGAAACCC"
+},
+"value": "MKP",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "full_translate",
+"seq": {
+"data": "AUGAAACCC"
+},
+"table": 11,
+"value": "MKP",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "AUGAAACCC"
+},
+"value": {
+"str": "AUGAAACCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "AUGAAACCC"
+},
+"gap": "A",
+"value": {
+"str": "UGCCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "ungap",
+"seq": {
+"data": "AUGAAACCC"
+},
+"gap": "--",
+"exc": {
+"type": "ValueError",
+"msg": "Unexpected gap character, '--'"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "from_seq",
+"seq": {
+"data": "AUGAAACCC"
+},
+"value": {
+"str": "AUGAAACCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "codonlist",
+"seq": {
+"data": "AUGAAACCC"
+},
+"value": [
+"AUG",
+"AAA",
+"CCC"
+],
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AUGAAACCC"
+},
+"index": 0,
+"value": {
+"str": "AUG",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AUGAAACCC"
+},
+"index": 1,
+"value": {
+"str": "AAA",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AUGAAACCC"
+},
+"index": -1,
+"value": {
+"str": "CCC",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AUGAAACCC"
+},
+"index": 2,
+"value": {
+"str": "CCC",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AUGAAACCC"
+},
+"index": 10,
+"value": {
+"str": "",
+"codonseq": false
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AUGAAACCC"
+},
+"index": {
+"start": 0,
+"stop": 2
+},
+"value": {
+"str": "AUGAAA",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AUGAAACCC"
+},
+"index": {
+"start": 1
+},
+"value": {
+"str": "AAACCC",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AUGAAACCC"
+},
+"index": {
+"step": -1
+},
+"value": {
+"str": "CCCAAAAUG",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "get_codon",
+"seq": {
+"data": "AUGAAACCC"
+},
+"index": {
+"start": 0,
+"stop": 3,
+"step": 2
+},
+"value": {
+"str": "AUGCCC",
+"codonseq": true
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "from_seq",
+"seq": {
+"data": "ATGAAACCC"
+},
+"rf_table": [
+0,
+4
+],
+"value": {
+"str": "ATGAAACCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+4
+]
+],
+"gap": "-"
+},
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAACCC"
+},
+"rf_table": [
+0,
+3,
+6
+],
+"value": "MKP",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATG---AAA"
+},
+"rf_table": [
+0,
+3,
+6
+],
+"ungap": false,
+"value": "MMK",
+"warnings": []
+},
+{
+"kind": "seq",
+"op": "translate",
+"seq": {
+"data": "ATGAAACCC"
+},
+"rf_table": [],
+"value": "",
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "TGGTTTCGGAGA"
+},
+"b": {
+"data": "TGGTTTCGGAGA"
+},
+"value": [
+0.0,
+0.0
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "LWL85",
+"a": {
+"data": "TGGTTTCGGAGA"
+},
+"b": {
+"data": "TGGTTTCGGAGA"
+},
+"value": [
+0.0,
+0.0
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "TGGTTTCGGAGA"
+},
+"b": {
+"data": "TGGTTTCGGAGA"
+},
+"k": 2.0,
+"value": [
+0.0,
+0.0
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "TGGTTTCGGAGA"
+},
+"b": {
+"data": "TGGTTTCGGAGA"
+},
+"table": 2,
+"exc": {
+"type": "KeyError",
+"msg": "AGA"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "TGGTTTCGGAGA"
+},
+"b": {
+"data": "TGGTTTCGGAGA"
+},
+"records": true,
+"value": [
+0.0,
+0.0
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CCCACTAGGGTC"
+},
+"b": {
+"data": "CCCACTAGGGTC"
+},
+"value": [
+0.0,
+0.0
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "LWL85",
+"a": {
+"data": "CCCACTAGGGTC"
+},
+"b": {
+"data": "CCCACTAGGGTC"
+},
+"value": [
+0.0,
+0.0
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CCCACTAGGGTC"
+},
+"b": {
+"data": "CCCACTAGGGTC"
+},
+"k": 2.0,
+"value": [
+0.0,
+0.0
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CCCACTAGGGTC"
+},
+"b": {
+"data": "CCCACTAGGGTC"
+},
+"table": 2,
+"exc": {
+"type": "KeyError",
+"msg": "AGG"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CCCACTAGGGTC"
+},
+"b": {
+"data": "CCCACTAGGGTC"
+},
+"records": true,
+"value": [
+0.0,
+0.0
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CCAGTTCATTCA"
+},
+"b": {
+"data": "CCCGTCCATTCA"
+},
+"value": [
+0.0,
+1.2070784343255752
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "LWL85",
+"a": {
+"data": "CCAGTTCATTCA"
+},
+"b": {
+"data": "CCCGTCCATTCA"
+},
+"value": [
+0.0,
+17.090664252556998
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CCAGTTCATTCA"
+},
+"b": {
+"data": "CCCGTCCATTCA"
+},
+"k": 2.0,
+"value": [
+0.0,
+1.0763133939669918
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CCAGTTCATTCA"
+},
+"b": {
+"data": "CCCGTCCATTCA"
+},
+"table": 2,
+"value": [
+0.0,
+1.2070784343255752
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CCAGTTCATTCA"
+},
+"b": {
+"data": "CCCGTCCATTCA"
+},
+"records": true,
+"value": [
+0.0,
+1.2070784343255752
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "GGGTTTCTCCTG"
+},
+"b": {
+"data": "CTTCCACTCATG"
+},
+"value": [
+1.1880900783373578,
+0.9913168799867391
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "LWL85",
+"a": {
+"data": "GGGTTTCTCCTG"
+},
+"b": {
+"data": "CTTCCACTCATG"
+},
+"exc": {
+"type": "ValueError",
+"msg": "expected a positive input, got -1.0"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "GGGTTTCTCCTG"
+},
+"b": {
+"data": "CTTCCACTCATG"
+},
+"k": 2.0,
+"value": [
+1.2473565685544707,
+0.8990218104188188
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "GGGTTTCTCCTG"
+},
+"b": {
+"data": "CTTCCACTCATG"
+},
+"table": 2,
+"value": [
+1.2473565685544707,
+0.8990218104188188
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "GGGTTTCTCCTG"
+},
+"b": {
+"data": "CTTCCACTCATG"
+},
+"records": true,
+"value": [
+1.1880900783373578,
+0.9913168799867391
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CGTGCGGGGGCAATCTCATTTCAA"
+},
+"b": {
+"data": "CGTGCGGGGGCAATCTCATTTCAA"
+},
+"value": [
+0.0,
+0.0
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "LWL85",
+"a": {
+"data": "CGTGCGGGGGCAATCTCATTTCAA"
+},
+"b": {
+"data": "CGTGCGGGGGCAATCTCATTTCAA"
+},
+"value": [
+0.0,
+0.0
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CGTGCGGGGGCAATCTCATTTCAA"
+},
+"b": {
+"data": "CGTGCGGGGGCAATCTCATTTCAA"
+},
+"k": 2.0,
+"value": [
+0.0,
+0.0
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CGTGCGGGGGCAATCTCATTTCAA"
+},
+"b": {
+"data": "CGTGCGGGGGCAATCTCATTTCAA"
+},
+"table": 2,
+"value": [
+0.0,
+0.0
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CGTGCGGGGGCAATCTCATTTCAA"
+},
+"b": {
+"data": "CGTGCGGGGGCAATCTCATTTCAA"
+},
+"records": true,
+"value": [
+0.0,
+0.0
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "GAACTCAGAATCATGCCACCTTCC"
+},
+"b": {
+"data": "GAACTGAGACTCAAGCTACCTTCC"
+},
+"value": [
+0.19253988513586046,
+0.1772915835481728
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "LWL85",
+"a": {
+"data": "GAACTCAGAATCATGCCACCTTCC"
+},
+"b": {
+"data": "GAACTGAGACTCAAGCTACCTTCC"
+},
+"value": [
+0.19683143780527182,
+0.19892715594274415
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "GAACTCAGAATCATGCCACCTTCC"
+},
+"b": {
+"data": "GAACTGAGACTCAAGCTACCTTCC"
+},
+"k": 2.0,
+"value": [
+0.19951543175295108,
+0.16169725925912004
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "GAACTCAGAATCATGCCACCTTCC"
+},
+"b": {
+"data": "GAACTGAGACTCAAGCTACCTTCC"
+},
+"table": 2,
+"exc": {
+"type": "KeyError",
+"msg": "AGA"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "GAACTCAGAATCATGCCACCTTCC"
+},
+"b": {
+"data": "GAACTGAGACTCAAGCTACCTTCC"
+},
+"records": true,
+"value": [
+0.19253988513586046,
+0.1772915835481728
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CTACGCAGATGCCTGACGTGGACT"
+},
+"b": {
+"data": "CTTCGCAGGTTTCCGACGTGCAGT"
+},
+"value": [
+0.26650554069419685,
+0.7844764163870159
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "LWL85",
+"a": {
+"data": "CTACGCAGATGCCTGACGTGGACT"
+},
+"b": {
+"data": "CTTCGCAGGTTTCCGACGTGCAGT"
+},
+"value": [
+0.2804725895294819,
+0.7861545023714024
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CTACGCAGATGCCTGACGTGGACT"
+},
+"b": {
+"data": "CTTCGCAGGTTTCCGACGTGCAGT"
+},
+"k": 2.0,
+"value": [
+0.2774056222540964,
+0.6734561949044688
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CTACGCAGATGCCTGACGTGGACT"
+},
+"b": {
+"data": "CTTCGCAGGTTTCCGACGTGCAGT"
+},
+"table": 2,
+"exc": {
+"type": "KeyError",
+"msg": "AGA"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CTACGCAGATGCCTGACGTGGACT"
+},
+"b": {
+"data": "CTTCGCAGGTTTCCGACGTGCAGT"
+},
+"records": true,
+"value": [
+0.26650554069419685,
+0.7844764163870159
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "AATGTTAGTCTATCTACCCTCCGT"
+},
+"b": {
+"data": "AAAGTCATTGTAACGATATTTAGG"
+},
+"value": [
+0.5635620665129409,
+-1
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "LWL85",
+"a": {
+"data": "AATGTTAGTCTATCTACCCTCCGT"
+},
+"b": {
+"data": "AAAGTCATTGTAACGATATTTAGG"
+},
+"exc": {
+"type": "ValueError",
+"msg": "expected a positive input, got -1.8000000000000003"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "AATGTTAGTCTATCTACCCTCCGT"
+},
+"b": {
+"data": "AAAGTCATTGTAACGATATTTAGG"
+},
+"k": 2.0,
+"value": [
+0.5841314262486211,
+3.295836866004326
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "AATGTTAGTCTATCTACCCTCCGT"
+},
+"b": {
+"data": "AAAGTCATTGTAACGATATTTAGG"
+},
+"table": 2,
+"exc": {
+"type": "KeyError",
+"msg": "AGG"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "AATGTTAGTCTATCTACCCTCCGT"
+},
+"b": {
+"data": "AAAGTCATTGTAACGATATTTAGG"
+},
+"records": true,
+"value": [
+0.5635620665129409,
+-1
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CTACTAAATCCACTTCCTCTTCCCTGGAGAAGTTTAGGGACCTTAGGAGGTCACGCATCG"
+},
+"b": {
+"data": "CTACTAAATCCACTTCCTCTTCCCTGGAGAAGTTTAGGGACCTTAGGAGGTCACGCATCG"
+},
+"value": [
+0.0,
+0.0
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "LWL85",
+"a": {
+"data": "CTACTAAATCCACTTCCTCTTCCCTGGAGAAGTTTAGGGACCTTAGGAGGTCACGCATCG"
+},
+"b": {
+"data": "CTACTAAATCCACTTCCTCTTCCCTGGAGAAGTTTAGGGACCTTAGGAGGTCACGCATCG"
+},
+"value": [
+0.0,
+0.0
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CTACTAAATCCACTTCCTCTTCCCTGGAGAAGTTTAGGGACCTTAGGAGGTCACGCATCG"
+},
+"b": {
+"data": "CTACTAAATCCACTTCCTCTTCCCTGGAGAAGTTTAGGGACCTTAGGAGGTCACGCATCG"
+},
+"k": 2.0,
+"value": [
+0.0,
+0.0
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CTACTAAATCCACTTCCTCTTCCCTGGAGAAGTTTAGGGACCTTAGGAGGTCACGCATCG"
+},
+"b": {
+"data": "CTACTAAATCCACTTCCTCTTCCCTGGAGAAGTTTAGGGACCTTAGGAGGTCACGCATCG"
+},
+"table": 2,
+"exc": {
+"type": "KeyError",
+"msg": "AGA"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CTACTAAATCCACTTCCTCTTCCCTGGAGAAGTTTAGGGACCTTAGGAGGTCACGCATCG"
+},
+"b": {
+"data": "CTACTAAATCCACTTCCTCTTCCCTGGAGAAGTTTAGGGACCTTAGGAGGTCACGCATCG"
+},
+"records": true,
+"value": [
+0.0,
+0.0
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CAAGGACGTTCAATGCTCTCGACTGCTTGTTTATCGAGACATCTCCTGCTTTGGTCGCCA"
+},
+"b": {
+"data": "CAAGGACGTTCAATGCTCTCGACTGCTGTTTTATCGAGACAAATCCTGCATTGGTCGCCA"
+},
+"value": [
+0.12172398068913516,
+0.0
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "LWL85",
+"a": {
+"data": "CAAGGACGTTCAATGCTCTCGACTGCTTGTTTATCGAGACATCTCCTGCTTTGGTCGCCA"
+},
+"b": {
+"data": "CAAGGACGTTCAATGCTCTCGACTGCTGTTTTATCGAGACAAATCCTGCATTGGTCGCCA"
+},
+"value": [
+0.13489176767317526,
+-0.0036557813899457995
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CAAGGACGTTCAATGCTCTCGACTGCTTGTTTATCGAGACATCTCCTGCTTTGGTCGCCA"
+},
+"b": {
+"data": "CAAGGACGTTCAATGCTCTCGACTGCTGTTTTATCGAGACAAATCCTGCATTGGTCGCCA"
+},
+"k": 2.0,
+"value": [
+0.125159582009092,
+0.0
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CAAGGACGTTCAATGCTCTCGACTGCTTGTTTATCGAGACATCTCCTGCTTTGGTCGCCA"
+},
+"b": {
+"data": "CAAGGACGTTCAATGCTCTCGACTGCTGTTTTATCGAGACAAATCCTGCATTGGTCGCCA"
+},
+"table": 2,
+"exc": {
+"type": "KeyError",
+"msg": "AGA"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "CAAGGACGTTCAATGCTCTCGACTGCTTGTTTATCGAGACATCTCCTGCTTTGGTCGCCA"
+},
+"b": {
+"data": "CAAGGACGTTCAATGCTCTCGACTGCTGTTTTATCGAGACAAATCCTGCATTGGTCGCCA"
+},
+"records": true,
+"value": [
+0.12172398068913516,
+0.0
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "GCTCCGCCGTTCCACCACGGATGCACTAAGCCTAGTGACCCGTTGCGGAGGCCCTACAAC"
+},
+"b": {
+"data": "TCTTTGCCGTTCCACCACGGATGCGCGAAGCCTAGAACTACGTTGCAGGGGCCGTACCAC"
+},
+"value": [
+0.2698222159704817,
+0.313301400524984
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "LWL85",
+"a": {
+"data": "GCTCCGCCGTTCCACCACGGATGCACTAAGCCTAGTGACCCGTTGCGGAGGCCCTACAAC"
+},
+"b": {
+"data": "TCTTTGCCGTTCCACCACGGATGCGCGAAGCCTAGAACTACGTTGCAGGGGCCGTACCAC"
+},
+"value": [
+0.25343569884249795,
+0.29962267894669686
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "GCTCCGCCGTTCCACCACGGATGCACTAAGCCTAGTGACCCGTTGCGGAGGCCCTACAAC"
+},
+"b": {
+"data": "TCTTTGCCGTTCCACCACGGATGCGCGAAGCCTAGAACTACGTTGCAGGGGCCGTACCAC"
+},
+"k": 2.0,
+"value": [
+0.28429225960115057,
+0.26607899534448465
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "GCTCCGCCGTTCCACCACGGATGCACTAAGCCTAGTGACCCGTTGCGGAGGCCCTACAAC"
+},
+"b": {
+"data": "TCTTTGCCGTTCCACCACGGATGCGCGAAGCCTAGAACTACGTTGCAGGGGCCGTACCAC"
+},
+"table": 2,
+"exc": {
+"type": "KeyError",
+"msg": "AGG"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "GCTCCGCCGTTCCACCACGGATGCACTAAGCCTAGTGACCCGTTGCGGAGGCCCTACAAC"
+},
+"b": {
+"data": "TCTTTGCCGTTCCACCACGGATGCGCGAAGCCTAGAACTACGTTGCAGGGGCCGTACCAC"
+},
+"records": true,
+"value": [
+0.2698222159704817,
+0.313301400524984
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "GTTAATAGCTTTCTTTCGAATTCATTGGTGAGACATGGATCCCTGCAAGTCACTCCTTAT"
+},
+"b": {
+"data": "TTTATGCCCAGACACTCGAAGGCGAGGGTGTGTTGTAGACCCAACCCTTTCACTCGCGTC"
+},
+"value": [
+1.1544252403206388,
+0.47699157503999734
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "LWL85",
+"a": {
+"data": "GTTAATAGCTTTCTTTCGAATTCATTGGTGAGACATGGATCCCTGCAAGTCACTCCTTAT"
+},
+"b": {
+"data": "TTTATGCCCAGACACTCGAAGGCGAGGGTGTGTTGTAGACCCAACCCTTTCACTCGCGTC"
+},
+"exc": {
+"type": "ValueError",
+"msg": "expected a positive input, got -3.571428571428571"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "GTTAATAGCTTTCTTTCGAATTCATTGGTGAGACATGGATCCCTGCAAGTCACTCCTTAT"
+},
+"b": {
+"data": "TTTATGCCCAGACACTCGAAGGCGAGGGTGTGTTGTAGACCCAACCCTTTCACTCGCGTC"
+},
+"k": 2.0,
+"value": [
+1.259731628330512,
+0.412799349622874
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "GTTAATAGCTTTCTTTCGAATTCATTGGTGAGACATGGATCCCTGCAAGTCACTCCTTAT"
+},
+"b": {
+"data": "TTTATGCCCAGACACTCGAAGGCGAGGGTGTGTTGTAGACCCAACCCTTTCACTCGCGTC"
+},
+"table": 2,
+"exc": {
+"type": "KeyError",
+"msg": "AGA"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "GTTAATAGCTTTCTTTCGAATTCATTGGTGAGACATGGATCCCTGCAAGTCACTCCTTAT"
+},
+"b": {
+"data": "TTTATGCCCAGACACTCGAAGGCGAGGGTGTGTTGTAGACCCAACCCTTTCACTCGCGTC"
+},
+"records": true,
+"value": [
+1.1544252403206388,
+0.47699157503999734
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "YN00",
+"a": {
+"data": "CTGAAGGTCCTGGCAATTGATGTCAATAGCAGCCCAATCACAGAGATATACGAATTGACCTGCCCAGTCTCAGCACAGCATGCCGCCTCAATTATGAAAACCATAGCGAGTACATACGTT"
+},
+"b": {
+"data": "CTGAAGATCCTGGCAATTGATGTCAATAGCAGCCCAATCACAGAGATATACGAATTGACCTCCCCAGTCTCGGCACAGCATGCCCCCTCAGTTATGAAAACCATAGCGAGTACATACGTT"
+},
+"exc": {
+"type": "ZeroDivisionError",
+"msg": "division by zero"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "YN00",
+"a": {
+"data": "CTGAAGGTCCTGGCAATTGATGTCAATAGCAGCCCAATCACAGAGATATACGAATTGACCTGCCCAGTCTCAGCACAGCATGCCGCCTCAATTATGAAAACCATAGCGAGTACATACGTT"
+},
+"b": {
+"data": "CTGAAGATCCTGGCAATTGATGTCAATAGCAGCCCAATCACAGAGATATACGAATTGACCTCCCCAGTCTCGGCACAGCATGCCCCCTCAGTTATGAAAACCATAGCGAGTACATACGTT"
+},
+"table": 2,
+"exc": {
+"type": "ZeroDivisionError",
+"msg": "division by zero"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "YN00",
+"a": {
+"data": "AGGCAGCCCAGAGCGAGCAGCAGTGAGAAAGTAACTCACCGTGTCAAGGGCCAAACATATGGTTACTCTCAAGGCCAACCAGGATCTTCTCTATACTTGGGCGTCGATACCGAAACCGTC"
+},
+"b": {
+"data": "AGGCAGCACCCCGCGAGCAGCAGTGAGAAAGTAACTCAACCTGTCAACGGCCAAATACCCGGTTACTTTCAACGCCAACCAGGATCTGCTCTATGCTTGGGCGTCGATACGGAAACCGTC"
+},
+"value": [
+0.16455530443216576,
+0.08753940480631874
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "YN00",
+"a": {
+"data": "AGGCAGCCCAGAGCGAGCAGCAGTGAGAAAGTAACTCACCGTGTCAAGGGCCAAACATATGGTTACTCTCAAGGCCAACCAGGATCTTCTCTATACTTGGGCGTCGATACCGAAACCGTC"
+},
+"b": {
+"data": "AGGCAGCACCCCGCGAGCAGCAGTGAGAAAGTAACTCAACCTGTCAACGGCCAAATACCCGGTTACTTTCAACGCCAACCAGGATCTGCTCTATGCTTGGGCGTCGATACGGAAACCGTC"
+},
+"table": 2,
+"exc": {
+"type": "KeyError",
+"msg": "AGG"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "YN00",
+"a": {
+"data": "ATGAGCGAAAAGCCCAGTTCCGAACCTGCAGATCTGGGTGGACGGTCCATCTGCCGGGACAGAAGCCAAGGTCTCTGCACGGTAGGATTCAGCCTCATAGGACTGGCAGCTGTGCTTGTCAGCTACTCTAAAAGACGTCCAAGTAGGAGAGTGACGGGTGGCTATAAGCCAGCAATACAG"
+},
+"b": {
+"data": "GTCAGCGAAAAGCTCAGTTCCGAACCCGTCGATCTGGGTGGACGGTCCATCTGCCGGGACAGAAGCCAAGGTCTCTGCACGTTGGGATTCAGCCTCATAGGAATGGCACCTGTGCTTGTCAGCTACTCTAAAAGACGTGCAGGGAGGAGAGTGGCGGATGGCGATAAGCCAGAAATACAG"
+},
+"exc": {
+"type": "ZeroDivisionError",
+"msg": "division by zero"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "YN00",
+"a": {
+"data": "ATGAGCGAAAAGCCCAGTTCCGAACCTGCAGATCTGGGTGGACGGTCCATCTGCCGGGACAGAAGCCAAGGTCTCTGCACGGTAGGATTCAGCCTCATAGGACTGGCAGCTGTGCTTGTCAGCTACTCTAAAAGACGTCCAAGTAGGAGAGTGACGGGTGGCTATAAGCCAGCAATACAG"
+},
+"b": {
+"data": "GTCAGCGAAAAGCTCAGTTCCGAACCCGTCGATCTGGGTGGACGGTCCATCTGCCGGGACAGAAGCCAAGGTCTCTGCACGTTGGGATTCAGCCTCATAGGAATGGCACCTGTGCTTGTCAGCTACTCTAAAAGACGTGCAGGGAGGAGAGTGGCGGATGGCGATAAGCCAGAAATACAG"
+},
+"table": 2,
+"exc": {
+"type": "KeyError",
+"msg": "AGA"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "ML",
+"a": {
+"data": "CTAGTTAATCCCGAC"
+},
+"b": {
+"data": "CTAGTTAATCCCGAC"
+},
+"value": [
+3.5972627764199595e-11,
+1.6969707864432432e-11
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "ML",
+"a": {
+"data": "CTAGTTAATCCCGAC"
+},
+"b": {
+"data": "CTAGTTAATCCCGAC"
+},
+"cfreq": "F1x4",
+"exc": {
+"type": "TypeError",
+"msg": "unsupported operand type(s) for +: 'dict_keys' and 'list'"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "ML",
+"a": {
+"data": "CTAGTTAATCCCGAC"
+},
+"b": {
+"data": "CTAGTTAATCCCGAC"
+},
+"cfreq": "F61",
+"exc": {
+"type": "TypeError",
+"msg": "unsupported operand type(s) for +: 'dict_keys' and 'list'"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "ML",
+"a": {
+"data": "CTAGTTAATCCCGAC"
+},
+"b": {
+"data": "CTAGTTAATCCCGAC"
+},
+"cfreq": "nonsense",
+"value": [
+3.5972627764199595e-11,
+1.6969707864432432e-11
+],
+"warnings": [
+{
+"category": "UserWarning",
+"message": "Unknown cfreq (nonsense). Only F1x4, F3x4 and F61 are acceptable. Used F3x4 in the following."
+}
+]
+},
+{
+"kind": "dnds",
+"method": "ML",
+"a": {
+"data": "CGAGCTGAGGATAGACTGATCCTC"
+},
+"b": {
+"data": "CTACCTGAGGATAGACTGATCCTC"
+},
+"value": [
+0.12354169832889332,
+0.012354169832889332
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "ML",
+"a": {
+"data": "CGAGCTGAGGATAGACTGATCCTC"
+},
+"b": {
+"data": "CTACCTGAGGATAGACTGATCCTC"
+},
+"cfreq": "F1x4",
+"exc": {
+"type": "TypeError",
+"msg": "unsupported operand type(s) for +: 'dict_keys' and 'list'"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "ML",
+"a": {
+"data": "CGAGCTGAGGATAGACTGATCCTC"
+},
+"b": {
+"data": "CTACCTGAGGATAGACTGATCCTC"
+},
+"cfreq": "F61",
+"exc": {
+"type": "TypeError",
+"msg": "unsupported operand type(s) for +: 'dict_keys' and 'list'"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "ML",
+"a": {
+"data": "CGAGCTGAGGATAGACTGATCCTC"
+},
+"b": {
+"data": "CTACCTGAGGATAGACTGATCCTC"
+},
+"cfreq": "nonsense",
+"value": [
+0.12354169832889332,
+0.012354169832889332
+],
+"warnings": [
+{
+"category": "UserWarning",
+"message": "Unknown cfreq (nonsense). Only F1x4, F3x4 and F61 are acceptable. Used F3x4 in the following."
+}
+]
+},
+{
+"kind": "dnds",
+"method": "bogus",
+"a": {
+"data": "ATCATCGTTCACCCGTTT"
+},
+"b": {
+"data": "AAACCACTACCATTGAGA"
+},
+"exc": {
+"type": "KeyError",
+"msg": "bogus"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "ATCATCGTTCACCCGTTT"
+},
+"b": {
+"data": "AAACCACTACCATTGAGA"
+},
+"cfreq": "F3x4",
+"exc": {
+"type": "RuntimeError",
+"msg": "cfreq can only be specified when you are using ML method"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "ATCATCGTTCACCCGTTT"
+},
+"b": {
+"data": "AAACCACTACCATTGAGA"
+},
+"plain": true,
+"exc": {
+"type": "TypeError",
+"msg": "cal_dn_ds accepts two CodonSeq objects or SeqRecord that contains CodonSeq as its seq!"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "ATG---AAACCC"
+},
+"b": {
+"data": "ATGAAACCCTTT"
+},
+"value": [
+1.144542227621287,
+-1
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "ATG---AAACCC"
+},
+"b": {
+"data": "ATGAAA---CCC"
+},
+"value": [
+0.0,
+0.0
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "ATGAAA"
+},
+"b": {
+"data": "ATGAAACCC"
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "full_rf_table length of seq1 (2) and seq2 (3) are not the same"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "ATGNNN"
+},
+"b": {
+"data": "ATGAAA"
+},
+"exc": {
+"type": "KeyError",
+"msg": "NNN"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "ATGTAA"
+},
+"b": {
+"data": "ATGAAA"
+},
+"exc": {
+"type": "KeyError",
+"msg": "TAA"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "LWL85",
+"a": {
+"data": "ATGTAA"
+},
+"b": {
+"data": "ATGAAA"
+},
+"exc": {
+"type": "KeyError",
+"msg": "TAA"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "ATGAAA"
+},
+"b": {
+"data": "ATGAAA"
+},
+"value": [
+0.0,
+0.0
+],
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "YN00",
+"a": {
+"data": "ATGAAA"
+},
+"b": {
+"data": "ATGAAG"
+},
+"exc": {
+"type": "ZeroDivisionError",
+"msg": "division by zero"
+},
+"warnings": []
+},
+{
+"kind": "dnds",
+"method": "NG86",
+"a": {
+"data": "AUGAAA"
+},
+"b": {
+"data": "AUGAAG"
+},
+"exc": {
+"type": "RuntimeError",
+"msg": "Unrecognized character detected in codon1 AUG (Codons consist of A, T, C or G)"
+},
+"warnings": []
+},
+{
+"kind": "aln",
+"op": "new",
+"rows": [
+{
+"data": "AAAACGTCG",
+"id": "Alpha"
+},
+{
+"data": "AAA---TCG",
+"id": "Beta"
+},
+{
+"data": "AAAAGGTGG",
+"id": "Gamma"
+}
+],
+"value": {
+"str": "CodonAlignment with 3 rows and 9 columns (3 codons)\nAAAACGTCG Alpha\nAAA---TCG Beta\nAAAAGGTGG Gamma",
+"rows": [
+{
+"id": "Alpha",
+"seq": {
+"str": "AAAACGTCG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+}
+},
+{
+"id": "Beta",
+"seq": {
+"str": "AAA---TCG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+]
+],
+"gap": "-"
+}
+},
+{
+"id": "Gamma",
+"seq": {
+"str": "AAAAGGTGG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 9,
+"codons": 3
+},
+"warnings": []
+},
+{
+"kind": "aln",
+"op": "new",
+"rows": [
+{
+"data": "AAAACGTCG",
+"id": "Alpha"
+}
+],
+"value": {
+"str": "CodonAlignment with 1 rows and 9 columns (3 codons)\nAAAACGTCG Alpha",
+"rows": [
+{
+"id": "Alpha",
+"seq": {
+"str": "AAAACGTCG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 9,
+"codons": 3
+},
+"warnings": []
+},
+{
+"kind": "aln",
+"op": "new",
+"rows": [],
+"value": {
+"str": "CodonAlignment with 0 rows and 0 columns (0 codons)",
+"rows": [],
+"len": 0,
+"codons": 0
+},
+"warnings": []
+},
+{
+"kind": "aln",
+"op": "new",
+"rows": [
+{
+"data": "AAAACGTC",
+"id": "Alpha"
+}
+],
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "aln",
+"op": "from_msa",
+"rows": [
+{
+"data": "AAAACGTCG",
+"id": "a"
+},
+{
+"data": "AAA---TCG",
+"id": "b"
+}
+],
+"value": {
+"str": "CodonAlignment with 2 rows and 9 columns (3 codons)\nAAAACGTCG a\nAAA---TCG b",
+"rows": [
+{
+"id": "a",
+"seq": {
+"str": "AAAACGTCG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+}
+},
+{
+"id": "b",
+"seq": {
+"str": "AAA---TCG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 9,
+"codons": 3
+},
+"warnings": []
+},
+{
+"kind": "aln",
+"op": "from_msa",
+"rows": [
+{
+"data": "AAAACGTC",
+"id": "a"
+}
+],
+"exc": {
+"type": "ValueError",
+"msg": "Sequence length is not a multiple of three (i.e. a whole number of codons)"
+},
+"warnings": []
+},
+{
+"kind": "aln",
+"op": "to_msa",
+"rows": [
+{
+"data": "AAAACGTCG",
+"id": "Alpha"
+},
+{
+"data": "AAA---TCG",
+"id": "Beta"
+},
+{
+"data": "AAAAGGTGG",
+"id": "Gamma"
+}
+],
+"value": [
+{
+"id": "Alpha",
+"str": "AAAACGTCG"
+},
+{
+"id": "Beta",
+"str": "AAA---TCG"
+},
+{
+"id": "Gamma",
+"str": "AAAAGGTGG"
+}
+],
+"warnings": []
+},
+{
+"kind": "aln",
+"op": "add",
+"rows": [
+{
+"data": "AAAACGTCG",
+"id": "Alpha"
+},
+{
+"data": "AAA---TCG",
+"id": "Beta"
+},
+{
+"data": "AAAAGGTGG",
+"id": "Gamma"
+}
+],
+"other": [
+{
+"data": "AAAACGTCG",
+"id": "Alpha"
+},
+{
+"data": "AAA---TCG",
+"id": "Beta"
+},
+{
+"data": "AAAAGGTGG",
+"id": "Gamma"
+}
+],
+"value": {
+"codon": true,
+"rows": [
+{
+"id": "<unknown id>",
+"str": "AAAACGTCGAAAACGTCG"
+},
+{
+"id": "<unknown id>",
+"str": "AAA---TCGAAA---TCG"
+},
+{
+"id": "<unknown id>",
+"str": "AAAAGGTGGAAAAGGTGG"
+}
+]
+},
+"warnings": [
+{
+"category": "BiopythonWarning",
+"message": "Please make sure the two CodonAlignment objects are sharing the same codon table. This is not checked by Biopython."
+}
+]
+},
+{
+"kind": "aln",
+"op": "add",
+"rows": [
+{
+"data": "AAAACGTCG",
+"id": "Alpha"
+},
+{
+"data": "AAA---TCG",
+"id": "Beta"
+},
+{
+"data": "AAAAGGTGG",
+"id": "Gamma"
+}
+],
+"other": [
+{
+"data": "AAAACGTCG",
+"id": "Alpha"
+},
+{
+"data": "AAA---TCG",
+"id": "Beta"
+}
+],
+"exc": {
+"type": "ValueError",
+"msg": "When adding two alignments they must have the same length (i.e. same number or rows)"
+},
+"warnings": []
+},
+{
+"kind": "aln",
+"op": "add",
+"rows": [
+{
+"data": "AAAACGTCG",
+"id": "Alpha"
+},
+{
+"data": "AAA---TCG",
+"id": "Beta"
+},
+{
+"data": "AAAAGGTGG",
+"id": "Gamma"
+}
+],
+"other": [
+{
+"data": "AAA",
+"id": "x"
+},
+{
+"data": "TTT",
+"id": "y"
+},
+{
+"data": "GGG",
+"id": "z"
+}
+],
+"value": {
+"codon": true,
+"rows": [
+{
+"id": "<unknown id>",
+"str": "AAAACGTCGAAA"
+},
+{
+"id": "<unknown id>",
+"str": "AAA---TCGTTT"
+},
+{
+"id": "<unknown id>",
+"str": "AAAAGGTGGGGG"
+}
+]
+},
+"warnings": [
+{
+"category": "BiopythonWarning",
+"message": "Please make sure the two CodonAlignment objects are sharing the same codon table. This is not checked by Biopython."
+}
+]
+},
+{
+"kind": "aln",
+"op": "add",
+"rows": [
+{
+"data": "AAAACGTCG",
+"id": "Alpha"
+},
+{
+"data": "AAA---TCG",
+"id": "Beta"
+},
+{
+"data": "AAAAGGTGG",
+"id": "Gamma"
+}
+],
+"other": [
+{
+"data": "AAA",
+"id": "x"
+},
+{
+"data": "TTT",
+"id": "y"
+},
+{
+"data": "GGG",
+"id": "z"
+}
+],
+"other_codon": false,
+"value": {
+"codon": false,
+"rows": [
+{
+"id": "<unknown id>",
+"str": "AAAACGTCGAAA"
+},
+{
+"id": "<unknown id>",
+"str": "AAA---TCGTTT"
+},
+{
+"id": "<unknown id>",
+"str": "AAAAGGTGGGGG"
+}
+]
+},
+"warnings": []
+},
+{
+"kind": "aln",
+"op": "add_bad",
+"rows": [
+{
+"data": "AAAACGTCG",
+"id": "Alpha"
+},
+{
+"data": "AAA---TCG",
+"id": "Beta"
+},
+{
+"data": "AAAAGGTGG",
+"id": "Gamma"
+}
+],
+"other": "AAA",
+"exc": {
+"type": "TypeError",
+"msg": "object() takes no arguments"
+},
+"warnings": []
+},
+{
+"kind": "aln",
+"op": "getitem",
+"rows": [
+{
+"data": "AAAACGTCG",
+"id": "Alpha"
+},
+{
+"data": "AAA---TCG",
+"id": "Beta"
+},
+{
+"data": "AAAAGGTGG",
+"id": "Gamma"
+}
+],
+"index": 0,
+"value": {
+"rec": {
+"id": "Alpha",
+"seq": {
+"str": "AAAACGTCG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+}
+}
+},
+"warnings": []
+},
+{
+"kind": "aln",
+"op": "getitem",
+"rows": [
+{
+"data": "AAAACGTCG",
+"id": "Alpha"
+},
+{
+"data": "AAA---TCG",
+"id": "Beta"
+},
+{
+"data": "AAAAGGTGG",
+"id": "Gamma"
+}
+],
+"index": 2,
+"value": {
+"rec": {
+"id": "Gamma",
+"seq": {
+"str": "AAAAGGTGG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+}
+}
+},
+"warnings": []
+},
+{
+"kind": "aln",
+"op": "getitem",
+"rows": [
+{
+"data": "AAAACGTCG",
+"id": "Alpha"
+},
+{
+"data": "AAA---TCG",
+"id": "Beta"
+},
+{
+"data": "AAAAGGTGG",
+"id": "Gamma"
+}
+],
+"index": -1,
+"value": {
+"rec": {
+"id": "Gamma",
+"seq": {
+"str": "AAAAGGTGG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+}
+}
+},
+"warnings": []
+},
+{
+"kind": "aln",
+"op": "getitem",
+"rows": [
+{
+"data": "AAAACGTCG",
+"id": "Alpha"
+},
+{
+"data": "AAA---TCG",
+"id": "Beta"
+},
+{
+"data": "AAAAGGTGG",
+"id": "Gamma"
+}
+],
+"index": 5,
+"exc": {
+"type": "IndexError",
+"msg": "list index out of range"
+},
+"warnings": []
+},
+{
+"kind": "aln",
+"op": "getitem",
+"rows": [
+{
+"data": "AAAACGTCG",
+"id": "Alpha"
+},
+{
+"data": "AAA---TCG",
+"id": "Beta"
+},
+{
+"data": "AAAAGGTGG",
+"id": "Gamma"
+}
+],
+"index": {
+"start": 0,
+"stop": 2
+},
+"value": {
+"aln": {
+"str": "CodonAlignment with 2 rows and 9 columns (3 codons)\nAAAACGTCG Alpha\nAAA---TCG Beta",
+"rows": [
+{
+"id": "Alpha",
+"seq": {
+"str": "AAAACGTCG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+}
+},
+{
+"id": "Beta",
+"seq": {
+"str": "AAA---TCG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 9,
+"codons": 3
+}
+},
+"warnings": []
+},
+{
+"kind": "aln",
+"op": "getitem",
+"rows": [
+{
+"data": "AAAACGTCG",
+"id": "Alpha"
+},
+{
+"data": "AAA---TCG",
+"id": "Beta"
+},
+{
+"data": "AAAAGGTGG",
+"id": "Gamma"
+}
+],
+"index": {
+"start": 1
+},
+"value": {
+"aln": {
+"str": "CodonAlignment with 2 rows and 9 columns (3 codons)\nAAA---TCG Beta\nAAAAGGTGG Gamma",
+"rows": [
+{
+"id": "Beta",
+"seq": {
+"str": "AAA---TCG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+]
+],
+"gap": "-"
+}
+},
+{
+"id": "Gamma",
+"seq": {
+"str": "AAAAGGTGG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 9,
+"codons": 3
+}
+},
+"warnings": []
+},
+{
+"kind": "aln",
+"op": "getitem",
+"rows": [
+{
+"data": "AAAACGTCG",
+"id": "Alpha"
+},
+{
+"data": "AAA---TCG",
+"id": "Beta"
+},
+{
+"data": "AAAAGGTGG",
+"id": "Gamma"
+}
+],
+"index": {
+"step": -1
+},
+"value": {
+"aln": {
+"str": "CodonAlignment with 3 rows and 9 columns (3 codons)\nAAAAGGTGG Gamma\nAAA---TCG Beta\nAAAACGTCG Alpha",
+"rows": [
+{
+"id": "Gamma",
+"seq": {
+"str": "AAAAGGTGG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+}
+},
+{
+"id": "Beta",
+"seq": {
+"str": "AAA---TCG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+]
+],
+"gap": "-"
+}
+},
+{
+"id": "Alpha",
+"seq": {
+"str": "AAAACGTCG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 9,
+"codons": 3
+}
+},
+"warnings": []
+},
+{
+"kind": "aln",
+"op": "getitem",
+"rows": [
+{
+"data": "AAAACGTCG",
+"id": "Alpha"
+},
+{
+"data": "AAA---TCG",
+"id": "Beta"
+},
+{
+"data": "AAAAGGTGG",
+"id": "Gamma"
+}
+],
+"index": [
+0,
+1
+],
+"value": {
+"str": "A"
+},
+"warnings": []
+},
+{
+"kind": "aln",
+"op": "getitem",
+"rows": [
+{
+"data": "AAAACGTCG",
+"id": "Alpha"
+},
+{
+"data": "AAA---TCG",
+"id": "Beta"
+},
+{
+"data": "AAAAGGTGG",
+"id": "Gamma"
+}
+],
+"index": [
+0,
+{
+"start": 0,
+"stop": 3
+}
+],
+"value": {
+"rec": {
+"id": "Alpha",
+"seq": {
+"str": "AAA",
+"rf": [
+[
+"i",
+0
+]
+],
+"gap": "-"
+}
+}
+},
+"warnings": []
+},
+{
+"kind": "aln",
+"op": "getitem",
+"rows": [
+{
+"data": "AAAACGTCG",
+"id": "Alpha"
+},
+{
+"data": "AAA---TCG",
+"id": "Beta"
+},
+{
+"data": "AAAAGGTGG",
+"id": "Gamma"
+}
+],
+"index": [
+{
+"start": 0,
+"stop": 2
+},
+1
+],
+"value": {
+"str": "AA"
+},
+"warnings": []
+},
+{
+"kind": "aln",
+"op": "getitem",
+"rows": [
+{
+"data": "AAAACGTCG",
+"id": "Alpha"
+},
+{
+"data": "AAA---TCG",
+"id": "Beta"
+},
+{
+"data": "AAAAGGTGG",
+"id": "Gamma"
+}
+],
+"index": [
+{
+"start": 0,
+"stop": 2
+},
+{
+"start": 0,
+"stop": 3
+}
+],
+"value": {
+"msa": [
+{
+"id": "Alpha",
+"str": "AAA"
+},
+{
+"id": "Beta",
+"str": "AAA"
+}
+]
+},
+"warnings": []
+},
+{
+"kind": "matrix",
+"op": "matrix",
+"method": "NG86",
+"rows": [
+{
+"data": "AATTACCAGAGTGGAGCA",
+"id": "s0"
+},
+{
+"data": "AATTACCTGAGTGGAGCA",
+"id": "s1"
+}
+],
+"value": [
+{
+"names": [
+"s0",
+"s1"
+],
+"matrix": [
+[
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.07413437597747445
+],
+[
+"i",
+0
+]
+]
+]
+},
+{
+"names": [
+"s0",
+"s1"
+],
+"matrix": [
+[
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.0
+],
+[
+"i",
+0
+]
+]
+]
+}
+],
+"warnings": []
+},
+{
+"kind": "matrix",
+"op": "matrix",
+"method": "LWL85",
+"rows": [
+{
+"data": "AATTACCAGAGTGGAGCA",
+"id": "s0"
+},
+{
+"data": "AATTACCTGAGTGGAGCA",
+"id": "s1"
+}
+],
+"value": [
+{
+"names": [
+"s0",
+"s1"
+],
+"matrix": [
+[
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.07569681390887413
+],
+[
+"i",
+0
+]
+]
+]
+},
+{
+"names": [
+"s0",
+"s1"
+],
+"matrix": [
+[
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.0
+],
+[
+"i",
+0
+]
+]
+]
+}
+],
+"warnings": []
+},
+{
+"kind": "matrix",
+"op": "matrix",
+"method": "NG86",
+"rows": [
+{
+"data": "AATTACCAGAGTGGAGCA",
+"id": "s0"
+},
+{
+"data": "AATTACCTGAGTGGAGCA",
+"id": "s1"
+}
+],
+"table": 2,
+"value": [
+{
+"names": [
+"s0",
+"s1"
+],
+"matrix": [
+[
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.07413437597747445
+],
+[
+"i",
+0
+]
+]
+]
+},
+{
+"names": [
+"s0",
+"s1"
+],
+"matrix": [
+[
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.0
+],
+[
+"i",
+0
+]
+]
+]
+}
+],
+"warnings": []
+},
+{
+"kind": "matrix",
+"op": "matrix",
+"method": "NG86",
+"rows": [
+{
+"data": "GCAATTGGATCCTCGGGT",
+"id": "s0"
+},
+{
+"data": "CCAATTGGATCCTCGGGT",
+"id": "s1"
+},
+{
+"data": "GCGATCGGGTCCTCGGTT",
+"id": "s2"
+}
+],
+"value": [
+{
+"names": [
+"s0",
+"s1",
+"s2"
+],
+"matrix": [
+[
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.08580776338330816
+],
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.08580776338330816
+],
+[
+"f",
+0.18271656199331282
+],
+[
+"i",
+0
+]
+]
+]
+},
+{
+"names": [
+"s0",
+"s1",
+"s2"
+],
+"matrix": [
+[
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.0
+],
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.9178315737165865
+],
+[
+"f",
+0.9178315737165865
+],
+[
+"i",
+0
+]
+]
+]
+}
+],
+"warnings": []
+},
+{
+"kind": "matrix",
+"op": "matrix",
+"method": "LWL85",
+"rows": [
+{
+"data": "GCAATTGGATCCTCGGGT",
+"id": "s0"
+},
+{
+"data": "CCAATTGGATCCTCGGGT",
+"id": "s1"
+},
+{
+"data": "GCGATCGGGTCCTCGGTT",
+"id": "s2"
+}
+],
+"exc": {
+"type": "ValueError",
+"msg": "expected a positive input, got -1.0"
+},
+"warnings": []
+},
+{
+"kind": "matrix",
+"op": "matrix",
+"method": "NG86",
+"rows": [
+{
+"data": "GCAATTGGATCCTCGGGT",
+"id": "s0"
+},
+{
+"data": "CCAATTGGATCCTCGGGT",
+"id": "s1"
+},
+{
+"data": "GCGATCGGGTCCTCGGTT",
+"id": "s2"
+}
+],
+"table": 2,
+"value": [
+{
+"names": [
+"s0",
+"s1",
+"s2"
+],
+"matrix": [
+[
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.08341922633266828
+],
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.08341922633266828
+],
+[
+"f",
+0.1772915835481728
+],
+[
+"i",
+0
+]
+]
+]
+},
+{
+"names": [
+"s0",
+"s1",
+"s2"
+],
+"matrix": [
+[
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.0
+],
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+1.0397207708399179
+],
+[
+"f",
+1.0397207708399179
+],
+[
+"i",
+0
+]
+]
+]
+}
+],
+"warnings": []
+},
+{
+"kind": "matrix",
+"op": "tree",
+"method": "NG86",
+"tree": "UPGMA",
+"rows": [
+{
+"data": "GCAATTGGATCCTCGGGT",
+"id": "s0"
+},
+{
+"data": "CCAATTGGATCCTCGGGT",
+"id": "s1"
+},
+{
+"data": "GCGATCGGGTCCTCGGTT",
+"id": "s2"
+}
+],
+"value": [
+"(s1:0.067131081,(s2:0.042903882,s0:0.042903882)Inner1:0.0242272)Inner2:0;",
+"(s2:0.45891579,(s1:0,s0:0)Inner1:0.45891579)Inner2:0;"
+],
+"warnings": []
+},
+{
+"kind": "matrix",
+"op": "tree",
+"method": "NG86",
+"tree": "NJ",
+"rows": [
+{
+"data": "GCAATTGGATCCTCGGGT",
+"id": "s0"
+},
+{
+"data": "CCAATTGGATCCTCGGGT",
+"id": "s1"
+},
+{
+"data": "GCGATCGGGTCCTCGGTT",
+"id": "s2"
+}
+],
+"value": [
+"(s0:-0.0055505176,s1:0.091358281,s2:0.091358281)Inner1:0;",
+"(s0:0,s1:0,s2:0.91783157)Inner1:0;"
+],
+"warnings": []
+},
+{
+"kind": "matrix",
+"op": "tree",
+"method": "NG86",
+"tree": "bogus",
+"rows": [
+{
+"data": "GCAATTGGATCCTCGGGT",
+"id": "s0"
+},
+{
+"data": "CCAATTGGATCCTCGGGT",
+"id": "s1"
+},
+{
+"data": "GCGATCGGGTCCTCGGTT",
+"id": "s2"
+}
+],
+"exc": {
+"type": "RuntimeError",
+"msg": "Unknown tree method (bogus). Only NJ and UPGMA are accepted."
+},
+"warnings": []
+},
+{
+"kind": "matrix",
+"op": "matrix",
+"method": "NG86",
+"rows": [
+{
+"data": "GTATTGGGGGGTCCCTAT",
+"id": "s0"
+},
+{
+"data": "GTATTGGGGGGTCCCTAT",
+"id": "s1"
+},
+{
+"data": "GTATTGGGGGGTCCCTAT",
+"id": "s2"
+},
+{
+"data": "GTATTCCGAGGTCCCTCT",
+"id": "s3"
+}
+],
+"value": [
+{
+"names": [
+"s0",
+"s1",
+"s2",
+"s3"
+],
+"matrix": [
+[
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.0
+],
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.0
+],
+[
+"f",
+0.0
+],
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.28461721627867775
+],
+[
+"f",
+0.28461721627867775
+],
+[
+"f",
+0.28461721627867775
+],
+[
+"i",
+0
+]
+]
+]
+},
+{
+"names": [
+"s0",
+"s1",
+"s2",
+"s3"
+],
+"matrix": [
+[
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.0
+],
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.0
+],
+[
+"f",
+0.0
+],
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.21576155433883568
+],
+[
+"f",
+0.21576155433883568
+],
+[
+"f",
+0.21576155433883568
+],
+[
+"i",
+0
+]
+]
+]
+}
+],
+"warnings": []
+},
+{
+"kind": "matrix",
+"op": "matrix",
+"method": "LWL85",
+"rows": [
+{
+"data": "GTATTGGGGGGTCCCTAT",
+"id": "s0"
+},
+{
+"data": "GTATTGGGGGGTCCCTAT",
+"id": "s1"
+},
+{
+"data": "GTATTGGGGGGTCCCTAT",
+"id": "s2"
+},
+{
+"data": "GTATTCCGAGGTCCCTCT",
+"id": "s3"
+}
+],
+"exc": {
+"type": "ValueError",
+"msg": "expected a positive input, got -1.6666666666666665"
+},
+"warnings": []
+},
+{
+"kind": "matrix",
+"op": "matrix",
+"method": "NG86",
+"rows": [
+{
+"data": "GTATTGGGGGGTCCCTAT",
+"id": "s0"
+},
+{
+"data": "GTATTGGGGGGTCCCTAT",
+"id": "s1"
+},
+{
+"data": "GTATTGGGGGGTCCCTAT",
+"id": "s2"
+},
+{
+"data": "GTATTCCGAGGTCCCTCT",
+"id": "s3"
+}
+],
+"table": 2,
+"value": [
+{
+"names": [
+"s0",
+"s1",
+"s2",
+"s3"
+],
+"matrix": [
+[
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.0
+],
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.0
+],
+[
+"f",
+0.0
+],
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.2801351312261715
+],
+[
+"f",
+0.2801351312261715
+],
+[
+"f",
+0.2801351312261715
+],
+[
+"i",
+0
+]
+]
+]
+},
+{
+"names": [
+"s0",
+"s1",
+"s2",
+"s3"
+],
+"matrix": [
+[
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.0
+],
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.0
+],
+[
+"f",
+0.0
+],
+[
+"i",
+0
+]
+],
+[
+[
+"f",
+0.2238697414169974
+],
+[
+"f",
+0.2238697414169974
+],
+[
+"f",
+0.2238697414169974
+],
+[
+"i",
+0
+]
+]
+]
+}
+],
+"warnings": []
+},
+{
+"kind": "matrix",
+"op": "tree",
+"method": "NG86",
+"tree": "UPGMA",
+"rows": [
+{
+"data": "GTATTGGGGGGTCCCTAT",
+"id": "s0"
+},
+{
+"data": "GTATTGGGGGGTCCCTAT",
+"id": "s1"
+},
+{
+"data": "GTATTGGGGGGTCCCTAT",
+"id": "s2"
+},
+{
+"data": "GTATTCCGAGGTCCCTCT",
+"id": "s3"
+}
+],
+"value": [
+"(s3:0.14230861,((s2:0,s1:0)Inner1:0,s0:0)Inner2:0.14230861)Inner3:0;",
+"(s3:0.10788078,((s2:0,s1:0)Inner1:0,s0:0)Inner2:0.10788078)Inner3:0;"
+],
+"warnings": []
+},
+{
+"kind": "matrix",
+"op": "tree",
+"method": "NG86",
+"tree": "NJ",
+"rows": [
+{
+"data": "GTATTGGGGGGTCCCTAT",
+"id": "s0"
+},
+{
+"data": "GTATTGGGGGGTCCCTAT",
+"id": "s1"
+},
+{
+"data": "GTATTGGGGGGTCCCTAT",
+"id": "s2"
+},
+{
+"data": "GTATTCCGAGGTCCCTCT",
+"id": "s3"
+}
+],
+"value": [
+"((s0:0,s1:0)Inner1:0,s2:0,s3:0.28461722)Inner2:0;",
+"((s0:0,s1:0)Inner1:0,s2:0,s3:0.21576155)Inner2:0;"
+],
+"warnings": []
+},
+{
+"kind": "matrix",
+"op": "tree",
+"method": "NG86",
+"tree": "bogus",
+"rows": [
+{
+"data": "GTATTGGGGGGTCCCTAT",
+"id": "s0"
+},
+{
+"data": "GTATTGGGGGGTCCCTAT",
+"id": "s1"
+},
+{
+"data": "GTATTGGGGGGTCCCTAT",
+"id": "s2"
+},
+{
+"data": "GTATTCCGAGGTCCCTCT",
+"id": "s3"
+}
+],
+"exc": {
+"type": "RuntimeError",
+"msg": "Unknown tree method (bogus). Only NJ and UPGMA are accepted."
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "DPS",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GACCCTTCA",
+"id": "n1"
+}
+],
+"value": {
+"str": "CodonAlignment with 1 rows and 9 columns (3 codons)\nGACCCTTCA n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GACCCTTCA",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 9,
+"codons": 3
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "DPS",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GACCCTTCA",
+"id": "p1"
+}
+],
+"nucl_map": true,
+"value": {
+"str": "CodonAlignment with 1 rows and 9 columns (3 codons)\nGACCCTTCA p1",
+"rows": [
+{
+"id": "p1",
+"seq": {
+"str": "GACCCTTCA",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 9,
+"codons": 3
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "DPS",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GACCCTTCA",
+"id": "n1"
+}
+],
+"nucl_iter": true,
+"value": {
+"str": "CodonAlignment with 1 rows and 9 columns (3 codons)\nGACCCTTCA n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GACCCTTCA",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 9,
+"codons": 3
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "DPS",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GACCCTTCA",
+"id": "n1"
+}
+],
+"corr_dict": {
+"p1": "n1"
+},
+"value": {
+"str": "CodonAlignment with 1 rows and 9 columns (3 codons)\nGACCCTTCA n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GACCCTTCA",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 9,
+"codons": 3
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "-PS",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GACCCTTCA",
+"id": "n1"
+}
+],
+"value": {
+"str": "CodonAlignment with 1 rows and 9 columns (3 codons)\n---CCTTCA n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "---CCTTCA",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 9,
+"codons": 3
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "DPS",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GACCCTTCA",
+"id": "n1"
+}
+],
+"complete_protein": true,
+"value": {
+"str": "CodonAlignment with 1 rows and 9 columns (3 codons)\nGACCCTTCA n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GACCCTTCA",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 9,
+"codons": 3
+},
+"warnings": [
+{
+"category": "BiopythonWarning",
+"message": "start codon of p1 (D 0) does not correspond to n1 (GAC)"
+}
+]
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "DPS",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GACCCTTCA",
+"id": "n1"
+}
+],
+"table": 2,
+"value": {
+"str": "CodonAlignment with 1 rows and 9 columns (3 codons)\nGACCCTTCA n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GACCCTTCA",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 9,
+"codons": 3
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "DPS",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GACCCTTCA",
+"id": "n1"
+}
+],
+"anchor_len": 4,
+"value": {
+"str": "CodonAlignment with 1 rows and 9 columns (3 codons)\nGACCCTTCA n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GACCCTTCA",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 9,
+"codons": 3
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "RFNPTT",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "CGGTTCAATCCCACGACT",
+"id": "n1"
+}
+],
+"value": {
+"str": "CodonAlignment with 1 rows and 18 columns (6 codons)\nCGGTTCAATCCCACGACT n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "CGGTTCAATCCCACGACT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 18,
+"codons": 6
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "RFNPTT",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "CGGTTCAATCCCACGACT",
+"id": "p1"
+}
+],
+"nucl_map": true,
+"value": {
+"str": "CodonAlignment with 1 rows and 18 columns (6 codons)\nCGGTTCAATCCCACGACT p1",
+"rows": [
+{
+"id": "p1",
+"seq": {
+"str": "CGGTTCAATCCCACGACT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 18,
+"codons": 6
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "RFNPTT",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "CGGTTCAATCCCACGACT",
+"id": "n1"
+}
+],
+"nucl_iter": true,
+"value": {
+"str": "CodonAlignment with 1 rows and 18 columns (6 codons)\nCGGTTCAATCCCACGACT n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "CGGTTCAATCCCACGACT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 18,
+"codons": 6
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "RFNPTT",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "CGGTTCAATCCCACGACT",
+"id": "n1"
+}
+],
+"corr_dict": {
+"p1": "n1"
+},
+"value": {
+"str": "CodonAlignment with 1 rows and 18 columns (6 codons)\nCGGTTCAATCCCACGACT n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "CGGTTCAATCCCACGACT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 18,
+"codons": 6
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "-FNPTT",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "CGGTTCAATCCCACGACT",
+"id": "n1"
+}
+],
+"value": {
+"str": "CodonAlignment with 1 rows and 18 columns (6 codons)\n---TTCAATCCCACGACT n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "---TTCAATCCCACGACT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 18,
+"codons": 6
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "RFNPTT",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "CGGTTCAATCCCACGACT",
+"id": "n1"
+}
+],
+"complete_protein": true,
+"value": {
+"str": "CodonAlignment with 1 rows and 18 columns (6 codons)\nCGGTTCAATCCCACGACT n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "CGGTTCAATCCCACGACT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 18,
+"codons": 6
+},
+"warnings": [
+{
+"category": "BiopythonWarning",
+"message": "start codon of p1 (R 0) does not correspond to n1 (CGG)"
+}
+]
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "RFNPTT",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "CGGTTCAATCCCACGACT",
+"id": "n1"
+}
+],
+"table": 2,
+"value": {
+"str": "CodonAlignment with 1 rows and 18 columns (6 codons)\nCGGTTCAATCCCACGACT n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "CGGTTCAATCCCACGACT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 18,
+"codons": 6
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "RFNPTT",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "CGGTTCAATCCCACGACT",
+"id": "n1"
+}
+],
+"anchor_len": 4,
+"value": {
+"str": "CodonAlignment with 1 rows and 18 columns (6 codons)\nCGGTTCAATCCCACGACT n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "CGGTTCAATCCCACGACT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 18,
+"codons": 6
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "ESSQLALQDMLL",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GAGTCCTCGCAACTTGCTCTCCAGGATATGCTTTTG",
+"id": "n1"
+}
+],
+"value": {
+"str": "CodonAlignment with 1 rows and 36 columns (12 codons)\nGAGTCCTCGCAACTTGCTCTCCAGGATATGCTTTTG n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GAGTCCTCGCAACTTGCTCTCCAGGATATGCTTTTG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 36,
+"codons": 12
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "ESSQLALQDMLL",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GAGTCCTCGCAACTTGCTCTCCAGGATATGCTTTTG",
+"id": "p1"
+}
+],
+"nucl_map": true,
+"value": {
+"str": "CodonAlignment with 1 rows and 36 columns (12 codons)\nGAGTCCTCGCAACTTGCTCTCCAGGATATGCTTTTG p1",
+"rows": [
+{
+"id": "p1",
+"seq": {
+"str": "GAGTCCTCGCAACTTGCTCTCCAGGATATGCTTTTG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 36,
+"codons": 12
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "ESSQLALQDMLL",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GAGTCCTCGCAACTTGCTCTCCAGGATATGCTTTTG",
+"id": "n1"
+}
+],
+"nucl_iter": true,
+"value": {
+"str": "CodonAlignment with 1 rows and 36 columns (12 codons)\nGAGTCCTCGCAACTTGCTCTCCAGGATATGCTTTTG n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GAGTCCTCGCAACTTGCTCTCCAGGATATGCTTTTG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 36,
+"codons": 12
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "ESSQLALQDMLL",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GAGTCCTCGCAACTTGCTCTCCAGGATATGCTTTTG",
+"id": "n1"
+}
+],
+"corr_dict": {
+"p1": "n1"
+},
+"value": {
+"str": "CodonAlignment with 1 rows and 36 columns (12 codons)\nGAGTCCTCGCAACTTGCTCTCCAGGATATGCTTTTG n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GAGTCCTCGCAACTTGCTCTCCAGGATATGCTTTTG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 36,
+"codons": 12
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "-SSQLALQDMLL",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GAGTCCTCGCAACTTGCTCTCCAGGATATGCTTTTG",
+"id": "n1"
+}
+],
+"value": {
+"str": "CodonAlignment with 1 rows and 36 columns (12 codons)\n---TCCTCGCAACTTGCTCTCCAGGATATGCTTTTG n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "---TCCTCGCAACTTGCTCTCCAGGATATGCTTTTG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 36,
+"codons": 12
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "ESSQLALQDMLL",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GAGTCCTCGCAACTTGCTCTCCAGGATATGCTTTTG",
+"id": "n1"
+}
+],
+"complete_protein": true,
+"value": {
+"str": "CodonAlignment with 1 rows and 36 columns (12 codons)\nGAGTCCTCGCAACTTGCTCTCCAGGATATGCTTTTG n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GAGTCCTCGCAACTTGCTCTCCAGGATATGCTTTTG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 36,
+"codons": 12
+},
+"warnings": [
+{
+"category": "BiopythonWarning",
+"message": "start codon of p1 (E 0) does not correspond to n1 (GAG)"
+}
+]
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "ESSQLALQDMLL",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GAGTCCTCGCAACTTGCTCTCCAGGATATGCTTTTG",
+"id": "n1"
+}
+],
+"table": 2,
+"value": {
+"str": "CodonAlignment with 1 rows and 36 columns (12 codons)\nGAGTCCTCGCAACTTGCTCTCCAGGATATGCTTTTG n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GAGTCCTCGCAACTTGCTCTCCAGGATATGCTTTTG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 36,
+"codons": 12
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "ESSQLALQDMLL",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GAGTCCTCGCAACTTGCTCTCCAGGATATGCTTTTG",
+"id": "n1"
+}
+],
+"anchor_len": 4,
+"value": {
+"str": "CodonAlignment with 1 rows and 36 columns (12 codons)\nGAGTCCTCGCAACTTGCTCTCCAGGATATGCTTTTG n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GAGTCCTCGCAACTTGCTCTCCAGGATATGCTTTTG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 36,
+"codons": 12
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "GLDQPFHLQSRLPSTLGVLSSDSSL",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GGTTTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTCAGTTCAGATTCAAGTTTG",
+"id": "n1"
+}
+],
+"value": {
+"str": "CodonAlignment with 1 rows and 75 columns (25 codons)\nGGTTTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTC...TTG n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GGTTTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTCAGTTCAGATTCAAGTTTG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+],
+[
+"i",
+36
+],
+[
+"i",
+39
+],
+[
+"i",
+42
+],
+[
+"i",
+45
+],
+[
+"i",
+48
+],
+[
+"i",
+51
+],
+[
+"i",
+54
+],
+[
+"i",
+57
+],
+[
+"i",
+60
+],
+[
+"i",
+63
+],
+[
+"i",
+66
+],
+[
+"i",
+69
+],
+[
+"i",
+72
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 75,
+"codons": 25
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "GLDQPFHLQSRLPSTLGVLSSDSSL",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GGTTTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTCAGTTCAGATTCAAGTTTG",
+"id": "p1"
+}
+],
+"nucl_map": true,
+"value": {
+"str": "CodonAlignment with 1 rows and 75 columns (25 codons)\nGGTTTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTC...TTG p1",
+"rows": [
+{
+"id": "p1",
+"seq": {
+"str": "GGTTTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTCAGTTCAGATTCAAGTTTG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+],
+[
+"i",
+36
+],
+[
+"i",
+39
+],
+[
+"i",
+42
+],
+[
+"i",
+45
+],
+[
+"i",
+48
+],
+[
+"i",
+51
+],
+[
+"i",
+54
+],
+[
+"i",
+57
+],
+[
+"i",
+60
+],
+[
+"i",
+63
+],
+[
+"i",
+66
+],
+[
+"i",
+69
+],
+[
+"i",
+72
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 75,
+"codons": 25
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "GLDQPFHLQSRLPSTLGVLSSDSSL",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GGTTTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTCAGTTCAGATTCAAGTTTG",
+"id": "n1"
+}
+],
+"nucl_iter": true,
+"value": {
+"str": "CodonAlignment with 1 rows and 75 columns (25 codons)\nGGTTTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTC...TTG n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GGTTTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTCAGTTCAGATTCAAGTTTG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+],
+[
+"i",
+36
+],
+[
+"i",
+39
+],
+[
+"i",
+42
+],
+[
+"i",
+45
+],
+[
+"i",
+48
+],
+[
+"i",
+51
+],
+[
+"i",
+54
+],
+[
+"i",
+57
+],
+[
+"i",
+60
+],
+[
+"i",
+63
+],
+[
+"i",
+66
+],
+[
+"i",
+69
+],
+[
+"i",
+72
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 75,
+"codons": 25
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "GLDQPFHLQSRLPSTLGVLSSDSSL",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GGTTTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTCAGTTCAGATTCAAGTTTG",
+"id": "n1"
+}
+],
+"corr_dict": {
+"p1": "n1"
+},
+"value": {
+"str": "CodonAlignment with 1 rows and 75 columns (25 codons)\nGGTTTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTC...TTG n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GGTTTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTCAGTTCAGATTCAAGTTTG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+],
+[
+"i",
+36
+],
+[
+"i",
+39
+],
+[
+"i",
+42
+],
+[
+"i",
+45
+],
+[
+"i",
+48
+],
+[
+"i",
+51
+],
+[
+"i",
+54
+],
+[
+"i",
+57
+],
+[
+"i",
+60
+],
+[
+"i",
+63
+],
+[
+"i",
+66
+],
+[
+"i",
+69
+],
+[
+"i",
+72
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 75,
+"codons": 25
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "-LDQPFHLQSRLPSTLGVLSSDSSL",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GGTTTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTCAGTTCAGATTCAAGTTTG",
+"id": "n1"
+}
+],
+"value": {
+"str": "CodonAlignment with 1 rows and 75 columns (25 codons)\n---TTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTC...TTG n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "---TTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTCAGTTCAGATTCAAGTTTG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+],
+[
+"i",
+36
+],
+[
+"i",
+39
+],
+[
+"i",
+42
+],
+[
+"i",
+45
+],
+[
+"i",
+48
+],
+[
+"i",
+51
+],
+[
+"i",
+54
+],
+[
+"i",
+57
+],
+[
+"i",
+60
+],
+[
+"i",
+63
+],
+[
+"i",
+66
+],
+[
+"i",
+69
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 75,
+"codons": 25
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "GLDQPFHLQSRLPSTLGVLSSDSSL",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GGTTTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTCAGTTCAGATTCAAGTTTG",
+"id": "n1"
+}
+],
+"complete_protein": true,
+"value": {
+"str": "CodonAlignment with 1 rows and 75 columns (25 codons)\nGGTTTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTC...TTG n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GGTTTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTCAGTTCAGATTCAAGTTTG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+],
+[
+"i",
+36
+],
+[
+"i",
+39
+],
+[
+"i",
+42
+],
+[
+"i",
+45
+],
+[
+"i",
+48
+],
+[
+"i",
+51
+],
+[
+"i",
+54
+],
+[
+"i",
+57
+],
+[
+"i",
+60
+],
+[
+"i",
+63
+],
+[
+"i",
+66
+],
+[
+"i",
+69
+],
+[
+"i",
+72
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 75,
+"codons": 25
+},
+"warnings": [
+{
+"category": "BiopythonWarning",
+"message": "start codon of p1 (G 0) does not correspond to n1 (GGT)"
+}
+]
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "GLDQPFHLQSRLPSTLGVLSSDSSL",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GGTTTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTCAGTTCAGATTCAAGTTTG",
+"id": "n1"
+}
+],
+"table": 2,
+"value": {
+"str": "CodonAlignment with 1 rows and 75 columns (25 codons)\nGGTTTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTC...TTG n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GGTTTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTCAGTTCAGATTCAAGTTTG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+],
+[
+"i",
+36
+],
+[
+"i",
+39
+],
+[
+"i",
+42
+],
+[
+"i",
+45
+],
+[
+"i",
+48
+],
+[
+"i",
+51
+],
+[
+"i",
+54
+],
+[
+"i",
+57
+],
+[
+"i",
+60
+],
+[
+"i",
+63
+],
+[
+"i",
+66
+],
+[
+"i",
+69
+],
+[
+"i",
+72
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 75,
+"codons": 25
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "GLDQPFHLQSRLPSTLGVLSSDSSL",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GGTTTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTCAGTTCAGATTCAAGTTTG",
+"id": "n1"
+}
+],
+"anchor_len": 4,
+"value": {
+"str": "CodonAlignment with 1 rows and 75 columns (25 codons)\nGGTTTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTC...TTG n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GGTTTAGATCAACCTTTCCATCTGCAATCTCGTCTACCCTCGACACTAGGCGTTCTCAGTTCAGATTCAAGTTTG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+],
+[
+"i",
+36
+],
+[
+"i",
+39
+],
+[
+"i",
+42
+],
+[
+"i",
+45
+],
+[
+"i",
+48
+],
+[
+"i",
+51
+],
+[
+"i",
+54
+],
+[
+"i",
+57
+],
+[
+"i",
+60
+],
+[
+"i",
+63
+],
+[
+"i",
+66
+],
+[
+"i",
+69
+],
+[
+"i",
+72
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 75,
+"codons": 25
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "MSR",
+"id": "pro1"
+},
+{
+"data": "M-R",
+"id": "pro2"
+}
+],
+"nucl": [
+{
+"data": "ATGTCTCGT",
+"id": "pro1"
+},
+{
+"data": "ATGCGT",
+"id": "pro2"
+}
+],
+"value": {
+"str": "CodonAlignment with 2 rows and 9 columns (3 codons)\nATGTCTCGT pro1\nATG---CGT pro2",
+"rows": [
+{
+"id": "pro1",
+"seq": {
+"str": "ATGTCTCGT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+]
+],
+"gap": "-"
+}
+},
+{
+"id": "pro2",
+"seq": {
+"str": "ATG---CGT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 9,
+"codons": 3
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "CVKTIISLSAHT",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GAAGTAAAAACGATCATTAGCCTCAGCGCCCATACG",
+"id": "n1"
+}
+],
+"value": {
+"str": "CodonAlignment with 1 rows and 36 columns (12 codons)\nGAAGTAAAAACGATCATTAGCCTCAGCGCCCATACG n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GAAGTAAAAACGATCATTAGCCTCAGCGCCCATACG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 36,
+"codons": 12
+},
+"warnings": [
+{
+"category": "BiopythonWarning",
+"message": "p1(C 0) does not correspond to n1(GAA)"
+}
+]
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "CVKTIISLSAHT",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GAAGTAAAAACGATCATTAGCCTCAGCGCCCATACG",
+"id": "n1"
+}
+],
+"max_score": 2,
+"value": {
+"str": "CodonAlignment with 1 rows and 36 columns (12 codons)\nGAAGTAAAAACGATCATTAGCCTCAGCGCCCATACG n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GAAGTAAAAACGATCATTAGCCTCAGCGCCCATACG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 36,
+"codons": 12
+},
+"warnings": [
+{
+"category": "BiopythonWarning",
+"message": "p1(C 0) does not correspond to n1(GAA)"
+}
+]
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "CVKTIISLSAHT",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GAAGTAAAAACGATCATTAGCCTCAGCGCCCATACG",
+"id": "n1"
+}
+],
+"anchor_len": 5,
+"value": {
+"str": "CodonAlignment with 1 rows and 36 columns (12 codons)\nGAAGTAAAAACGATCATTAGCCTCAGCGCCCATACG n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GAAGTAAAAACGATCATTAGCCTCAGCGCCCATACG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 36,
+"codons": 12
+},
+"warnings": [
+{
+"category": "BiopythonWarning",
+"message": "p1(C 0) does not correspond to n1(GAA)"
+}
+]
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "IVGGCRTVMSLH",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GCGATCGGAGGGTGCAGGGTCGTAATGTCGTTACAT",
+"id": "n1"
+}
+],
+"value": {
+"str": "CodonAlignment with 1 rows and 36 columns (12 codons)\nGCGATCGGAGGGTGCAGGGTCGTAATGTCGTTACAT n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GCGATCGGAGGGTGCAGGGTCGTAATGTCGTTACAT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 36,
+"codons": 12
+},
+"warnings": [
+{
+"category": "BiopythonWarning",
+"message": "p1(I 0) does not correspond to n1(GCG)"
+},
+{
+"category": "BiopythonWarning",
+"message": "p1(V 1) does not correspond to n1(ATC)"
+},
+{
+"category": "BiopythonWarning",
+"message": "p1(T 6) does not correspond to n1(GTC)"
+}
+]
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "IVGGCRTVMSLH",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GCGATCGGAGGGTGCAGGGTCGTAATGTCGTTACAT",
+"id": "n1"
+}
+],
+"max_score": 2,
+"exc": {
+"type": "RuntimeError",
+"msg": "max_score reached for n1! Please raise up the tolerance to get an alignment in anyway"
+},
+"warnings": [
+{
+"category": "BiopythonWarning",
+"message": "p1(I 0) does not correspond to n1(GCG)"
+},
+{
+"category": "BiopythonWarning",
+"message": "p1(V 1) does not correspond to n1(ATC)"
+}
+]
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "IVGGCRTVMSLH",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GCGATCGGAGGGTGCAGGGTCGTAATGTCGTTACAT",
+"id": "n1"
+}
+],
+"anchor_len": 5,
+"value": {
+"str": "CodonAlignment with 1 rows and 36 columns (12 codons)\nGCGATCGGAGGGTGCAGGGTCGTAATGTCGTTACAT n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GCGATCGGAGGGTGCAGGGTCGTAATGTCGTTACAT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 36,
+"codons": 12
+},
+"warnings": [
+{
+"category": "BiopythonWarning",
+"message": "p1(I 0) does not correspond to n1(GCG)"
+},
+{
+"category": "BiopythonWarning",
+"message": "p1(V 1) does not correspond to n1(ATC)"
+},
+{
+"category": "BiopythonWarning",
+"message": "p1(T 6) does not correspond to n1(GTC)"
+}
+]
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "HKMARRAAHFLYSSLNRGREARKRE",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "ACGAAAATGGCAAGACGGGCACCACATTTCAATAGCAGCAGTTTAAATCGAGGGCGAGAAGCGCGGAAGCGGCTC",
+"id": "n1"
+}
+],
+"value": {
+"str": "CodonAlignment with 1 rows and 75 columns (25 codons)\nACGAAAATGGCAAGACGGGCACCACATTTCAATAGCAGCAGTTTAAATCGAGGGCGA...CTC n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "ACGAAAATGGCAAGACGGGCACCACATTTCAATAGCAGCAGTTTAAATCGAGGGCGAGAAGCGCGGAAGCGGCTC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+],
+[
+"i",
+36
+],
+[
+"i",
+39
+],
+[
+"i",
+42
+],
+[
+"i",
+45
+],
+[
+"i",
+48
+],
+[
+"i",
+51
+],
+[
+"i",
+54
+],
+[
+"i",
+57
+],
+[
+"i",
+60
+],
+[
+"i",
+63
+],
+[
+"i",
+66
+],
+[
+"i",
+69
+],
+[
+"i",
+72
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 75,
+"codons": 25
+},
+"warnings": [
+{
+"category": "BiopythonWarning",
+"message": "p1(H 0) does not correspond to n1(ACG)"
+},
+{
+"category": "BiopythonWarning",
+"message": "p1(A 7) does not correspond to n1(CCA)"
+},
+{
+"category": "BiopythonWarning",
+"message": "p1(L 10) does not correspond to n1(AAT)"
+},
+{
+"category": "BiopythonWarning",
+"message": "p1(Y 11) does not correspond to n1(AGC)"
+},
+{
+"category": "BiopythonWarning",
+"message": "p1(E 24) does not correspond to n1(CTC)"
+}
+]
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "HKMARRAAHFLYSSLNRGREARKRE",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "ACGAAAATGGCAAGACGGGCACCACATTTCAATAGCAGCAGTTTAAATCGAGGGCGAGAAGCGCGGAAGCGGCTC",
+"id": "n1"
+}
+],
+"max_score": 2,
+"exc": {
+"type": "RuntimeError",
+"msg": "max_score reached for n1! Please raise up the tolerance to get an alignment in anyway"
+},
+"warnings": [
+{
+"category": "BiopythonWarning",
+"message": "p1(H 0) does not correspond to n1(ACG)"
+},
+{
+"category": "BiopythonWarning",
+"message": "p1(A 7) does not correspond to n1(CCA)"
+}
+]
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "HKMARRAAHFLYSSLNRGREARKRE",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "ACGAAAATGGCAAGACGGGCACCACATTTCAATAGCAGCAGTTTAAATCGAGGGCGAGAAGCGCGGAAGCGGCTC",
+"id": "n1"
+}
+],
+"anchor_len": 5,
+"value": {
+"str": "CodonAlignment with 1 rows and 75 columns (25 codons)\nACGAAAATGGCAAGACGGGCACCACATTTCAATAGCAGCAGTTTAAATCGAGGGCGA...CTC n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "ACGAAAATGGCAAGACGGGCACCACATTTCAATAGCAGCAGTTTAAATCGAGGGCGAGAAGCGCGGAAGCGGCTC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+],
+[
+"i",
+36
+],
+[
+"i",
+39
+],
+[
+"i",
+42
+],
+[
+"i",
+45
+],
+[
+"i",
+48
+],
+[
+"i",
+51
+],
+[
+"i",
+54
+],
+[
+"i",
+57
+],
+[
+"i",
+60
+],
+[
+"i",
+63
+],
+[
+"i",
+66
+],
+[
+"i",
+69
+],
+[
+"i",
+72
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 75,
+"codons": 25
+},
+"warnings": [
+{
+"category": "BiopythonWarning",
+"message": "p1(H 0) does not correspond to n1(ACG)"
+},
+{
+"category": "BiopythonWarning",
+"message": "p1(A 7) does not correspond to n1(CCA)"
+},
+{
+"category": "BiopythonWarning",
+"message": "p1(L 10) does not correspond to n1(AAT)"
+},
+{
+"category": "BiopythonWarning",
+"message": "p1(Y 11) does not correspond to n1(AGC)"
+},
+{
+"category": "BiopythonWarning",
+"message": "p1(E 24) does not correspond to n1(CTC)"
+}
+]
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "CTPPLLIKSKLT",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "TGTACGCCCCCACTTCTTAATTAAGTCTAAGTTAACA",
+"id": "n1"
+}
+],
+"value": {
+"str": "CodonAlignment with 1 rows and 36 columns (12 codons)\nGTACGCCCCCACTTCTTAATTAAGTCTAAGTTAACA n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GTACGCCCCCACTTCTTAATTAAGTCTAAGTTAACA",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 36,
+"codons": 12
+},
+"warnings": [
+{
+"category": "BiopythonWarning",
+"message": "p1(C 0) does not correspond to n1(GTA)"
+},
+{
+"category": "BiopythonWarning",
+"message": "p1(T 1) does not correspond to n1(CGC)"
+},
+{
+"category": "BiopythonWarning",
+"message": "p1(P 3) does not correspond to n1(CAC)"
+},
+{
+"category": "BiopythonWarning",
+"message": "p1(L 4) does not correspond to n1(TTC)"
+}
+]
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "CTPPLLIKSKLT",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "TGTACGCCCCCACTTCTTAATTAAGTCTAAGTTAACA",
+"id": "n1"
+}
+],
+"anchor_len": 5,
+"value": {
+"str": "CodonAlignment with 1 rows and 39 columns (13 codons)\nTGTACGCCCCCAC--TTCTTAATTAAGTCTAAGTTAACA n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "TGTACGCCCCCAC--TTCTTAATTAAGTCTAAGTTAACA",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+13
+],
+[
+"i",
+16
+],
+[
+"i",
+19
+],
+[
+"i",
+22
+],
+[
+"i",
+25
+],
+[
+"i",
+28
+],
+[
+"i",
+31
+],
+[
+"i",
+34
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 39,
+"codons": 13
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "DINLAHICCNLN",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GACATTAATTTAGCGCATAAATATGCTGCAATCTAAAT",
+"id": "n1"
+}
+],
+"value": {
+"str": "CodonAlignment with 1 rows and 36 columns (12 codons)\nCATTAATTTAGCGCATAAATATGCTGCAATCTAAAT n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "CATTAATTTAGCGCATAAATATGCTGCAATCTAAAT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 36,
+"codons": 12
+},
+"warnings": [
+{
+"category": "BiopythonWarning",
+"message": "p1(D 0) does not correspond to n1(CAT)"
+},
+{
+"category": "BiopythonWarning",
+"message": "p1(I 1) does not correspond to n1(TAA)"
+},
+{
+"category": "BiopythonWarning",
+"message": "p1(N 2) does not correspond to n1(TTT)"
+},
+{
+"category": "BiopythonWarning",
+"message": "p1(L 3) does not correspond to n1(AGC)"
+},
+{
+"category": "BiopythonWarning",
+"message": "p1(H 5) does not correspond to n1(TAA)"
+}
+]
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "DINLAHICCNLN",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "GACATTAATTTAGCGCATAAATATGCTGCAATCTAAAT",
+"id": "n1"
+}
+],
+"anchor_len": 5,
+"value": {
+"str": "CodonAlignment with 1 rows and 39 columns (13 codons)\nGACATTAATTTAGCGCATAA-ATATGCTGCAATCTAAAT n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "GACATTAATTTAGCGCATAA-ATATGCTGCAATCTAAAT",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+20
+],
+[
+"i",
+23
+],
+[
+"i",
+26
+],
+[
+"i",
+29
+],
+[
+"i",
+32
+],
+[
+"i",
+35
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 39,
+"codons": 13
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "TSLALEQKKSRDTGASKPSVARRTA",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "ACTTCTTTAGCACTAGAACAAAAAAAGTCACGTGACAACGGGAGCGAGCAAACCATCAGTCGCCCGACGCACAGCC",
+"id": "n1"
+}
+],
+"value": {
+"str": "CodonAlignment with 1 rows and 78 columns (26 codons)\nACTTCTTTAGCACTAGAACAAAAAAAGTCACGTGACA--ACGGGAGCGAGCAAACCA...GCC n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "ACTTCTTTAGCACTAGAACAAAAAAAGTCACGTGACA--ACGGGAGCGAGCAAACCATCAGTCGCCCGACGCACAGCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+],
+[
+"i",
+37
+],
+[
+"i",
+40
+],
+[
+"i",
+43
+],
+[
+"i",
+46
+],
+[
+"i",
+49
+],
+[
+"i",
+52
+],
+[
+"i",
+55
+],
+[
+"i",
+58
+],
+[
+"i",
+61
+],
+[
+"i",
+64
+],
+[
+"i",
+67
+],
+[
+"i",
+70
+],
+[
+"i",
+73
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 78,
+"codons": 26
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "TSLALEQKKSRDTGASKPSVARRTA",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "ACTTCTTTAGCACTAGAACAAAAAAAGTCACGTGACAACGGGAGCGAGCAAACCATCAGTCGCCCGACGCACAGCC",
+"id": "n1"
+}
+],
+"anchor_len": 5,
+"value": {
+"str": "CodonAlignment with 1 rows and 78 columns (26 codons)\nACTTCTTTAGCACTAGAACAAAAAAAGTCACGTGACA--ACGGGAGCGAGCAAACCA...GCC n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "ACTTCTTTAGCACTAGAACAAAAAAAGTCACGTGACA--ACGGGAGCGAGCAAACCATCAGTCGCCCGACGCACAGCC",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+],
+[
+"i",
+37
+],
+[
+"i",
+40
+],
+[
+"i",
+43
+],
+[
+"i",
+46
+],
+[
+"i",
+49
+],
+[
+"i",
+52
+],
+[
+"i",
+55
+],
+[
+"i",
+58
+],
+[
+"i",
+61
+],
+[
+"i",
+64
+],
+[
+"i",
+67
+],
+[
+"i",
+70
+],
+[
+"i",
+73
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 78,
+"codons": 26
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "LLDKDPLTKGIRLSSILFRIDSTRP",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "CTGTTGGATAAAGATCCTCTCACAAAAGGGATTCGCAACTTAGTTCGATATTGTTTCGCATCGATTCCACGAGACCG",
+"id": "n1"
+}
+],
+"value": {
+"str": "CodonAlignment with 1 rows and 78 columns (26 codons)\nCTGTTGGATAAAGATCCTCTCACAAAAGGGATTCGCAA-CTTAGTTCGATATTGTTT...CCG n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "CTGTTGGATAAAGATCCTCTCACAAAAGGGATTCGCAA-CTTAGTTCGATATTGTTTCGCATCGATTCCACGAGACCG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+],
+[
+"i",
+38
+],
+[
+"i",
+41
+],
+[
+"i",
+44
+],
+[
+"i",
+47
+],
+[
+"i",
+50
+],
+[
+"i",
+53
+],
+[
+"i",
+56
+],
+[
+"i",
+59
+],
+[
+"i",
+62
+],
+[
+"i",
+65
+],
+[
+"i",
+68
+],
+[
+"i",
+71
+],
+[
+"i",
+74
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 78,
+"codons": 26
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "LLDKDPLTKGIRLSSILFRIDSTRP",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "CTGTTGGATAAAGATCCTCTCACAAAAGGGATTCGCAACTTAGTTCGATATTGTTTCGCATCGATTCCACGAGACCG",
+"id": "n1"
+}
+],
+"anchor_len": 5,
+"value": {
+"str": "CodonAlignment with 1 rows and 78 columns (26 codons)\nCTGTTGGATAAAGATCCTCTCACAAAAGGGATTCGCAA-CTTAGTTCGATATTGTTT...CCG n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "CTGTTGGATAAAGATCCTCTCACAAAAGGGATTCGCAA-CTTAGTTCGATATTGTTTCGCATCGATTCCACGAGACCG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+],
+[
+"i",
+6
+],
+[
+"i",
+9
+],
+[
+"i",
+12
+],
+[
+"i",
+15
+],
+[
+"i",
+18
+],
+[
+"i",
+21
+],
+[
+"i",
+24
+],
+[
+"i",
+27
+],
+[
+"i",
+30
+],
+[
+"i",
+33
+],
+[
+"i",
+38
+],
+[
+"i",
+41
+],
+[
+"i",
+44
+],
+[
+"i",
+47
+],
+[
+"i",
+50
+],
+[
+"i",
+53
+],
+[
+"i",
+56
+],
+[
+"i",
+59
+],
+[
+"i",
+62
+],
+[
+"i",
+65
+],
+[
+"i",
+68
+],
+[
+"i",
+71
+],
+[
+"i",
+74
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 78,
+"codons": 26
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "LNAIPTVRRWNP",
+"id": "p1"
+},
+{
+"data": "LNAIPTVRRWNP",
+"id": "p2"
+}
+],
+"nucl": [
+{
+"data": "CTAAATGCGATCCCTACTGTCCGTCGGTGGAATCCC",
+"id": "n1"
+}
+],
+"exc": {
+"type": "ValueError",
+"msg": "Higher Number of SeqRecords in Protein Alignment (2) than the Number of Nucleotide SeqRecords (1) are found!"
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "LNAIPTVRRWNP",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "CTAAATGCGATCCCTACTGTCCGTCGGTGGAATCCC",
+"id": "other"
+}
+],
+"nucl_map": true,
+"exc": {
+"type": "ValueError",
+"msg": "Protein Record p1 cannot find a nucleotide sequence match, please check the id"
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "LNAIPTVRRWNP",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "CTAAATGCGATCCCTACTGTCCGTCGGTGGAATCCC",
+"id": "n1"
+}
+],
+"corr_dict": {},
+"exc": {
+"type": "RuntimeError",
+"msg": "Number of items in corr_dict (0) is less than number of protein records (1)"
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "LNAIPTVRRWNP",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "CTAAATGCGATCCCTACTGTCCGTCGGTGGAATCCC",
+"id": "n1"
+}
+],
+"corr_dict": {
+"other": "n1"
+},
+"exc": {
+"type": "SystemExit",
+"msg": "1"
+},
+"warnings": [],
+"stdout": "Protein record (p1) is not in corr_dict!\n"
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "LNAIPTVRRWNP",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "CTAAATGCGATCCCTACTGTCCGTCGGTGGAATCCC",
+"id": "n1"
+},
+{
+"data": "CTAAATGCGATCCCTACTGTCCGTCGGTGGAATCCC",
+"id": "n1"
+}
+],
+"corr_dict": {
+"p1": "n1",
+"x": "n1"
+},
+"exc": {
+"type": "ValueError",
+"msg": "Duplicate key 'n1'"
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "LNAIPTVRRWNP",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "CTAAATGCGATCCCTACTGTCCGTCGGTGGAATCCC",
+"id": "n1"
+}
+],
+"corr_bad": "n1",
+"exc": {
+"type": "TypeError",
+"msg": "corr_dict should be a dict that corresponds protein id to nucleotide id!"
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "LNAIPTVRRWNP",
+"id": "p1"
+}
+],
+"nucl_bad": 7,
+"nucl": [],
+"exc": {
+"type": "TypeError",
+"msg": "'int' object is not iterable"
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "MM",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "ATGATG",
+"id": "n1"
+}
+],
+"value": {
+"str": "CodonAlignment with 1 rows and 6 columns (2 codons)\nATGATG n1",
+"rows": [
+{
+"id": "n1",
+"seq": {
+"str": "ATGATG",
+"rf": [
+[
+"i",
+0
+],
+[
+"i",
+3
+]
+],
+"gap": "-"
+}
+}
+],
+"len": 6,
+"codons": 2
+},
+"warnings": []
+},
+{
+"kind": "build",
+"pro": [
+{
+"data": "LNAIPTVRRWNP",
+"id": "p1"
+}
+],
+"nucl": [
+{
+"data": "CCCGAGGTATTTTCTAACGCGGAGAGGCCCATGAAC",
+"id": "n1"
+}
+],
+"max_score": 1,
+"exc": {
+"type": "RuntimeError",
+"msg": "max_score reached for n1! Please raise up the tolerance to get an alignment in anyway"
+},
+"warnings": [
+{
+"category": "BiopythonWarning",
+"message": "p1(L 0) does not correspond to n1(CCC)"
+}
+]
+},
+{
+"kind": "mk",
+"alns": [
+[
+{
+"data": "GCACAGAGCTCTAGACTTTCTTTCCTATTG",
+"id": "s0_0"
+},
+{
+"data": "GCACAGAGCTCTAGACTTTCGTTCCTCTTG",
+"id": "s0_1"
+}
+],
+[
+{
+"data": "GCACAGAGCTCTAGACTTTCTTTGCTAGTG",
+"id": "s1_0"
+},
+{
+"data": "GTACAGAGCTCTAGACTTTCATTGCTAGTG",
+"id": "s1_1"
+}
+]
+],
+"exc": {
+"type": "ValueError",
+"msg": "expected a positive input, got 0.0"
+},
+"warnings": []
+},
+{
+"kind": "mk",
+"alns": [
+[
+{
+"data": "GCACAGAGCTCTAGACTTTCTTTCCTATTG",
+"id": "s0_0"
+},
+{
+"data": "GCACAGAGCTCTAGACTTTCGTTCCTCTTG",
+"id": "s0_1"
+}
+],
+[
+{
+"data": "GCACAGAGCTCTAGACTTTCTTTGCTAGTG",
+"id": "s1_0"
+},
+{
+"data": "GTACAGAGCTCTAGACTTTCATTGCTAGTG",
+"id": "s1_1"
+}
+]
+],
+"table": 2,
+"exc": {
+"type": "ValueError",
+"msg": "expected a positive input, got 0.0"
+},
+"warnings": []
+},
+{
+"kind": "mk",
+"alns": [
+[
+{
+"data": "GACCGGAAGGGTTGGATCCTTCTGAGAGCG",
+"id": "s0_0"
+},
+{
+"data": "GACCGGAAGGGTTGGATCCTTCTGAGAGCG",
+"id": "s0_1"
+},
+{
+"data": "GACCGTAAGGGTTGGATCCTTCTGAGAGCC",
+"id": "s0_2"
+}
+],
+[
+{
+"data": "GACGGCAAGGGTTGGATCCTTCCGAGAGCG",
+"id": "s1_0"
+},
+{
+"data": "GACGGCAAGGGTTGGATCCTTTCGAGAGCG",
+"id": "s1_1"
+},
+{
+"data": "GACGGCAAGGGTTGGATCCTTCCGAGAGCG",
+"id": "s1_2"
+}
+]
+],
+"exc": {
+"type": "ZeroDivisionError",
+"msg": "division by zero"
+},
+"warnings": []
+},
+{
+"kind": "mk",
+"alns": [
+[
+{
+"data": "GACCGGAAGGGTTGGATCCTTCTGAGAGCG",
+"id": "s0_0"
+},
+{
+"data": "GACCGGAAGGGTTGGATCCTTCTGAGAGCG",
+"id": "s0_1"
+},
+{
+"data": "GACCGTAAGGGTTGGATCCTTCTGAGAGCC",
+"id": "s0_2"
+}
+],
+[
+{
+"data": "GACGGCAAGGGTTGGATCCTTCCGAGAGCG",
+"id": "s1_0"
+},
+{
+"data": "GACGGCAAGGGTTGGATCCTTTCGAGAGCG",
+"id": "s1_1"
+},
+{
+"data": "GACGGCAAGGGTTGGATCCTTCCGAGAGCG",
+"id": "s1_2"
+}
+]
+],
+"table": 2,
+"exc": {
+"type": "ZeroDivisionError",
+"msg": "division by zero"
+},
+"warnings": []
+},
+{
+"kind": "mk",
+"alns": [
+[
+{
+"data": "ACAACCGTCATAAGAACGTGCTGCGAGCTG",
+"id": "s0_0"
+},
+{
+"data": "ACAACCGTGATAAGAACGTGCTGCGAGCTG",
+"id": "s0_1"
+},
+{
+"data": "ACAACCGTCATAAGAACGTGCTGCGAGCTG",
+"id": "s0_2"
+}
+],
+[
+{
+"data": "AAAACCGTCATAAATACCTGCAGCGAGCTG",
+"id": "s1_0"
+},
+{
+"data": "AAAACCGTGATAAATACCTGCAGCGAGCTG",
+"id": "s1_1"
+},
+{
+"data": "AAAACCGTCATAAATACCTGCAACGAGCTG",
+"id": "s1_2"
+}
+]
+],
+"value": 1.0,
+"warnings": []
+},
+{
+"kind": "mk",
+"alns": [
+[
+{
+"data": "ACAACCGTCATAAGAACGTGCTGCGAGCTG",
+"id": "s0_0"
+},
+{
+"data": "ACAACCGTGATAAGAACGTGCTGCGAGCTG",
+"id": "s0_1"
+},
+{
+"data": "ACAACCGTCATAAGAACGTGCTGCGAGCTG",
+"id": "s0_2"
+}
+],
+[
+{
+"data": "AAAACCGTCATAAATACCTGCAGCGAGCTG",
+"id": "s1_0"
+},
+{
+"data": "AAAACCGTGATAAATACCTGCAGCGAGCTG",
+"id": "s1_1"
+},
+{
+"data": "AAAACCGTCATAAATACCTGCAACGAGCTG",
+"id": "s1_2"
+}
+]
+],
+"table": 2,
+"value": 1.0,
+"warnings": []
+},
+{
+"kind": "mk",
+"alns": [
+[
+{
+"data": "GCGAATTTCGTGATGCGACTGGATAGCTAC",
+"id": "s0_0"
+},
+{
+"data": "GCGAATTTGGTGATCCGACTGGATAGCTAC",
+"id": "s0_1"
+}
+],
+[
+{
+"data": "GCGAATTTGGTGATGCGACTGGATAGCTAC",
+"id": "s1_0"
+},
+{
+"data": "GCGAATTTGGTGATGCGACTGGATAACTAC",
+"id": "s1_1"
+}
+],
+[
+{
+"data": "GCGAGTGTGGTGATGCGACTGGATAGCTAC",
+"id": "s2_0"
+},
+{
+"data": "GCGAGTTTGGTGATGCGACTGGAGAGCTAC",
+"id": "s2_1"
+}
+]
+],
+"exc": {
+"type": "ZeroDivisionError",
+"msg": "division by zero"
+},
+"warnings": []
+},
+{
+"kind": "mk",
+"alns": [
+[
+{
+"data": "GCGAATTTCGTGATGCGACTGGATAGCTAC",
+"id": "s0_0"
+},
+{
+"data": "GCGAATTTGGTGATCCGACTGGATAGCTAC",
+"id": "s0_1"
+}
+],
+[
+{
+"data": "GCGAATTTGGTGATGCGACTGGATAGCTAC",
+"id": "s1_0"
+},
+{
+"data": "GCGAATTTGGTGATGCGACTGGATAACTAC",
+"id": "s1_1"
+}
+],
+[
+{
+"data": "GCGAGTGTGGTGATGCGACTGGATAGCTAC",
+"id": "s2_0"
+},
+{
+"data": "GCGAGTTTGGTGATGCGACTGGAGAGCTAC",
+"id": "s2_1"
+}
+]
+],
+"table": 2,
+"exc": {
+"type": "ZeroDivisionError",
+"msg": "division by zero"
+},
+"warnings": []
+},
+{
+"kind": "mk",
+"alns": [
+[
+{
+"data": "TTACCTCCCTATAGTAGCCATGTGTTAACA",
+"id": "s0_0"
+},
+{
+"data": "TTACCTCCCTATAGTAGCCATGTATTAACA",
+"id": "s0_1"
+}
+],
+[
+{
+"data": "TTACCGCCCTATTTTAGCCATGTTTTAATA",
+"id": "s1_0"
+},
+{
+"data": "TTACCGCCCTATTTTAGCCATGTTTTAATA",
+"id": "s1_1"
+}
+],
+[
+{
+"data": "TTACGTCACCATTTTAGCCAGGTTTTAACA",
+"id": "s2_0"
+},
+{
+"data": "TTACGTCACCATTTTAGCCAGGTTTTAACA",
+"id": "s2_1"
+}
+]
+],
+"exc": {
+"type": "ValueError",
+"msg": "expected a positive input, got 0.0"
+},
+"warnings": []
+},
+{
+"kind": "mk",
+"alns": [
+[
+{
+"data": "TTACCTCCCTATAGTAGCCATGTGTTAACA",
+"id": "s0_0"
+},
+{
+"data": "TTACCTCCCTATAGTAGCCATGTATTAACA",
+"id": "s0_1"
+}
+],
+[
+{
+"data": "TTACCGCCCTATTTTAGCCATGTTTTAATA",
+"id": "s1_0"
+},
+{
+"data": "TTACCGCCCTATTTTAGCCATGTTTTAATA",
+"id": "s1_1"
+}
+],
+[
+{
+"data": "TTACGTCACCATTTTAGCCAGGTTTTAACA",
+"id": "s2_0"
+},
+{
+"data": "TTACGTCACCATTTTAGCCAGGTTTTAACA",
+"id": "s2_1"
+}
+]
+],
+"table": 2,
+"exc": {
+"type": "ValueError",
+"msg": "expected a positive input, got 0.0"
+},
+"warnings": []
+},
+{
+"kind": "mk",
+"alns": [
+[
+{
+"data": "GGCGCCGTCGCCCACGATGGGCTCGAACCC",
+"id": "s0_0"
+},
+{
+"data": "AGCGCCGTCGCCCACGATGGGCTCGAACCC",
+"id": "s0_1"
+},
+{
+"data": "AGCGCCGTCGCCCACGATGGGCTCGAACCC",
+"id": "s0_2"
+}
+],
+[
+{
+"data": "AGGGCCGTCACCCACGATGGGCTCGAACCC",
+"id": "s1_0"
+},
+{
+"data": "AGGGCCGTCACCCACGATGGGCTCGAACCC",
+"id": "s1_1"
+},
+{
+"data": "AGCGCCGTCACCCACGATAGGCTCGAACCC",
+"id": "s1_2"
+}
+],
+[
+{
+"data": "AGCGCCGTCGCCCACGATGGGCTCGAACCC",
+"id": "s2_0"
+},
+{
+"data": "AGCGCCGTCGCCCACGATGGGCTCGAACCC",
+"id": "s2_1"
+},
+{
+"data": "AGCGCCGTCGCCCACGATGGGCTCGAACCC",
+"id": "s2_2"
+}
+]
+],
+"exc": {
+"type": "ZeroDivisionError",
+"msg": "division by zero"
+},
+"warnings": []
+},
+{
+"kind": "mk",
+"alns": [
+[
+{
+"data": "GGCGCCGTCGCCCACGATGGGCTCGAACCC",
+"id": "s0_0"
+},
+{
+"data": "AGCGCCGTCGCCCACGATGGGCTCGAACCC",
+"id": "s0_1"
+},
+{
+"data": "AGCGCCGTCGCCCACGATGGGCTCGAACCC",
+"id": "s0_2"
+}
+],
+[
+{
+"data": "AGGGCCGTCACCCACGATGGGCTCGAACCC",
+"id": "s1_0"
+},
+{
+"data": "AGGGCCGTCACCCACGATGGGCTCGAACCC",
+"id": "s1_1"
+},
+{
+"data": "AGCGCCGTCACCCACGATAGGCTCGAACCC",
+"id": "s1_2"
+}
+],
+[
+{
+"data": "AGCGCCGTCGCCCACGATGGGCTCGAACCC",
+"id": "s2_0"
+},
+{
+"data": "AGCGCCGTCGCCCACGATGGGCTCGAACCC",
+"id": "s2_1"
+},
+{
+"data": "AGCGCCGTCGCCCACGATGGGCTCGAACCC",
+"id": "s2_2"
+}
+]
+],
+"table": 2,
+"exc": {
+"type": "ZeroDivisionError",
+"msg": "division by zero"
+},
+"warnings": []
+},
+{
+"kind": "mk",
+"alns": [
+[
+{
+"data": "ATGAAA",
+"id": "a"
+}
+],
+[
+{
+"data": "ATGAAG",
+"id": "b"
+}
+]
+],
+"exc": {
+"type": "ZeroDivisionError",
+"msg": "division by zero"
+},
+"warnings": []
+},
+{
+"kind": "mk",
+"alns": [
+[
+{
+"data": "ATGAAA",
+"id": "a"
+}
+],
+[
+{
+"data": "ATGAAA",
+"id": "b"
+}
+]
+],
+"exc": {
+"type": "ZeroDivisionError",
+"msg": "division by zero"
+},
+"warnings": []
+},
+{
+"kind": "mk",
+"alns": [
+[
+{
+"data": "ATGAAA",
+"id": "a"
+}
+],
+[
+{
+"data": "ATGAAACCC",
+"id": "b"
+}
+]
+],
+"exc": {
+"type": "RuntimeError",
+"msg": "CodonAlignment object for mktest should be of equal length."
+},
+"warnings": []
+},
+{
+"kind": "mk",
+"alns": [
+[
+{
+"data": "ATG---",
+"id": "a"
+}
+],
+[
+{
+"data": "ATGAAA",
+"id": "b"
+}
+]
+],
+"exc": {
+"type": "KeyError",
+"msg": "---"
+},
+"warnings": []
+},
+{
+"kind": "regex",
+"op": "aa_regex",
+"value": {
+"*": [
+"TU",
+"AG",
+"AG"
+],
+"A": [
+"G",
+"C",
+"ACGTU"
+],
+"C": [
+"TU",
+"G",
+"CTU"
+],
+"D": [
+"G",
+"A",
+"CTU"
+],
+"E": [
+"G",
+"A",
+"AG"
+],
+"F": [
+"TU",
+"TU",
+"CTU"
+],
+"G": [
+"G",
+"G",
+"ACGTU"
+],
+"H": [
+"C",
+"A",
+"CTU"
+],
+"I": [
+"A",
+"TU",
+"ACTU"
+],
+"K": [
+"A",
+"A",
+"AG"
+],
+"L": [
+"CTU",
+"TU",
+"ACGTU"
+],
+"M": [
+"A",
+"TU",
+"G"
+],
+"N": [
+"A",
+"A",
+"CTU"
+],
+"P": [
+"C",
+"C",
+"ACGTU"
+],
+"Q": [
+"C",
+"A",
+"AG"
+],
+"R": [
+"AC",
+"G",
+"ACGTU"
+],
+"S": [
+"ATU",
+"CG",
+"ACGTU"
+],
+"T": [
+"A",
+"C",
+"ACGTU"
+],
+"V": [
+"G",
+"TU",
+"ACGTU"
+],
+"W": [
+"TU",
+"G",
+"G"
+],
+"X": [
+".",
+".",
+"."
+],
+"Y": [
+"TU",
+"A",
+"CTU"
+]
+},
+"warnings": []
+},
+{
+"kind": "regex",
+"op": "aa_regex",
+"table": 2,
+"value": {
+"*": [
+"ATU",
+"AG",
+"AG"
+],
+"A": [
+"G",
+"C",
+"ACGTU"
+],
+"C": [
+"TU",
+"G",
+"CTU"
+],
+"D": [
+"G",
+"A",
+"CTU"
+],
+"E": [
+"G",
+"A",
+"AG"
+],
+"F": [
+"TU",
+"TU",
+"CTU"
+],
+"G": [
+"G",
+"G",
+"ACGTU"
+],
+"H": [
+"C",
+"A",
+"CTU"
+],
+"I": [
+"A",
+"TU",
+"CTU"
+],
+"K": [
+"A",
+"A",
+"AG"
+],
+"L": [
+"CTU",
+"TU",
+"ACGTU"
+],
+"M": [
+"A",
+"TU",
+"AG"
+],
+"N": [
+"A",
+"A",
+"CTU"
+],
+"P": [
+"C",
+"C",
+"ACGTU"
+],
+"Q": [
+"C",
+"A",
+"AG"
+],
+"R": [
+"C",
+"G",
+"ACGTU"
+],
+"S": [
+"ATU",
+"CG",
+"ACGTU"
+],
+"T": [
+"A",
+"C",
+"ACGTU"
+],
+"V": [
+"G",
+"TU",
+"ACGTU"
+],
+"W": [
+"TU",
+"G",
+"AG"
+],
+"X": [
+".",
+".",
+"."
+],
+"Y": [
+"TU",
+"A",
+"CTU"
+]
+},
+"warnings": []
+},
+{
+"kind": "regex",
+"op": "aa_regex",
+"table": 11,
+"value": {
+"*": [
+"TU",
+"AG",
+"AG"
+],
+"A": [
+"G",
+"C",
+"ACGTU"
+],
+"C": [
+"TU",
+"G",
+"CTU"
+],
+"D": [
+"G",
+"A",
+"CTU"
+],
+"E": [
+"G",
+"A",
+"AG"
+],
+"F": [
+"TU",
+"TU",
+"CTU"
+],
+"G": [
+"G",
+"G",
+"ACGTU"
+],
+"H": [
+"C",
+"A",
+"CTU"
+],
+"I": [
+"A",
+"TU",
+"ACTU"
+],
+"K": [
+"A",
+"A",
+"AG"
+],
+"L": [
+"CTU",
+"TU",
+"ACGTU"
+],
+"M": [
+"A",
+"TU",
+"G"
+],
+"N": [
+"A",
+"A",
+"CTU"
+],
+"P": [
+"C",
+"C",
+"ACGTU"
+],
+"Q": [
+"C",
+"A",
+"AG"
+],
+"R": [
+"AC",
+"G",
+"ACGTU"
+],
+"S": [
+"ATU",
+"CG",
+"ACGTU"
+],
+"T": [
+"A",
+"C",
+"ACGTU"
+],
+"V": [
+"G",
+"TU",
+"ACGTU"
+],
+"W": [
+"TU",
+"G",
+"G"
+],
+"X": [
+".",
+".",
+"."
+],
+"Y": [
+"TU",
+"A",
+"CTU"
+]
+},
+"warnings": []
+},
+{
+"kind": "regex",
+"op": "aa_regex",
+"stop": "#",
+"unknown": "?",
+"value": {
+"#": [
+"TU",
+"AG",
+"AG"
+],
+"?": [
+".",
+".",
+"."
+],
+"A": [
+"G",
+"C",
+"ACGTU"
+],
+"C": [
+"TU",
+"G",
+"CTU"
+],
+"D": [
+"G",
+"A",
+"CTU"
+],
+"E": [
+"G",
+"A",
+"AG"
+],
+"F": [
+"TU",
+"TU",
+"CTU"
+],
+"G": [
+"G",
+"G",
+"ACGTU"
+],
+"H": [
+"C",
+"A",
+"CTU"
+],
+"I": [
+"A",
+"TU",
+"ACTU"
+],
+"K": [
+"A",
+"A",
+"AG"
+],
+"L": [
+"CTU",
+"TU",
+"ACGTU"
+],
+"M": [
+"A",
+"TU",
+"G"
+],
+"N": [
+"A",
+"A",
+"CTU"
+],
+"P": [
+"C",
+"C",
+"ACGTU"
+],
+"Q": [
+"C",
+"A",
+"AG"
+],
+"R": [
+"AC",
+"G",
+"ACGTU"
+],
+"S": [
+"ATU",
+"CG",
+"ACGTU"
+],
+"T": [
+"A",
+"C",
+"ACGTU"
+],
+"V": [
+"G",
+"TU",
+"ACGTU"
+],
+"W": [
+"TU",
+"G",
+"G"
+],
+"Y": [
+"TU",
+"A",
+"CTU"
+]
+},
+"warnings": []
+},
+{
+"kind": "regex",
+"op": "codons2re",
+"codons": [
+"GCT",
+"GCC",
+"GCA",
+"GCG"
+],
+"value": [
+"G",
+"C",
+"ACGT"
+],
+"warnings": []
+},
+{
+"kind": "regex",
+"op": "codons2re",
+"codons": [
+"TAA",
+"TAG",
+"TGA"
+],
+"value": [
+"T",
+"AG",
+"AG"
+],
+"warnings": []
+},
+{
+"kind": "regex",
+"op": "codons2re",
+"codons": [
+"ATG"
+],
+"value": [
+"A",
+"T",
+"G"
+],
+"warnings": []
+},
+{
+"kind": "regex",
+"op": "codons2re",
+"codons": [],
+"value": [],
+"warnings": []
+}
+]

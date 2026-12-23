@@ -9,7 +9,7 @@ listed: the inherited `Bio.Seq` API is already measured under `docs/parity/Bio.S
 """
 import inspect, json
 import pydna
-from pydna import alphabet, assembly2, common_sub_strings, dseq, dseqrecord, opencloning_models, primer, seq as pydna_seq, seqrecord, utils
+from pydna import alphabet, assembly2, common_sub_strings, cre_lox, crispr, dseq, dseqrecord, gateway, opencloning_models, primer, recombinase, seq as pydna_seq, seqrecord, sequence_regex, utils
 
 #: Dunder members a port has to provide even though their names are private.
 DUNDERS = ("__init__", "__len__", "__getitem__", "__setitem__", "__iter__", "__next__", "__str__",
@@ -98,6 +98,34 @@ inv = {
         "classes": {"Assembly": members(assembly2.Assembly),
                     "PCRAssembly": members(assembly2.PCRAssembly),
                     "SingleFragmentAssembly": members(assembly2.SingleFragmentAssembly)},
+    },
+    # A site as a pattern, which every site search starts from.
+    "pydna.sequence_regex": {
+        "functions": funcs(sequence_regex),
+    },
+    # A recombinase: two recognition sites that share a core, and what can be done with them. The site
+    # tables of the modules below are listed as items of their own, since a port has to copy them exactly
+    # and nothing else would notice a base out of place.
+    "pydna.recombinase": {
+        "functions": funcs(recombinase),
+        "classes": {"Recombinase": members(recombinase.Recombinase),
+                    "RecombinaseCollection": members(recombinase.RecombinaseCollection)},
+    },
+    # Cre and its lox sites.
+    "pydna.cre_lox": {
+        "functions": funcs(cre_lox),
+        "tables": ["LOXP_SEQUENCE", "loxP_sequences", "loxP_consensus", "loxP_regex", "loxP_dict",
+                   "ambiguous_base_dict"],
+    },
+    # Gateway: the att sites, in both readings of attP.
+    "pydna.gateway": {
+        "functions": funcs(gateway),
+        "tables": ["recombinase_dict"],
+    },
+    # Cas9, modelled as a restriction enzyme so that anything which can cut can cut with it.
+    "pydna.crispr": {
+        "functions": funcs(crispr),
+        "classes": {"cas9": members(crispr.cas9)},
     },
     # Writing a cloning plan down, and running it again. Only the classes a plan made of the assembly
     # steps needs are listed: the many source types that stand for a sequence fetched from a repository

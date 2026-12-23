@@ -1,0 +1,51 @@
+{
+  "bugs": {
+    "url": "https://github.com/matthewlovestocode/biolibs/issues"
+  },
+  "dependencies": {
+    "@biolibs/core": "^1.1.0",
+    "@biolibs/pdb": "^1.0.0",
+    "@biolibs/seq": "^1.0.0",
+    "@biolibs/seqio": "^1.3.0",
+    "@biolibs/seqrecord": "^1.1.0"
+  },
+  "description": "The SCOP hierarchy as Bio.SCOP builds it: the CLA, DES, HIE and DOM parsable files, domain definitions, ASTRAL RAF sequence maps and the ASTRAL sequence database",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "homepage": "https://github.com/matthewlovestocode/biolibs/tree/main/packages/scop#readme",
+  "keywords": [
+    "bioinformatics",
+    "biology",
+    "typescript",
+    "biopython",
+    "scop",
+    "astral",
+    "protein-structure",
+    "classification"
+  ],
+  "license": "MIT",
+  "main": "dist/index.js",
+  "name": "@biolibs/scop",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matthewlovestocode/biolibs.git",
+    "directory": "packages/scop"
+  },
+  "type": "module",
+  "types": "dist/index.d.ts",
+  "version": "0.1.0"
+}

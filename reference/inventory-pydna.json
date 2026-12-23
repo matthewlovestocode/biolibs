@@ -265,7 +265,7 @@
     "reverse_complement": "(self, *args, **kwargs)",
     "seguid": "(self)",
     "sorted_features": "(self)",
-    "stamp": "(self, now=<function SeqRecord.datefunction at 0x10c7ee6c0>, tool='pydna', separator=' ', comment='')",
+    "stamp": "(self, now=<function SeqRecord.datefunction at 0x10a449a60>, tool='pydna', separator=' ', comment='')",
     "startcodon": "(self, organism='sce')",
     "stopcodon": "(self, organism='sce')",
     "translate": "(self)"
@@ -422,7 +422,7 @@
   },
   "classes": {
    "Assembly": {
-    "__init__": "(self, frags: list[pydna.dseqrecord.Dseqrecord], limit: int = 25, algorithm: Callable[[ForwardRef('Dseqrecord'), ForwardRef('Dseqrecord'), int], list[Tuple[int, int, int]]] = <function common_sub_strings at 0x10d371dd0>, use_fragment_order: bool = True, use_all_fragments: bool = False)",
+    "__init__": "(self, frags: list[pydna.dseqrecord.Dseqrecord], limit: int = 25, algorithm: Callable[[ForwardRef('Dseqrecord'), ForwardRef('Dseqrecord'), int], list[Tuple[int, int, int]]] = <function common_sub_strings at 0x10afdd170>, use_fragment_order: bool = True, use_all_fragments: bool = False)",
     "__repr__": "(self)",
     "add_edges_from_match": "(self, match: Tuple[int, int, int], u: int, v: int, first: pydna.dseqrecord.Dseqrecord, secnd: pydna.dseqrecord.Dseqrecord)",
     "assemble_circular": "(self, only_adjacent_edges: bool = False, max_assemblies: int = 50) -> list[pydna.dseqrecord.Dseqrecord]",
@@ -449,12 +449,82 @@
     "get_linear_assemblies": "(self, only_adjacent_edges: bool = False, max_assemblies: int = 50) -> list[list[typing.Tuple[int, int, ForwardRef('Location | None'), ForwardRef('Location | None')]]]"
    },
    "SingleFragmentAssembly": {
-    "__init__": "(self, frags: list[pydna.dseqrecord.Dseqrecord], limit=25, algorithm=<function common_sub_strings at 0x10d371dd0>)",
+    "__init__": "(self, frags: list[pydna.dseqrecord.Dseqrecord], limit=25, algorithm=<function common_sub_strings at 0x10afdd170>)",
     "assemble_inversion": "(self, max_assemblies: int = 50) -> list[pydna.dseqrecord.Dseqrecord]",
     "get_circular_assemblies": "(self, only_adjacent_edges: bool = False, max_assemblies: int = 50) -> list[list[typing.Tuple[int, int, ForwardRef('Location | None'), ForwardRef('Location | None')]]]",
     "get_insertion_assemblies": "(self, only_adjacent_edges: bool = False, max_assemblies: int = 50) -> list[list[typing.Tuple[int, int, ForwardRef('Location | None'), ForwardRef('Location | None')]]]",
     "get_inversion_assemblies": "(self, max_assemblies: int = 50) -> list[list[typing.Tuple[int, int, ForwardRef('Location | None'), ForwardRef('Location | None')]]]",
     "get_linear_assemblies": "(self)"
+   }
+  }
+ },
+ "pydna.sequence_regex": {
+  "functions": {
+   "compute_regex_site": "(site: str) -> str",
+   "dseqrecord_finditer": "(pattern: str, seq: pydna.dseqrecord.Dseqrecord) -> list[re.Match]"
+  }
+ },
+ "pydna.recombinase": {
+  "functions": {},
+  "classes": {
+   "Recombinase": {
+    "__init__": "(self, site1: str, site2: str, site1_name: str = 'site1', site2_name: str = 'site2', name: str = '')",
+    "__repr__": "(self) -> str",
+    "annotate": "(self, seq: pydna.dseqrecord.Dseqrecord) -> pydna.dseqrecord.Dseqrecord",
+    "find": "(self, seq: pydna.dseqrecord.Dseqrecord) -> dict[str, list[Bio.SeqFeature.SimpleLocation]]",
+    "get_reverse_recombinase": "(self, site12_name: str = 'site12', site21_name: str = 'site21') -> 'Recombinase'",
+    "overlap": "(self, seqx: pydna.dseqrecord.Dseqrecord, seqy: pydna.dseqrecord.Dseqrecord, limit: None = None) -> list[typing.Tuple[int, int, int]]",
+    "to_opencloning_model": "(self) -> list[opencloning_linkml.datamodel._models.Recombinase]"
+   },
+   "RecombinaseCollection": {
+    "__init__": "(self, recombinases: list[pydna.recombinase.Recombinase])",
+    "annotate": "(self, seq: pydna.dseqrecord.Dseqrecord) -> pydna.dseqrecord.Dseqrecord",
+    "find": "(self, seq: pydna.dseqrecord.Dseqrecord) -> dict[str, list[Bio.SeqFeature.SimpleLocation]]",
+    "overlap": "(self, seqx: pydna.dseqrecord.Dseqrecord, seqy: pydna.dseqrecord.Dseqrecord, limit: None = None) -> list[typing.Tuple[int, int, int]]",
+    "to_opencloning_model": "(self) -> list[opencloning_linkml.datamodel._models.Recombinase]"
+   }
+  }
+ },
+ "pydna.cre_lox": {
+  "functions": {
+   "annotate_loxP_sites": "(seq: pydna.dseqrecord.Dseqrecord) -> pydna.dseqrecord.Dseqrecord",
+   "cre_loxP_overlap": "(x: pydna.dseqrecord.Dseqrecord, y: pydna.dseqrecord.Dseqrecord, _l: None = None) -> list[tuple[int, int, int]]",
+   "find_loxP_sites": "(seq: pydna.dseqrecord.Dseqrecord) -> dict[str, list[Bio.SeqFeature.Location]]",
+   "get_regex_dict": "(original_dict: dict[str, str]) -> dict[str, str]"
+  },
+  "tables": [
+   "LOXP_SEQUENCE",
+   "loxP_sequences",
+   "loxP_consensus",
+   "loxP_regex",
+   "loxP_dict",
+   "ambiguous_base_dict"
+  ]
+ },
+ "pydna.gateway": {
+  "functions": {
+   "annotate_gateway_sites": "(seq: pydna.dseqrecord.Dseqrecord, greedy: bool) -> pydna.dseqrecord.Dseqrecord",
+   "create_recombinase_dict": "() -> dict[str, dict[str, pydna.recombinase.RecombinaseCollection]]",
+   "find_gateway_sites": "(seq: pydna.dseqrecord.Dseqrecord, greedy: bool) -> dict[str, list[Bio.SeqFeature.SimpleLocation]]",
+   "gateway_overlap": "(seqx: pydna.dseqrecord.Dseqrecord, seqy: pydna.dseqrecord.Dseqrecord, reaction: str, greedy: bool) -> list[tuple[int, int, int]]"
+  },
+  "tables": [
+   "recombinase_dict"
+  ]
+ },
+ "pydna.crispr": {
+  "functions": {
+   "protospacer": "(guide_construct: ~DseqrecordType, cas: Type[pydna.crispr._cas] = <class 'pydna.crispr.cas9'>) -> List[str]"
+  },
+  "classes": {
+   "cas9": {
+    "fst3": "property",
+    "fst5": "property",
+    "ovhg": "property",
+    "pam": "property",
+    "scaffold": "property",
+    "size": "property",
+    "search": "(self, dna, linear: bool = True) -> List[int]"
    }
   }
  },

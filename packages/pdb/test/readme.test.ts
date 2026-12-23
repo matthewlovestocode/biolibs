@@ -10,9 +10,9 @@
  */
 import { readFileSync } from "node:fs";
 import {
-  Atom, MMCIF2Dict, MMCIFIO, MMCIFParser, NeighborSearch, PDBIO, PDBParser, PPBuilder, CaPPBuilder,
-  Select, ShrakeRupley, Superimposer, Vector, calcAngle, calcDihedral, parsePdbHeader, rotaxis2m,
-  unfoldEntities,
+  Atom, ExposureCN, HSExposureCA, HSExposureCB, MMCIF2Dict, MMCIFIO, MMCIFParser, NeighborSearch, PDBIO,
+  PDBParser, PPBuilder, CaPPBuilder, QCPSuperimposer, Select, ShrakeRupley, StructureAlignment,
+  Superimposer, Vector, calcAngle, calcDihedral, extract, parsePdbHeader, rotaxis2m, unfoldEntities,
 } from "@biolibs/pdb";
 import type { Structure } from "@biolibs/pdb";
 import { describe, expect, it } from "vitest";
@@ -165,6 +165,53 @@ describe("README: Superimposer", () => {
     expect(sup.rms).toBe(2.9373740229761033e-16);
     expect(sup.rotran !== null).toBe(true);
     expect(() => sup.apply(moving)).not.toThrow();
+  });
+});
+
+describe("README: how buried a residue is", () => {
+  it("measures every residue, and writes the answer on it", () => {
+    const model = parsed().get(0) as any;
+    const hse = new HSExposureCB(model, 12, 0);
+
+    expect(hse.length).toBe(3);
+    expect(hse.get(["A", [" ", 2, " "]])).toEqual([0, 2, 0]);
+    expect([...hse][0]![1]).toEqual([0, 2, 0]);
+    expect(model.get("A").get(2).xtra["EXP_HSE_B_D"]).toBe(2);
+  });
+
+  it("approximates the direction from three C-alpha positions", () => {
+    const approx = new HSExposureCA(parsed().get(0) as any);
+    expect(approx.length).toBe(1);
+    expect(approx.get(["A", [" ", 2, " "]])[2]).toBe(0.9239844373892768);
+  });
+
+  it("counts the whole sphere too", () => {
+    const cn = new ExposureCN(parsed().get(0) as any);
+    expect(cn.length).toBe(3);
+    expect(cn.get(["A", [" ", 2, " "]])).toBe(2);
+  });
+});
+
+describe("README: comparing two structures", () => {
+  it("maps the residues of one structure onto the other", () => {
+    const sa = new StructureAlignment(null, parsed("a").get(0) as any, parsed("b").get(0) as any);
+    const [map12] = sa.getMaps();
+    expect(map12.size).toBe(3);
+    expect(sa.duos.length).toBe(3);
+    expect([...sa.getIterator()][0]!.map((r) => r?.getId())).toEqual([[" ", 1, " "], [" ", 1, " "]]);
+  });
+
+  it("superimposes by the quaternion polynomial", () => {
+    const sup = new QCPSuperimposer();
+    sup.setAtoms([...parsed("a").getAtoms()], [...parsed("b").getAtoms()]);
+    // Two copies of one structure, so this is the float noise floor and not a distance.
+    expect(sup.rms!).toBeLessThan(1e-5);
+    expect(sup.getRotran().length).toBe(2);
+  });
+
+  it("writes one stretch of one chain", () => {
+    const text = extract(parsed(), "A", 1, 2);
+    expect(text.split("\n").filter((l) => l.startsWith("ATOM")).length).toBe(9);
   });
 });
 

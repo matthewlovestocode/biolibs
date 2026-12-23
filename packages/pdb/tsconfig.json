@@ -1,6 +1,27 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "rootDir": "src", "outDir": "dist" },
-  "include": ["src"],
-  "references": [ { "path": "../core" }, { "path": "../seq" }, { "path": "../svdsuperimposer" } ]
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": [
+    "src"
+  ],
+  "references": [
+    {
+      "path": "../align"
+    },
+    {
+      "path": "../core"
+    },
+    {
+      "path": "../seq"
+    },
+    {
+      "path": "../seqrecord"
+    },
+    {
+      "path": "../svdsuperimposer"
+    }
+  ]
 }

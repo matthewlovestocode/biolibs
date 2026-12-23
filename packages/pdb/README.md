@@ -28,11 +28,13 @@ message, the warnings, and the state of the structure afterwards. The tests repl
 | `Bio.PDB.Structure` | **35 / 35** | | `Bio.PDB.PDBIO` | **11 / 11** |
 | `Bio.PDB.Chain` | **34 / 34** | | `Bio.PDB.kdtrees` | **8 / 8** |
 | `Bio.PDB.Model` | **34 / 34** | | `Bio.PDB.internal_coords` | **103 / 103** |
-| the other six modules | **27 / 27** | | | |
+| `Bio.PDB.qcprot` | **10 / 10** | | `Bio.PDB.AbstractPropertyMap` | **8 / 8** |
+| `Bio.PDB.Dice` | **6 / 6** | | `Bio.PDB.HSExposure` | **4 / 4** |
+| `Bio.PDB.StructureAlignment` | **3 / 3** | | the other six modules | **27 / 27** |
 
 Every module is complete.
 
-**502 of 502 applicable items**, verified by **18,674 recorded cases** across ten golden files (58 MB).
+**533 of 533 applicable items**, verified by **19,099 recorded cases** across eleven golden files (61 MB).
 The full breakdown is in [docs/parity/](../../docs/parity/README.md).
 
 Where the claim stops — which is now about modules the port leaves out, not items within them:
@@ -42,10 +44,11 @@ Where the claim stops — which is now about modules the port leaves out, not it
   back to them, and from a distance plot alone. `ic_rebuild` with its PIC file format (`read_PIC`,
   `write_PIC`, `structure_rebuild_test`) is a separate module and not ported.
 - **`index_db`-style extras are out of scope**: `DSSP` and `NACCESS` run external programs,
-  and `alphafold_db` downloads from the internet. `PDBList`, which also downloads, is its own package:
+  `PSEA` and `ResidueDepth` do too, and `alphafold_db` downloads from the internet. `PDBList`, which also downloads, is its own package:
   [`@biolibs/pdblist`](../pdblist).
-- **Not ported**: `HSExposure`, `ResidueDepth`, `FragmentMapper`, `StructureAlignment`/`cealign`,
-  `PDBMLParser`, `PICIO`, `SCADIO`, `binary_cif`/MMTF.
+- **Not ported**: `ResidueDepth`, `FragmentMapper`, `cealign`, `PDBMLParser`, `PICIO`, `SCADIO`,
+  `binary_cif`/MMTF. `cealign`'s own work is done by a C++ extension module, `ccealign`; the
+  superposition its wrapper uses, `QCPSuperimposer`, is ported.
 - **`PDBIO.save` returns the text** rather than writing to a handle — `save(select?, writeEnd?,
   preserveAtomNumbering?)`, with no file argument, because there is no file system here.
 - **Coordinates are 32-bit floats**, as Biopython's NumPy arrays are. `atom.coord[0]` for an input of
@@ -264,6 +267,75 @@ console.log(sup.rotran !== null);  // true — the rotation and translation it f
 sup.apply(moving);                // moves them in place
 ```
 
+### How buried a residue is
+
+```ts
+import { ExposureCN, HSExposureCA, HSExposureCB } from "@biolibs/pdb";
+
+const model = parsed().get(0);
+const hse = new HSExposureCB(model, 12, 0);      // Python: HSExposureCB(model, 12, 0)
+
+hse.length;                                       // 3 — every residue was measured
+hse.get(["A", [" ", 2, " "]]);                    // [0, 2, 0] — up, down, angle
+[...hse][0]![1];                                  // the same value, with its residue
+model.get("A").get(2).xtra["EXP_HSE_B_D"];        // 2 — written on the residue too
+```
+
+The sphere is split along the real CA-CB vector here; `HSExposureCA` works that direction out from three
+consecutive C-alpha positions instead, so it needs no side chain — and reports the angle between the two,
+which says how good the approximation was. With only three residues to go round, it measures the middle
+one alone:
+
+```ts
+const approx = new HSExposureCA(parsed().get(0));
+approx.length;                                    // 1 — the first and last have no flanking pair
+approx.get(["A", [" ", 2, " "]])[2];              // 0.9239844373892768 radians from the real CA-CB
+```
+
+`ExposureCN` does not split the sphere at all and just counts the C-alpha atoms inside it.
+
+The identifier is the residue's own, in full. Only the `AbstractResiduePropertyMap` and
+`AbstractAtomPropertyMap` flavours fill a bare sequence number out to `[" ", n, " "]`, and these three
+measures are built on the plain map, as upstream builds them — so `hse.get(["A", 2])` is a `KeyError`
+there and here alike.
+
+### Comparing two structures
+
+`StructureAlignment` says which residue of one structure answers which of the other, through an alignment
+of their sequences — give it one, or let it work one out with blastp's defaults:
+
+```ts
+import { StructureAlignment } from "@biolibs/pdb";
+
+const sa = new StructureAlignment(null, parsed("a").get(0), parsed("b").get(0));
+const [map12] = sa.getMaps();                     // each residue to its equivalent, null for a gap
+sa.duos.length;                                   // 3 — one per column
+[...sa.getIterator()][0]!.map((r) => r?.getId()); // [[" ", 1, " "], [" ", 1, " "]]
+```
+
+`QCPSuperimposer` is the superposition underneath: the rotation and translation of least RMSD, found
+through the quaternion characteristic polynomial instead of a singular value decomposition, so the RMSD
+on its own costs no matrix at all.
+
+```ts
+import { QCPSuperimposer } from "@biolibs/pdb";
+
+const sup = new QCPSuperimposer();
+sup.setAtoms([...parsed("a").getAtoms()], [...parsed("b").getAtoms()]);
+sup.rms;                                          // ~1e-7: two copies, so this is the float noise floor
+sup.getRotran();                                  // [rotation, translation]
+```
+
+`extract` writes one stretch of one chain on its own — no water, ligands, hydrogens or other chains — and
+returns the text, as every writer here does:
+
+```ts
+import { extract } from "@biolibs/pdb";
+
+const text = extract(parsed(), "A", 1, 2);        // Python: extract(structure, "A", 1, 2, "out.pdb")
+text.split("\n").filter((l) => l.startsWith("ATOM")).length;   // 9
+```
+
 ### Vectors and rotations
 
 ```ts
@@ -353,7 +425,7 @@ npm test                 # the whole workspace
 npx vitest run packages/pdb/test
 ```
 
-Ten golden files, 58 MB, 18,674 cases. Each test file is a single `it` that replays one of them:
+Eleven golden files, 61 MB, 19,099 cases. Each test file is a single `it` that replays one of them:
 
 | File | Cases | What it checks |
 |---|---|---|
@@ -366,6 +438,7 @@ Ten golden files, 58 MB, 18,674 cases. Each test file is a single `it` that repl
 | `test/pdbops.test.ts` | 1,401 | entity operations: add, detach, copy, compare, disorder |
 | `test/ickey.test.ts` | 1,316 | internal coordinates: `AtomKey`, the edra, measuring and assembling |
 | `test/sasa.test.ts` | 505 | `ShrakeRupley` at every level |
+| `test/structprops.test.ts` | 425 | half-sphere exposure, QCP superposition, dicing, structure alignment |
 | `test/superimposer.test.ts` | 388 | `Superimposer` and the SVD under it |
 | `test/readme.test.ts` | — | every code block in this file |
 

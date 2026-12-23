@@ -39,7 +39,10 @@ export function sourceModelOf(source: AssemblySource, id: number, idOf: LookUp):
           sequence: idOf(input.sequence),
           left_location: input.leftLocation === null ? null : locationText(input.leftLocation),
           right_location: input.rightLocation === null ? null : locationText(input.rightLocation),
-          reverse_complemented: input.reverseComplemented,
+          // An assembly fragment always says which way round it went in; only an input that is not part
+          // of the molecule at all, such as a CRISPR guide, leaves that unsaid, and it takes the other
+          // branch.
+          reverse_complemented: input.reverseComplemented ?? false,
         }
       : { type: "SourceInput" as const, sequence: idOf(input.sequence) })),
     circular: source.circular,

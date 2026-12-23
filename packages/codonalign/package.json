@@ -1,0 +1,52 @@
+{
+  "bugs": {
+    "url": "https://github.com/matthewlovestocode/biolibs/issues"
+  },
+  "dependencies": {
+    "@biolibs/align": "^1.0.0",
+    "@biolibs/core": "^1.1.0",
+    "@biolibs/phylo": "^1.0.0",
+    "@biolibs/seq": "^1.0.0",
+    "@biolibs/seqrecord": "^1.1.0"
+  },
+  "description": "Codon alignments as Bio.codonalign builds them: CodonSeq with a reading-frame table, a protein alignment threaded back onto its nucleotides by build(), dN/dS by NG86, LWL85, YN00 and ML, and the McDonald-Kreitman test",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "homepage": "https://github.com/matthewlovestocode/biolibs/tree/main/packages/codonalign#readme",
+  "keywords": [
+    "bioinformatics",
+    "biology",
+    "typescript",
+    "biopython",
+    "codon",
+    "alignment",
+    "dn-ds",
+    "selection",
+    "mcdonald-kreitman"
+  ],
+  "license": "MIT",
+  "main": "dist/index.js",
+  "name": "@biolibs/codonalign",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matthewlovestocode/biolibs.git",
+    "directory": "packages/codonalign"
+  },
+  "type": "module",
+  "types": "dist/index.d.ts",
+  "version": "0.1.0"
+}

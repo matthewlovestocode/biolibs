@@ -304,6 +304,59 @@ for case_name, keys in BY_CASE.items():
         for key in keys:
             mark(key)
 
+# Site-specific recombination: the sites themselves, and the reactions built on them. Two files, because
+# the site searching is a package of its own and the reactions belong to the assembly engine.
+sites = json.load(open(f"{here}/../packages/recombination/test/golden/recombination.json"))
+recomb = json.load(open(f"{here}/../packages/assembly2/test/golden/recombination.json"))
+
+#: What each group of site cases exercises, where every case in the group goes through all of it.
+SITES_COVERED = {
+    "regex": ["pydna.sequence_regex.compute_regex_site", "pydna.sequence_regex.dseqrecord_finditer"],
+    # Each table is compared entry by entry, including the consensus and the patterns derived from it.
+    "tables": [f"pydna.cre_lox.tables.{name}" for name in
+               ("LOXP_SEQUENCE", "loxP_sequences", "loxP_consensus", "loxP_regex", "loxP_dict",
+                "ambiguous_base_dict")] + ["pydna.gateway.tables.recombinase_dict",
+               "pydna.gateway.create_recombinase_dict"]
+    + [f"pydna.crispr.cas9.{name}" for name in ("scaffold", "pam", "size", "fst5", "fst3", "ovhg")],
+    # Every recombinase case records the overlaps, the sites found and the features written, and the
+    # construction and printing that getting there needs.
+    "recombinase": [f"pydna.recombinase.Recombinase.{name}" for name in
+                    ("__init__", "__repr__", "overlap", "find", "annotate", "get_reverse_recombinase",
+                     "to_opencloning_model")],
+    "collection": [f"pydna.recombinase.RecombinaseCollection.{name}" for name in
+                   ("__init__", "overlap", "find", "annotate", "to_opencloning_model")],
+    "crelox": ["pydna.cre_lox.cre_loxP_overlap", "pydna.cre_lox.find_loxP_sites",
+               "pydna.cre_lox.annotate_loxP_sites", "pydna.cre_lox.get_regex_dict"],
+    "gateway": ["pydna.gateway.gateway_overlap", "pydna.gateway.find_gateway_sites",
+                "pydna.gateway.annotate_gateway_sites"],
+    "crispr": ["pydna.crispr.cas9.search", "pydna.crispr.protospacer"],
+}
+for group, keys in SITES_COVERED.items():
+    if any("value" in json.dumps(c) for c in sites[group]):
+        for key in keys:
+            mark(key)
+
+#: The same for the reactions, each group driving the functions that make it up.
+RECOMBINATION_COVERED = {
+    "gateway": ["pydna.assembly2.gateway_assembly"],
+    "homologous": ["pydna.assembly2." + f for f in (
+        "homologous_recombination_integration", "homologous_recombination_excision_or_inversion",
+        "homologous_recombination_excision", "common_handle_insertion_fragments")],
+    "crelox": ["pydna.assembly2.cre_lox_integration", "pydna.assembly2.cre_lox_excision_or_inversion",
+               "pydna.assembly2.cre_lox_excision"],
+    "recombinase": ["pydna.assembly2." + f for f in (
+        "recombinase_integration", "recombinase_excision_or_inversion", "recombinase_excision",
+        "recombinase_assembly")],
+    "crispr": ["pydna.assembly2.crispr_integration"],
+    "helpers": ["pydna.assembly2." + f for f in (
+        "assembly_is_multi_site", "common_function_integration_products",
+        "common_function_excision_or_inversion_products")],
+}
+for group, keys in RECOMBINATION_COVERED.items():
+    if any("value" in json.dumps(c) for c in recomb[group]):
+        for key in keys:
+            mark(key)
+
 # Writing a cloning plan down and running it again. A case is a whole plan — document, read-back,
 # replay and normalisation — so one that came out right exercises all of it at once.
 plans = json.load(open(f"{here}/../packages/opencloning/test/golden/opencloning.json"))

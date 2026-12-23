@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "rootDir": "src", "outDir": "dist" },
+  "include": ["src"],
+  "references": [ { "path": "../align" }, { "path": "../core" }, { "path": "../phylo" }, { "path": "../seq" }, { "path": "../seqrecord" } ]
+}

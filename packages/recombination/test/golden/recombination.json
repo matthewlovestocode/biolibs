@@ -1,0 +1,5486 @@
+{
+"collection": [
+{
+"bad": "empty",
+"fn": "init",
+"result": {
+"exc": {
+"msg": "recombinases must be a non-empty list",
+"type": "ValueError"
+}
+}
+},
+{
+"bad": "not_a_list",
+"fn": "init",
+"result": {
+"exc": {
+"msg": "recombinases must be a list of Recombinase objects",
+"type": "ValueError"
+}
+}
+},
+{
+"bad": "not_recombinases",
+"fn": "init",
+"result": {
+"exc": {
+"msg": "recombinases must be a list of Recombinase objects",
+"type": "ValueError"
+}
+}
+},
+{
+"fn": "model",
+"result": {
+"value": [
+{
+"name": "",
+"site1": "AAaaTTC",
+"site1_name": "s1",
+"site2": "CCaaTTC",
+"site2_name": "s2"
+},
+{
+"name": "",
+"site1": "GAccACC",
+"site1_name": "s3",
+"site2": "TCccAAC",
+"site2_name": "s4"
+}
+]
+},
+"sites": [
+[
+"AAaaTTC",
+"CCaaTTC",
+"s1",
+"s2"
+],
+[
+"GAccACC",
+"TCccAAC",
+"s3",
+"s4"
+]
+]
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[3:10](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[14:21](+)",
+"qualifiers": {
+"label": [
+"s3"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s1",
+[
+"[3:10](+)"
+]
+],
+[
+"s3",
+[
+"[14:21](+)"
+]
+]
+]
+},
+"fn": "run",
+"overlap": {
+"value": [
+[
+5,
+5,
+2
+]
+]
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "both",
+"watson": "gggAAAATTCTtttGACCACCTttt"
+},
+"sites": [
+[
+"AAaaTTC",
+"CCaaTTC",
+"s1",
+"s2"
+],
+[
+"GAccACC",
+"TCccAAC",
+"s3",
+"s4"
+]
+]
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[3:10](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s1",
+[
+"[3:10](+)"
+]
+]
+]
+},
+"fn": "run",
+"overlap": {
+"value": [
+[
+5,
+5,
+2
+]
+]
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "one",
+"watson": "gggAAAATTCTttt"
+},
+"sites": [
+[
+"AAaaTTC",
+"CCaaTTC",
+"s1",
+"s2"
+],
+[
+"GAccACC",
+"TCccAAC",
+"s3",
+"s4"
+]
+]
+},
+{
+"annotate": {
+"value": []
+},
+"find": {
+"value": []
+},
+"fn": "run",
+"overlap": {
+"value": []
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "none",
+"watson": "GGCTGTACGCCTTCTCCCGG"
+},
+"sites": [
+[
+"AAaaTTC",
+"CCaaTTC",
+"s1",
+"s2"
+],
+[
+"GAccACC",
+"TCccAAC",
+"s3",
+"s4"
+]
+]
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[18:25](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[0:7](+)",
+"qualifiers": {
+"label": [
+"s3"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s1",
+[
+"[18:25](+)"
+]
+],
+[
+"s3",
+[
+"[0:7](+)",
+"[0:7](+)"
+]
+]
+]
+},
+"fn": "run",
+"overlap": {
+"value": [
+[
+20,
+5,
+2
+]
+]
+},
+"seq": {
+"circular": true,
+"features": [],
+"name": "circle",
+"watson": "GACCACCTAGATGCCCTAAAAATTCT"
+},
+"sites": [
+[
+"AAaaTTC",
+"CCaaTTC",
+"s1",
+"s2"
+],
+[
+"GAccACC",
+"TCccAAC",
+"s3",
+"s4"
+]
+]
+}
+],
+"crelox": [
+{
+"annotate": {
+"value": [
+{
+"loc": "[6:40](+)",
+"qualifiers": {
+"label": [
+"loxP"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"loxP",
+[
+"[6:40](+)"
+]
+]
+]
+},
+"overlap": {
+"value": [
+[
+19,
+13,
+8
+],
+[
+19,
+52,
+8
+]
+]
+},
+"reverse": {
+"value": [
+[
+13,
+19,
+8
+],
+[
+52,
+19,
+8
+]
+]
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATaaaaa"
+},
+"y": {
+"circular": true,
+"features": [],
+"name": "plasmid",
+"watson": "ATAACTTCGTATAGCATACATTATACGAAGTTATbbbbb"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[6:40](+)",
+"qualifiers": {
+"label": [
+"lox66"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[6:40](-)",
+"qualifiers": {
+"label": [
+"lox71"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"lox66",
+[
+"[6:40](+)"
+]
+],
+[
+"lox71",
+[
+"[6:40](-)"
+]
+]
+]
+},
+"overlap": {
+"value": [
+[
+19,
+13,
+8
+],
+[
+19,
+52,
+8
+]
+]
+},
+"reverse": {
+"value": [
+[
+13,
+19,
+8
+],
+[
+52,
+19,
+8
+]
+]
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAACGGTAaaaaa"
+},
+"y": {
+"circular": true,
+"features": [],
+"name": "plasmid",
+"watson": "TACCGTTCGTATAGCATACATTATACGAAGTTATbbbbb"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[6:40](+)",
+"qualifiers": {
+"label": [
+"loxP"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"loxP",
+[
+"[6:40](+)"
+]
+]
+]
+},
+"overlap": {
+"value": []
+},
+"reverse": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATaaaaa"
+},
+"y": {
+"circular": true,
+"features": [],
+"name": "other",
+"watson": "ATAACTTCGTATAGGGTAGGGTATACGAAGTTATbbbbb"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[6:40](+)",
+"qualifiers": {
+"label": [
+"loxP"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[45:79](+)",
+"qualifiers": {
+"label": [
+"loxP"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"loxP",
+[
+"[6:40](+)",
+"[45:79](+)"
+]
+]
+]
+},
+"overlap": {
+"value": [
+[
+19,
+13,
+8
+],
+[
+19,
+52,
+8
+],
+[
+58,
+13,
+8
+],
+[
+58,
+52,
+8
+]
+]
+},
+"reverse": {
+"value": [
+[
+13,
+19,
+8
+],
+[
+13,
+58,
+8
+],
+[
+52,
+19,
+8
+],
+[
+52,
+58,
+8
+]
+]
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "two",
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATaaaaaATAACTTCGTATAGCATACATTATACGAAGTTATttttt"
+},
+"y": {
+"circular": true,
+"features": [],
+"name": "plasmid",
+"watson": "ATAACTTCGTATAGCATACATTATACGAAGTTATbbbbb"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[10:44](+)",
+"qualifiers": {
+"label": [
+"loxP"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"loxP",
+[
+"[10:44](+)"
+]
+]
+]
+},
+"overlap": {
+"value": [
+[
+23,
+23,
+8
+]
+]
+},
+"reverse": {
+"value": [
+[
+23,
+23,
+8
+]
+]
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "GGCGGAAGGAATAACTTCGTATAGCATACATTATACGAAGTTATAGAAGAGCAC"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "y",
+"watson": "CCCGTGTACTTACCGTTCGTATAGCATACATTATACGAACGGTAGCCGAAGTGT"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[10:44](+)",
+"qualifiers": {
+"label": [
+"loxP"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"loxP",
+[
+"[10:44](+)"
+]
+]
+]
+},
+"overlap": {
+"value": []
+},
+"reverse": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "GTCCACTAGGATAACTTCGTATAGCATACATTATACGAAGTTATCTTCAGCCAA"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "rc",
+"watson": "ATAACTTCGTATAATGTATGCTATACGAAGTTATAAGAGCGTGT"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "join{[24:44](+), [0:14](+)}",
+"qualifiers": {
+"label": [
+"loxP"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"loxP",
+[
+"join{[24:44](+), [0:14](+)}"
+]
+]
+]
+},
+"overlap": {
+"value": [
+[
+37,
+13,
+8
+]
+]
+},
+"reverse": {
+"value": [
+[
+13,
+37,
+8
+]
+]
+},
+"x": {
+"circular": true,
+"features": [],
+"name": "across",
+"watson": "TTATACGAAGTTATAGATGAGGGGATAACTTCGTATAGCATACA"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "plasmid",
+"watson": "ATAACTTCGTATAGCATACATTATACGAAGTTATbbbbb"
+}
+},
+{
+"annotate": {
+"value": []
+},
+"find": {
+"value": []
+},
+"overlap": {
+"value": []
+},
+"reverse": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "none",
+"watson": "CTGGGTCGTGCGGCATATAT"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "plasmid",
+"watson": "ATAACTTCGTATAGCATACATTATACGAAGTTATbbbbb"
+}
+}
+],
+"crispr": [
+{
+"fn": "enzyme",
+"guide": "ttcaatgcaaacagtaatga",
+"result": {
+"value": {
+"compsite": "(?i)TTCAATGCAAACAGTAATGA.GG",
+"protospacer": "TTCAATGCAAACAGTAATGA",
+"repr": "cas9(TTC..TGA)",
+"str": ">cas9 protospacer scaffold\nTTCAATGCAAACAGTAATGA GTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGG"
+}
+}
+},
+{
+"circular": {
+"value": [
+24
+]
+},
+"cutsites": {
+"value": [
+[
+[
+23,
+0
+],
+">cas9 protospacer scaffold\nTTCAATGCAAACAGTAATGA GTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGG"
+]
+]
+},
+"fn": "search",
+"guide": "ttcaatgcaaacagtaatga",
+"linear": {
+"value": [
+24
+]
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcac"
+}
+},
+{
+"circular": {
+"value": [
+24
+]
+},
+"cutsites": {
+"value": [
+[
+[
+23,
+0
+],
+">cas9 protospacer scaffold\nTTCAATGCAAACAGTAATGA GTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGG"
+]
+]
+},
+"fn": "search",
+"guide": "ttcaatgcaaacagtaatga",
+"linear": {
+"value": [
+24
+]
+},
+"seq": {
+"circular": true,
+"features": [],
+"name": "circle",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcac"
+}
+},
+{
+"circular": {
+"value": [
+43
+]
+},
+"cutsites": {
+"value": [
+[
+[
+42,
+0
+],
+">cas9 protospacer scaffold\nTTCAATGCAAACAGTAATGA GTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGG"
+]
+]
+},
+"fn": "search",
+"guide": "ttcaatgcaaacagtaatga",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": true,
+"features": [],
+"name": "across",
+"watson": "tggatgacattcaaagcacaaccggttcaatgcaaacagtaatga"
+}
+},
+{
+"circular": {
+"value": []
+},
+"cutsites": {
+"value": []
+},
+"fn": "search",
+"guide": "ttcaatgcaaacagtaatga",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "none",
+"watson": "TTTACCAAGCTTTCACCCGCTATCGACGTCAGCGTTGCAG"
+}
+},
+{
+"circular": {
+"value": [
+24,
+69
+]
+},
+"cutsites": {
+"value": [
+[
+[
+23,
+0
+],
+">cas9 protospacer scaffold\nTTCAATGCAAACAGTAATGA GTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGG"
+],
+[
+[
+68,
+0
+],
+">cas9 protospacer scaffold\nTTCAATGCAAACAGTAATGA GTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGG"
+]
+]
+},
+"fn": "search",
+"guide": "ttcaatgcaaacagtaatga",
+"linear": {
+"value": [
+24,
+69
+]
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "twice",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcacaaccggttcaatgcaaacagtaatgatgg"
+}
+},
+{
+"fn": "enzyme",
+"guide": "TTCAATGCAAACAGTAATGA",
+"result": {
+"value": {
+"compsite": "(?i)TTCAATGCAAACAGTAATGA.GG",
+"protospacer": "TTCAATGCAAACAGTAATGA",
+"repr": "cas9(TTC..TGA)",
+"str": ">cas9 protospacer scaffold\nTTCAATGCAAACAGTAATGA GTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGG"
+}
+}
+},
+{
+"circular": {
+"value": [
+24
+]
+},
+"cutsites": {
+"value": [
+[
+[
+23,
+0
+],
+">cas9 protospacer scaffold\nTTCAATGCAAACAGTAATGA GTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGG"
+]
+]
+},
+"fn": "search",
+"guide": "TTCAATGCAAACAGTAATGA",
+"linear": {
+"value": [
+24
+]
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcac"
+}
+},
+{
+"circular": {
+"value": [
+24
+]
+},
+"cutsites": {
+"value": [
+[
+[
+23,
+0
+],
+">cas9 protospacer scaffold\nTTCAATGCAAACAGTAATGA GTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGG"
+]
+]
+},
+"fn": "search",
+"guide": "TTCAATGCAAACAGTAATGA",
+"linear": {
+"value": [
+24
+]
+},
+"seq": {
+"circular": true,
+"features": [],
+"name": "circle",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcac"
+}
+},
+{
+"circular": {
+"value": [
+43
+]
+},
+"cutsites": {
+"value": [
+[
+[
+42,
+0
+],
+">cas9 protospacer scaffold\nTTCAATGCAAACAGTAATGA GTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGG"
+]
+]
+},
+"fn": "search",
+"guide": "TTCAATGCAAACAGTAATGA",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": true,
+"features": [],
+"name": "across",
+"watson": "tggatgacattcaaagcacaaccggttcaatgcaaacagtaatga"
+}
+},
+{
+"circular": {
+"value": []
+},
+"cutsites": {
+"value": []
+},
+"fn": "search",
+"guide": "TTCAATGCAAACAGTAATGA",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "none",
+"watson": "TTTACCAAGCTTTCACCCGCTATCGACGTCAGCGTTGCAG"
+}
+},
+{
+"circular": {
+"value": [
+24,
+69
+]
+},
+"cutsites": {
+"value": [
+[
+[
+23,
+0
+],
+">cas9 protospacer scaffold\nTTCAATGCAAACAGTAATGA GTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGG"
+],
+[
+[
+68,
+0
+],
+">cas9 protospacer scaffold\nTTCAATGCAAACAGTAATGA GTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGG"
+]
+]
+},
+"fn": "search",
+"guide": "TTCAATGCAAACAGTAATGA",
+"linear": {
+"value": [
+24,
+69
+]
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "twice",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcacaaccggttcaatgcaaacagtaatgatgg"
+}
+},
+{
+"fn": "enzyme",
+"guide": "aaccggttcaatgcaaacag",
+"result": {
+"value": {
+"compsite": "(?i)AACCGGTTCAATGCAAACAG.GG",
+"protospacer": "AACCGGTTCAATGCAAACAG",
+"repr": "cas9(AAC..CAG)",
+"str": ">cas9 protospacer scaffold\nAACCGGTTCAATGCAAACAG GTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGG"
+}
+}
+},
+{
+"circular": {
+"value": []
+},
+"cutsites": {
+"value": []
+},
+"fn": "search",
+"guide": "aaccggttcaatgcaaacag",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcac"
+}
+},
+{
+"circular": {
+"value": []
+},
+"cutsites": {
+"value": []
+},
+"fn": "search",
+"guide": "aaccggttcaatgcaaacag",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": true,
+"features": [],
+"name": "circle",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcac"
+}
+},
+{
+"circular": {
+"value": []
+},
+"cutsites": {
+"value": []
+},
+"fn": "search",
+"guide": "aaccggttcaatgcaaacag",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": true,
+"features": [],
+"name": "across",
+"watson": "tggatgacattcaaagcacaaccggttcaatgcaaacagtaatga"
+}
+},
+{
+"circular": {
+"value": []
+},
+"cutsites": {
+"value": []
+},
+"fn": "search",
+"guide": "aaccggttcaatgcaaacag",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "none",
+"watson": "TTTACCAAGCTTTCACCCGCTATCGACGTCAGCGTTGCAG"
+}
+},
+{
+"circular": {
+"value": []
+},
+"cutsites": {
+"value": []
+},
+"fn": "search",
+"guide": "aaccggttcaatgcaaacag",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "twice",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcacaaccggttcaatgcaaacagtaatgatgg"
+}
+},
+{
+"fn": "enzyme",
+"guide": "acgtacgtacgtacgtacgt",
+"result": {
+"value": {
+"compsite": "(?i)ACGTACGTACGTACGTACGT.GG",
+"protospacer": "ACGTACGTACGTACGTACGT",
+"repr": "cas9(ACG..CGT)",
+"str": ">cas9 protospacer scaffold\nACGTACGTACGTACGTACGT GTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGG"
+}
+}
+},
+{
+"circular": {
+"value": []
+},
+"cutsites": {
+"value": []
+},
+"fn": "search",
+"guide": "acgtacgtacgtacgtacgt",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcac"
+}
+},
+{
+"circular": {
+"value": []
+},
+"cutsites": {
+"value": []
+},
+"fn": "search",
+"guide": "acgtacgtacgtacgtacgt",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": true,
+"features": [],
+"name": "circle",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcac"
+}
+},
+{
+"circular": {
+"value": []
+},
+"cutsites": {
+"value": []
+},
+"fn": "search",
+"guide": "acgtacgtacgtacgtacgt",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": true,
+"features": [],
+"name": "across",
+"watson": "tggatgacattcaaagcacaaccggttcaatgcaaacagtaatga"
+}
+},
+{
+"circular": {
+"value": []
+},
+"cutsites": {
+"value": []
+},
+"fn": "search",
+"guide": "acgtacgtacgtacgtacgt",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "none",
+"watson": "TTTACCAAGCTTTCACCCGCTATCGACGTCAGCGTTGCAG"
+}
+},
+{
+"circular": {
+"value": []
+},
+"cutsites": {
+"value": []
+},
+"fn": "search",
+"guide": "acgtacgtacgtacgtacgt",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "twice",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcacaaccggttcaatgcaaacagtaatgatgg"
+}
+},
+{
+"fn": "enzyme",
+"guide": "ttcaatgcaaacagtaatgaTTT",
+"result": {
+"value": {
+"compsite": "(?i)TTCAATGCAAACAGTAATGATTT.GG",
+"protospacer": "TTCAATGCAAACAGTAATGATTT",
+"repr": "cas9(TTC..TTT)",
+"str": ">cas9 protospacer scaffold\nTTCAATGCAAACAGTAATGATTT GTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGG"
+}
+}
+},
+{
+"circular": {
+"value": []
+},
+"cutsites": {
+"value": []
+},
+"fn": "search",
+"guide": "ttcaatgcaaacagtaatgaTTT",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcac"
+}
+},
+{
+"circular": {
+"value": []
+},
+"cutsites": {
+"value": []
+},
+"fn": "search",
+"guide": "ttcaatgcaaacagtaatgaTTT",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": true,
+"features": [],
+"name": "circle",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcac"
+}
+},
+{
+"circular": {
+"value": []
+},
+"cutsites": {
+"value": []
+},
+"fn": "search",
+"guide": "ttcaatgcaaacagtaatgaTTT",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": true,
+"features": [],
+"name": "across",
+"watson": "tggatgacattcaaagcacaaccggttcaatgcaaacagtaatga"
+}
+},
+{
+"circular": {
+"value": []
+},
+"cutsites": {
+"value": []
+},
+"fn": "search",
+"guide": "ttcaatgcaaacagtaatgaTTT",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "none",
+"watson": "TTTACCAAGCTTTCACCCGCTATCGACGTCAGCGTTGCAG"
+}
+},
+{
+"circular": {
+"value": []
+},
+"cutsites": {
+"value": []
+},
+"fn": "search",
+"guide": "ttcaatgcaaacagtaatgaTTT",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "twice",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcacaaccggttcaatgcaaacagtaatgatgg"
+}
+},
+{
+"fn": "enzyme",
+"guide": "ttc",
+"result": {
+"value": {
+"compsite": "(?i)TTC.GG",
+"protospacer": "TTC",
+"repr": "cas9(TTC..TTC)",
+"str": ">cas9 protospacer scaffold\nTTC GTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGG"
+}
+}
+},
+{
+"circular": {
+"value": []
+},
+"cutsites": {
+"value": []
+},
+"fn": "search",
+"guide": "ttc",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcac"
+}
+},
+{
+"circular": {
+"value": []
+},
+"cutsites": {
+"value": []
+},
+"fn": "search",
+"guide": "ttc",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": true,
+"features": [],
+"name": "circle",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcac"
+}
+},
+{
+"circular": {
+"value": []
+},
+"cutsites": {
+"value": []
+},
+"fn": "search",
+"guide": "ttc",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": true,
+"features": [],
+"name": "across",
+"watson": "tggatgacattcaaagcacaaccggttcaatgcaaacagtaatga"
+}
+},
+{
+"circular": {
+"value": []
+},
+"cutsites": {
+"value": []
+},
+"fn": "search",
+"guide": "ttc",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "none",
+"watson": "TTTACCAAGCTTTCACCCGCTATCGACGTCAGCGTTGCAG"
+}
+},
+{
+"circular": {
+"value": []
+},
+"cutsites": {
+"value": []
+},
+"fn": "search",
+"guide": "ttc",
+"linear": {
+"value": []
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "twice",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcacaaccggttcaatgcaaacagtaatgatgg"
+}
+},
+{
+"fn": "search_not_a_sequence",
+"result": {
+"exc": {
+"msg": "",
+"type": "TypeError"
+}
+}
+},
+{
+"construct": {
+"circular": false,
+"features": [],
+"name": "one",
+"watson": "TTTATTAATTACGTACGTACGTACGTACGTGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGAGGCAGATCA"
+},
+"fn": "protospacer",
+"result": {
+"value": [
+"ACGTACGTACGTACGTACGT"
+]
+}
+},
+{
+"construct": {
+"circular": true,
+"features": [],
+"name": "one_c",
+"watson": "CGAAAGTACGACGTACGTACGTACGTACGTGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGGTAAGGTCCA"
+},
+"fn": "protospacer",
+"result": {
+"value": [
+"ACGTACGTACGTACGTACGT"
+]
+}
+},
+{
+"construct": {
+"circular": false,
+"features": [],
+"name": "bare",
+"watson": "ACGTACGTACGTACGTACGTGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGG"
+},
+"fn": "protospacer",
+"result": {
+"value": [
+"ACGTACGTACGTACGTACGT"
+]
+}
+},
+{
+"construct": {
+"circular": false,
+"features": [],
+"name": "short",
+"watson": "GTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGACCAC"
+},
+"fn": "protospacer",
+"result": {
+"value": []
+}
+},
+{
+"construct": {
+"circular": false,
+"features": [],
+"name": "none",
+"watson": "TTACTGCACCGGATAAGGCTGGGTCATAGA"
+},
+"fn": "protospacer",
+"result": {
+"value": []
+}
+},
+{
+"construct": {
+"circular": true,
+"features": [],
+"name": "across",
+"watson": "TTTCCCTAAAATAAGG"
+},
+"fn": "protospacer",
+"result": {
+"value": []
+}
+}
+],
+"gateway": [
+{
+"annotate": {
+"value": [
+{
+"loc": "[4:25](+)",
+"qualifiers": {
+"label": [
+"attB1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"attB1",
+[
+"[4:25](+)"
+]
+]
+]
+},
+"greedy": false,
+"overlap": {
+"value": [
+[
+11,
+85,
+7
+]
+]
+},
+"reaction": "BP",
+"x": {
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[4:25](+)",
+"qualifiers": {
+"label": [
+"attB1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"attB1",
+[
+"[4:25](+)"
+]
+]
+]
+},
+"greedy": true,
+"overlap": {
+"value": [
+[
+11,
+85,
+7
+]
+]
+},
+"reaction": "BP",
+"x": {
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[4:25](+)",
+"qualifiers": {
+"label": [
+"attB1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[4:123](+)",
+"qualifiers": {
+"label": [
+"attR1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"attB1",
+[
+"[4:25](+)"
+]
+],
+[
+"attR1",
+[
+"[4:123](+)"
+]
+]
+]
+},
+"greedy": false,
+"overlap": {
+"value": [
+[
+11,
+86,
+7
+]
+]
+},
+"reaction": "LR",
+"x": {
+"circular": false,
+"features": [],
+"name": "r",
+"watson": "aaaACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGccc"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "l",
+"watson": "aaaCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTccc"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[4:25](+)",
+"qualifiers": {
+"label": [
+"attB1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[4:123](+)",
+"qualifiers": {
+"label": [
+"attR1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"attB1",
+[
+"[4:25](+)"
+]
+],
+[
+"attR1",
+[
+"[4:123](+)"
+]
+]
+]
+},
+"greedy": true,
+"overlap": {
+"value": [
+[
+11,
+86,
+7
+]
+]
+},
+"reaction": "LR",
+"x": {
+"circular": false,
+"features": [],
+"name": "r",
+"watson": "aaaACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGccc"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "l",
+"watson": "aaaCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTccc"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[4:25](+)",
+"qualifiers": {
+"label": [
+"attB1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"attB1",
+[
+"[4:25](+)"
+]
+]
+]
+},
+"greedy": false,
+"overlap": {
+"value": []
+},
+"reaction": "LR",
+"x": {
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[4:25](+)",
+"qualifiers": {
+"label": [
+"attB1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"attB1",
+[
+"[4:25](+)"
+]
+]
+]
+},
+"greedy": true,
+"overlap": {
+"value": []
+},
+"reaction": "LR",
+"x": {
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[82:103](+)",
+"qualifiers": {
+"label": [
+"attB1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[184:205](+)",
+"qualifiers": {
+"label": [
+"attB2"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[7:103](+)",
+"qualifiers": {
+"label": [
+"attL1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[109:205](+)",
+"qualifiers": {
+"label": [
+"attL2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"attB1",
+[
+"[82:103](+)"
+]
+],
+[
+"attB2",
+[
+"[184:205](+)"
+]
+],
+[
+"attL1",
+[
+"[7:103](+)"
+]
+],
+[
+"attL2",
+[
+"[109:205](+)"
+]
+]
+]
+},
+"greedy": false,
+"overlap": {
+"value": [
+[
+89,
+13,
+7
+],
+[
+191,
+141,
+7
+]
+]
+},
+"reaction": "LR",
+"x": {
+"circular": true,
+"features": [],
+"name": "insert",
+"watson": "ccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgcccccc"
+},
+"y": {
+"circular": true,
+"features": [],
+"name": "backbone",
+"watson": "tttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatg"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[82:103](+)",
+"qualifiers": {
+"label": [
+"attB1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[184:205](+)",
+"qualifiers": {
+"label": [
+"attB2"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[7:103](+)",
+"qualifiers": {
+"label": [
+"attL1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[109:205](+)",
+"qualifiers": {
+"label": [
+"attL2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"attB1",
+[
+"[82:103](+)"
+]
+],
+[
+"attB2",
+[
+"[184:205](+)"
+]
+],
+[
+"attL1",
+[
+"[7:103](+)"
+]
+],
+[
+"attL2",
+[
+"[109:205](+)"
+]
+]
+]
+},
+"greedy": true,
+"overlap": {
+"value": [
+[
+89,
+13,
+7
+],
+[
+191,
+141,
+7
+]
+]
+},
+"reaction": "LR",
+"x": {
+"circular": true,
+"features": [],
+"name": "insert",
+"watson": "ccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgcccccc"
+},
+"y": {
+"circular": true,
+"features": [],
+"name": "backbone",
+"watson": "tttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatg"
+}
+},
+{
+"annotate": {
+"value": []
+},
+"find": {
+"value": []
+},
+"greedy": false,
+"overlap": {
+"value": []
+},
+"reaction": "BP",
+"x": {
+"circular": false,
+"features": [],
+"name": "none",
+"watson": "CGCCTTCACTCTTAATTCTGAAAGGACGCG"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+},
+{
+"annotate": {
+"value": []
+},
+"find": {
+"value": []
+},
+"greedy": true,
+"overlap": {
+"value": []
+},
+"reaction": "BP",
+"x": {
+"circular": false,
+"features": [],
+"name": "none",
+"watson": "CGCCTTCACTCTTAATTCTGAAAGGACGCG"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+}
+],
+"recombinase": [
+{
+"fn": "init",
+"result": {
+"exc": {
+"msg": "Recombinase recognition site is not in the expected format.Expected format: [A-Z]+[a-z]+[A-Z]+, e.g. 'ATGCCCTAAaaTT'",
+"type": "ValueError"
+}
+},
+"site1": "ATGCCCTAATT",
+"site2": "AAaaTTTTTTTCCCT"
+},
+{
+"fn": "init",
+"result": {
+"value": "Recombinase(site1=ATGCCCTAAaaTT, site2=AAaaTT, site1_name=s1, site2_name=s2)"
+},
+"site1": "ATGCCCTAAaaTT",
+"site2": "AAaaTT"
+},
+{
+"fn": "init",
+"result": {
+"exc": {
+"msg": "Recombinase recognition sites do not have matching homology cores.Expected aa == cc",
+"type": "ValueError"
+}
+},
+"site1": "ATGCCCTAAaaTT",
+"site2": "AAccTTTTTTTCCCT"
+},
+{
+"fn": "init",
+"result": {
+"exc": {
+"msg": "Recombinase recognition site is not in the expected format.Expected format: [A-Z]+[a-z]+[A-Z]+, e.g. 'ATGCCCTAAaaTT'",
+"type": "ValueError"
+}
+},
+"site1": "aaa",
+"site2": "AAaaTT"
+},
+{
+"fn": "init",
+"result": {
+"exc": {
+"msg": "Recombinase recognition site is not in the expected format.Expected format: [A-Z]+[a-z]+[A-Z]+, e.g. 'ATGCCCTAAaaTT'",
+"type": "ValueError"
+}
+},
+"site1": "ATGaaGTA",
+"site2": "ATG"
+},
+{
+"fn": "init",
+"result": {
+"exc": {
+"msg": "Recombinase recognition site is not in the expected format.Expected format: [A-Z]+[a-z]+[A-Z]+, e.g. 'ATGCCCTAAaaTT'",
+"type": "ValueError"
+}
+},
+"site1": "ATG1aaGTA",
+"site2": "ATGaaGTA"
+},
+{
+"fn": "init",
+"result": {
+"exc": {
+"msg": "Recombinase recognition site is not in the expected format.Expected format: [A-Z]+[a-z]+[A-Z]+, e.g. 'ATGCCCTAAaaTT'",
+"type": "ValueError"
+}
+},
+"site1": "",
+"site2": "ATGaaGTA"
+},
+{
+"fn": "init",
+"result": {
+"exc": {
+"msg": "Recombinase recognition site is not in the expected format.Expected format: [A-Z]+[a-z]+[A-Z]+, e.g. 'ATGCCCTAAaaTT'",
+"type": "ValueError"
+}
+},
+"site1": "ATGaaGTAaaTT",
+"site2": "ATGaaGTA"
+},
+{
+"fn": "init",
+"result": {
+"value": "Recombinase(site1=ATGCCCTAAaaTT, site2=AAaaTTTTTTTCCCT, site1_name=s1, site2_name=s2)"
+},
+"site1": "ATGCCCTAAaaTT",
+"site2": "AAaaTTTTTTTCCCT"
+},
+{
+"fn": "init",
+"result": {
+"value": "Recombinase(site1=ATGaaGTA, site2=ATGaaGTA, site1_name=s1, site2_name=s2)"
+},
+"site1": "ATGaaGTA",
+"site2": "ATGaaGTA"
+},
+{
+"fn": "init",
+"result": {
+"value": "Recombinase(site1=ATGNNNaaTT, site2=CCNNaaTTGG, site1_name=s1, site2_name=s2)"
+},
+"site1": "ATGNNNaaTT",
+"site2": "CCNNaaTTGG"
+},
+{
+"fn": "init",
+"result": {
+"value": "Recombinase(site1=AAAcgCG, site2=TTAcgATGA, site1_name=s1, site2_name=s2)"
+},
+"site1": "AAAcgCG",
+"site2": "TTAcgATGA"
+},
+{
+"fn": "init",
+"result": {
+"value": "Recombinase(site1=AAaaTTC, site2=CCaaTTC, site1_name=s1, site2_name=s2)"
+},
+"site1": "AAaaTTC",
+"site2": "CCaaTTC"
+},
+{
+"fn": "init",
+"result": {
+"value": "Recombinase(site1=GAccACC, site2=TCccAAC, site1_name=s1, site2_name=s2)"
+},
+"site1": "GAccACC",
+"site2": "TCccAAC"
+},
+{
+"fn": "homology",
+"result": {
+"value": [
+9,
+2
+]
+},
+"site1": "ATGCCCTAAaaTT"
+},
+{
+"fn": "homology",
+"result": {
+"value": [
+3,
+2
+]
+},
+"site1": "ATGaaGTA"
+},
+{
+"fn": "homology",
+"result": {
+"exc": {
+"msg": "Recombinase recognition site is not in the expected format.Expected format: [A-Z]+[a-z]+[A-Z]+, e.g. 'ATGCCCTAAaaTT'",
+"type": "ValueError"
+}
+},
+"site1": "ATGCCCTAATT"
+},
+{
+"fn": "homology",
+"result": {
+"exc": {
+"msg": "Recombinase recognition site is not in the expected format.Expected format: [A-Z]+[a-z]+[A-Z]+, e.g. 'ATGCCCTAAaaTT'",
+"type": "ValueError"
+}
+},
+"site1": "aaTT"
+},
+{
+"fn": "homology",
+"result": {
+"exc": {
+"msg": "Recombinase recognition site is not in the expected format.Expected format: [A-Z]+[a-z]+[A-Z]+, e.g. 'ATGCCCTAAaaTT'",
+"type": "ValueError"
+}
+},
+"site1": "ATGaa"
+},
+{
+"fn": "model",
+"name": "",
+"result": {
+"value": [
+{
+"name": "",
+"site1": "ATGCCCTAAaaTT",
+"site1_name": "s1",
+"site2": "AAaaTTTTTTTCCCT",
+"site2_name": "s2"
+}
+]
+},
+"site1": "ATGCCCTAAaaTT",
+"site2": "AAaaTTTTTTTCCCT"
+},
+{
+"fn": "model",
+"name": "phiC31",
+"result": {
+"value": [
+{
+"name": "phiC31",
+"site1": "ATGCCCTAAaaTT",
+"site1_name": "s1",
+"site2": "AAaaTTTTTTTCCCT",
+"site2_name": "s2"
+}
+]
+},
+"site1": "ATGCCCTAAaaTT",
+"site2": "AAaaTTTTTTTCCCT"
+},
+{
+"fn": "reverse",
+"names": [
+"site1",
+"site2"
+],
+"result": {
+"value": "Recombinase(site1=ATGCCCTAAaaTTTTTTTCCCT, site2=AAaaTT, site1_name=site12, site2_name=site21)"
+},
+"site1": "ATGCCCTAAaaTT",
+"site2": "AAaaTTTTTTTCCCT"
+},
+{
+"fn": "reverse",
+"names": [
+"attB",
+"attP"
+],
+"result": {
+"value": "Recombinase(site1=ATGCCCTAAaaTTTTTTTCCCT, site2=AAaaTT, site1_name=attR, site2_name=attL)"
+},
+"site1": "ATGCCCTAAaaTT",
+"site2": "AAaaTTTTTTTCCCT"
+},
+{
+"fn": "reverse",
+"names": [
+"attP",
+"attB"
+],
+"result": {
+"value": "Recombinase(site1=ATGCCCTAAaaTTTTTTTCCCT, site2=AAaaTT, site1_name=attL, site2_name=attR)"
+},
+"site1": "ATGCCCTAAaaTT",
+"site2": "AAaaTTTTTTTCCCT"
+},
+{
+"fn": "reverse",
+"names": [
+"attL",
+"attR"
+],
+"result": {
+"value": "Recombinase(site1=ATGCCCTAAaaTTTTTTTCCCT, site2=AAaaTT, site1_name=attP, site2_name=attB)"
+},
+"site1": "ATGCCCTAAaaTT",
+"site2": "AAaaTTTTTTTCCCT"
+},
+{
+"fn": "reverse",
+"names": [
+"attR",
+"attL"
+],
+"result": {
+"value": "Recombinase(site1=ATGCCCTAAaaTTTTTTTCCCT, site2=AAaaTT, site1_name=attB, site2_name=attP)"
+},
+"site1": "ATGCCCTAAaaTT",
+"site2": "AAaaTTTTTTTCCCT"
+},
+{
+"fn": "reverse_named",
+"names": [
+"a",
+"b"
+],
+"result": {
+"value": "Recombinase(site1=ATGCCCTAAaaTTTTTTTCCCT, site2=AAaaTT, site1_name=x, site2_name=y)"
+},
+"site1": "ATGCCCTAAaaTT",
+"site2": "AAaaTTTTTTTCCCT"
+},
+{
+"fn": "model",
+"name": "",
+"result": {
+"value": [
+{
+"name": "",
+"site1": "ATGaaGTA",
+"site1_name": "s1",
+"site2": "ATGaaGTA",
+"site2_name": "s2"
+}
+]
+},
+"site1": "ATGaaGTA",
+"site2": "ATGaaGTA"
+},
+{
+"fn": "model",
+"name": "phiC31",
+"result": {
+"value": [
+{
+"name": "phiC31",
+"site1": "ATGaaGTA",
+"site1_name": "s1",
+"site2": "ATGaaGTA",
+"site2_name": "s2"
+}
+]
+},
+"site1": "ATGaaGTA",
+"site2": "ATGaaGTA"
+},
+{
+"fn": "reverse",
+"names": [
+"site1",
+"site2"
+],
+"result": {
+"value": "Recombinase(site1=ATGaaGTA, site2=ATGaaGTA, site1_name=site12, site2_name=site21)"
+},
+"site1": "ATGaaGTA",
+"site2": "ATGaaGTA"
+},
+{
+"fn": "reverse",
+"names": [
+"attB",
+"attP"
+],
+"result": {
+"value": "Recombinase(site1=ATGaaGTA, site2=ATGaaGTA, site1_name=attR, site2_name=attL)"
+},
+"site1": "ATGaaGTA",
+"site2": "ATGaaGTA"
+},
+{
+"fn": "reverse",
+"names": [
+"attP",
+"attB"
+],
+"result": {
+"value": "Recombinase(site1=ATGaaGTA, site2=ATGaaGTA, site1_name=attL, site2_name=attR)"
+},
+"site1": "ATGaaGTA",
+"site2": "ATGaaGTA"
+},
+{
+"fn": "reverse",
+"names": [
+"attL",
+"attR"
+],
+"result": {
+"value": "Recombinase(site1=ATGaaGTA, site2=ATGaaGTA, site1_name=attP, site2_name=attB)"
+},
+"site1": "ATGaaGTA",
+"site2": "ATGaaGTA"
+},
+{
+"fn": "reverse",
+"names": [
+"attR",
+"attL"
+],
+"result": {
+"value": "Recombinase(site1=ATGaaGTA, site2=ATGaaGTA, site1_name=attB, site2_name=attP)"
+},
+"site1": "ATGaaGTA",
+"site2": "ATGaaGTA"
+},
+{
+"fn": "reverse_named",
+"names": [
+"a",
+"b"
+],
+"result": {
+"value": "Recombinase(site1=ATGaaGTA, site2=ATGaaGTA, site1_name=x, site2_name=y)"
+},
+"site1": "ATGaaGTA",
+"site2": "ATGaaGTA"
+},
+{
+"fn": "model",
+"name": "",
+"result": {
+"value": [
+{
+"name": "",
+"site1": "ATGNNNaaTT",
+"site1_name": "s1",
+"site2": "CCNNaaTTGG",
+"site2_name": "s2"
+}
+]
+},
+"site1": "ATGNNNaaTT",
+"site2": "CCNNaaTTGG"
+},
+{
+"fn": "model",
+"name": "phiC31",
+"result": {
+"value": [
+{
+"name": "phiC31",
+"site1": "ATGNNNaaTT",
+"site1_name": "s1",
+"site2": "CCNNaaTTGG",
+"site2_name": "s2"
+}
+]
+},
+"site1": "ATGNNNaaTT",
+"site2": "CCNNaaTTGG"
+},
+{
+"fn": "reverse",
+"names": [
+"site1",
+"site2"
+],
+"result": {
+"value": "Recombinase(site1=ATGNNNaaTTGG, site2=CCNNaaTT, site1_name=site12, site2_name=site21)"
+},
+"site1": "ATGNNNaaTT",
+"site2": "CCNNaaTTGG"
+},
+{
+"fn": "reverse",
+"names": [
+"attB",
+"attP"
+],
+"result": {
+"value": "Recombinase(site1=ATGNNNaaTTGG, site2=CCNNaaTT, site1_name=attR, site2_name=attL)"
+},
+"site1": "ATGNNNaaTT",
+"site2": "CCNNaaTTGG"
+},
+{
+"fn": "reverse",
+"names": [
+"attP",
+"attB"
+],
+"result": {
+"value": "Recombinase(site1=ATGNNNaaTTGG, site2=CCNNaaTT, site1_name=attL, site2_name=attR)"
+},
+"site1": "ATGNNNaaTT",
+"site2": "CCNNaaTTGG"
+},
+{
+"fn": "reverse",
+"names": [
+"attL",
+"attR"
+],
+"result": {
+"value": "Recombinase(site1=ATGNNNaaTTGG, site2=CCNNaaTT, site1_name=attP, site2_name=attB)"
+},
+"site1": "ATGNNNaaTT",
+"site2": "CCNNaaTTGG"
+},
+{
+"fn": "reverse",
+"names": [
+"attR",
+"attL"
+],
+"result": {
+"value": "Recombinase(site1=ATGNNNaaTTGG, site2=CCNNaaTT, site1_name=attB, site2_name=attP)"
+},
+"site1": "ATGNNNaaTT",
+"site2": "CCNNaaTTGG"
+},
+{
+"fn": "reverse_named",
+"names": [
+"a",
+"b"
+],
+"result": {
+"value": "Recombinase(site1=ATGNNNaaTTGG, site2=CCNNaaTT, site1_name=x, site2_name=y)"
+},
+"site1": "ATGNNNaaTT",
+"site2": "CCNNaaTTGG"
+},
+{
+"fn": "model",
+"name": "",
+"result": {
+"value": [
+{
+"name": "",
+"site1": "AAAcgCG",
+"site1_name": "s1",
+"site2": "TTAcgATGA",
+"site2_name": "s2"
+}
+]
+},
+"site1": "AAAcgCG",
+"site2": "TTAcgATGA"
+},
+{
+"fn": "model",
+"name": "phiC31",
+"result": {
+"value": [
+{
+"name": "phiC31",
+"site1": "AAAcgCG",
+"site1_name": "s1",
+"site2": "TTAcgATGA",
+"site2_name": "s2"
+}
+]
+},
+"site1": "AAAcgCG",
+"site2": "TTAcgATGA"
+},
+{
+"fn": "reverse",
+"names": [
+"site1",
+"site2"
+],
+"result": {
+"value": "Recombinase(site1=AAAcgATGA, site2=TTAcgCG, site1_name=site12, site2_name=site21)"
+},
+"site1": "AAAcgCG",
+"site2": "TTAcgATGA"
+},
+{
+"fn": "reverse",
+"names": [
+"attB",
+"attP"
+],
+"result": {
+"value": "Recombinase(site1=AAAcgATGA, site2=TTAcgCG, site1_name=attR, site2_name=attL)"
+},
+"site1": "AAAcgCG",
+"site2": "TTAcgATGA"
+},
+{
+"fn": "reverse",
+"names": [
+"attP",
+"attB"
+],
+"result": {
+"value": "Recombinase(site1=AAAcgATGA, site2=TTAcgCG, site1_name=attL, site2_name=attR)"
+},
+"site1": "AAAcgCG",
+"site2": "TTAcgATGA"
+},
+{
+"fn": "reverse",
+"names": [
+"attL",
+"attR"
+],
+"result": {
+"value": "Recombinase(site1=AAAcgATGA, site2=TTAcgCG, site1_name=attP, site2_name=attB)"
+},
+"site1": "AAAcgCG",
+"site2": "TTAcgATGA"
+},
+{
+"fn": "reverse",
+"names": [
+"attR",
+"attL"
+],
+"result": {
+"value": "Recombinase(site1=AAAcgATGA, site2=TTAcgCG, site1_name=attB, site2_name=attP)"
+},
+"site1": "AAAcgCG",
+"site2": "TTAcgATGA"
+},
+{
+"fn": "reverse_named",
+"names": [
+"a",
+"b"
+],
+"result": {
+"value": "Recombinase(site1=AAAcgATGA, site2=TTAcgCG, site1_name=x, site2_name=y)"
+},
+"site1": "AAAcgCG",
+"site2": "TTAcgATGA"
+},
+{
+"fn": "model",
+"name": "",
+"result": {
+"value": [
+{
+"name": "",
+"site1": "AAaaTTC",
+"site1_name": "s1",
+"site2": "CCaaTTC",
+"site2_name": "s2"
+}
+]
+},
+"site1": "AAaaTTC",
+"site2": "CCaaTTC"
+},
+{
+"fn": "model",
+"name": "phiC31",
+"result": {
+"value": [
+{
+"name": "phiC31",
+"site1": "AAaaTTC",
+"site1_name": "s1",
+"site2": "CCaaTTC",
+"site2_name": "s2"
+}
+]
+},
+"site1": "AAaaTTC",
+"site2": "CCaaTTC"
+},
+{
+"fn": "reverse",
+"names": [
+"site1",
+"site2"
+],
+"result": {
+"value": "Recombinase(site1=AAaaTTC, site2=CCaaTTC, site1_name=site12, site2_name=site21)"
+},
+"site1": "AAaaTTC",
+"site2": "CCaaTTC"
+},
+{
+"fn": "reverse",
+"names": [
+"attB",
+"attP"
+],
+"result": {
+"value": "Recombinase(site1=AAaaTTC, site2=CCaaTTC, site1_name=attR, site2_name=attL)"
+},
+"site1": "AAaaTTC",
+"site2": "CCaaTTC"
+},
+{
+"fn": "reverse",
+"names": [
+"attP",
+"attB"
+],
+"result": {
+"value": "Recombinase(site1=AAaaTTC, site2=CCaaTTC, site1_name=attL, site2_name=attR)"
+},
+"site1": "AAaaTTC",
+"site2": "CCaaTTC"
+},
+{
+"fn": "reverse",
+"names": [
+"attL",
+"attR"
+],
+"result": {
+"value": "Recombinase(site1=AAaaTTC, site2=CCaaTTC, site1_name=attP, site2_name=attB)"
+},
+"site1": "AAaaTTC",
+"site2": "CCaaTTC"
+},
+{
+"fn": "reverse",
+"names": [
+"attR",
+"attL"
+],
+"result": {
+"value": "Recombinase(site1=AAaaTTC, site2=CCaaTTC, site1_name=attB, site2_name=attP)"
+},
+"site1": "AAaaTTC",
+"site2": "CCaaTTC"
+},
+{
+"fn": "reverse_named",
+"names": [
+"a",
+"b"
+],
+"result": {
+"value": "Recombinase(site1=AAaaTTC, site2=CCaaTTC, site1_name=x, site2_name=y)"
+},
+"site1": "AAaaTTC",
+"site2": "CCaaTTC"
+},
+{
+"fn": "model",
+"name": "",
+"result": {
+"value": [
+{
+"name": "",
+"site1": "GAccACC",
+"site1_name": "s1",
+"site2": "TCccAAC",
+"site2_name": "s2"
+}
+]
+},
+"site1": "GAccACC",
+"site2": "TCccAAC"
+},
+{
+"fn": "model",
+"name": "phiC31",
+"result": {
+"value": [
+{
+"name": "phiC31",
+"site1": "GAccACC",
+"site1_name": "s1",
+"site2": "TCccAAC",
+"site2_name": "s2"
+}
+]
+},
+"site1": "GAccACC",
+"site2": "TCccAAC"
+},
+{
+"fn": "reverse",
+"names": [
+"site1",
+"site2"
+],
+"result": {
+"value": "Recombinase(site1=GAccAAC, site2=TCccACC, site1_name=site12, site2_name=site21)"
+},
+"site1": "GAccACC",
+"site2": "TCccAAC"
+},
+{
+"fn": "reverse",
+"names": [
+"attB",
+"attP"
+],
+"result": {
+"value": "Recombinase(site1=GAccAAC, site2=TCccACC, site1_name=attR, site2_name=attL)"
+},
+"site1": "GAccACC",
+"site2": "TCccAAC"
+},
+{
+"fn": "reverse",
+"names": [
+"attP",
+"attB"
+],
+"result": {
+"value": "Recombinase(site1=GAccAAC, site2=TCccACC, site1_name=attL, site2_name=attR)"
+},
+"site1": "GAccACC",
+"site2": "TCccAAC"
+},
+{
+"fn": "reverse",
+"names": [
+"attL",
+"attR"
+],
+"result": {
+"value": "Recombinase(site1=GAccAAC, site2=TCccACC, site1_name=attP, site2_name=attB)"
+},
+"site1": "GAccACC",
+"site2": "TCccAAC"
+},
+{
+"fn": "reverse",
+"names": [
+"attR",
+"attL"
+],
+"result": {
+"value": "Recombinase(site1=GAccAAC, site2=TCccACC, site1_name=attB, site2_name=attP)"
+},
+"site1": "GAccACC",
+"site2": "TCccAAC"
+},
+{
+"fn": "reverse_named",
+"names": [
+"a",
+"b"
+],
+"result": {
+"value": "Recombinase(site1=GAccAAC, site2=TCccACC, site1_name=x, site2_name=y)"
+},
+"site1": "GAccACC",
+"site2": "TCccAAC"
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[6:19](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[6:19](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s1",
+[
+"[6:19](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": [
+[
+15,
+2,
+2
+]
+]
+},
+"site1": "ATGCCCTAAaaTT",
+"site2": "AAaaTTTTTTTCCCT",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "TCACTCATGCCCTAAAATTTACGC"
+},
+"y": {
+"circular": true,
+"features": [],
+"name": "y",
+"watson": "AAAATTTTTTTCCCTTCAAT"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[0:15](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[0:15](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s2",
+[
+"[0:15](+)",
+"[0:15](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": [
+[
+2,
+15,
+2
+]
+]
+},
+"site1": "ATGCCCTAAaaTT",
+"site2": "AAaaTTTTTTTCCCT",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": true,
+"features": [],
+"name": "y",
+"watson": "AAAATTTTTTTCCCTTCAAT"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "TCACTCATGCCCTAAAATTTACGC"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[6:19](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[6:19](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s1",
+[
+"[6:19](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": []
+},
+"site1": "ATGCCCTAAaaTT",
+"site2": "AAaaTTTTTTTCCCT",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "TCACTCATGCCCTAAAATTTACGC"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "TCACTCATGCCCTAAAATTTACGC"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[4:19](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[4:19](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s2",
+[
+"[4:19](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": [
+[
+6,
+12,
+2
+]
+]
+},
+"site1": "ATGCCCTAAaaTT",
+"site2": "AAaaTTTTTTTCCCT",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "x2",
+"watson": "ACCAAAAATTTTTTTCCCTCTGG"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "y2",
+"watson": "AAAATGCCCTAAAATTAAAAAAT"
+}
+},
+{
+"annotate": {
+"value": []
+},
+"annotate_twice": {
+"value": []
+},
+"find": {
+"value": []
+},
+"fn": "overlap",
+"result": {
+"value": []
+},
+"site1": "ATGCCCTAAaaTT",
+"site2": "AAaaTTTTTTTCCCT",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "none",
+"watson": "TCTCTAAACAAGCTTAAAATATTTCATTTA"
+},
+"y": {
+"circular": true,
+"features": [],
+"name": "y",
+"watson": "AAAATTTTTTTCCCTTCAAT"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[6:14](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[6:14](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[6:14](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[6:14](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s1",
+[
+"[6:14](+)"
+]
+],
+[
+"s2",
+[
+"[6:14](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": [
+[
+9,
+3,
+2
+]
+]
+},
+"site1": "ATGaaGTA",
+"site2": "ATGaaGTA",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "CATACTATGAAGTACAGCG"
+},
+"y": {
+"circular": true,
+"features": [],
+"name": "y",
+"watson": "ATGAAGTACCCCC"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[0:8](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[0:8](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[0:8](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[0:8](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s1",
+[
+"[0:8](+)",
+"[0:8](+)"
+]
+],
+[
+"s2",
+[
+"[0:8](+)",
+"[0:8](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": [
+[
+3,
+9,
+2
+]
+]
+},
+"site1": "ATGaaGTA",
+"site2": "ATGaaGTA",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": true,
+"features": [],
+"name": "y",
+"watson": "ATGAAGTACCCCC"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "CATACTATGAAGTACAGCG"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[6:14](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[6:14](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[6:14](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[6:14](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s1",
+[
+"[6:14](+)"
+]
+],
+[
+"s2",
+[
+"[6:14](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": [
+[
+9,
+9,
+2
+]
+]
+},
+"site1": "ATGaaGTA",
+"site2": "ATGaaGTA",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "CATACTATGAAGTACAGCG"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "CATACTATGAAGTACAGCG"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[4:12](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[4:12](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[4:12](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[4:12](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s1",
+[
+"[4:12](+)"
+]
+],
+[
+"s2",
+[
+"[4:12](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": [
+[
+7,
+6,
+2
+]
+]
+},
+"site1": "ATGaaGTA",
+"site2": "ATGaaGTA",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "x2",
+"watson": "TGACATGAAGTAGGTT"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "y2",
+"watson": "GCGATGAAGTAGATTGTC"
+}
+},
+{
+"annotate": {
+"value": []
+},
+"annotate_twice": {
+"value": []
+},
+"find": {
+"value": []
+},
+"fn": "overlap",
+"result": {
+"value": []
+},
+"site1": "ATGaaGTA",
+"site2": "ATGaaGTA",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "none",
+"watson": "GCGAAGATAACCTCCCGCCGTCGGACTCAG"
+},
+"y": {
+"circular": true,
+"features": [],
+"name": "y",
+"watson": "ATGAAGTACCCCC"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[6:16](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[6:16](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s1",
+[
+"[6:16](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": [
+[
+12,
+4,
+2
+]
+]
+},
+"site1": "ATGNNNaaTT",
+"site2": "CCNNaaTTGG",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "ACGTCAATGGCAAATTCAATT"
+},
+"y": {
+"circular": true,
+"features": [],
+"name": "y",
+"watson": "CCGAAATTGGCCGTT"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[0:10](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[0:10](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s2",
+[
+"[0:10](+)",
+"[0:10](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": [
+[
+4,
+12,
+2
+]
+]
+},
+"site1": "ATGNNNaaTT",
+"site2": "CCNNaaTTGG",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": true,
+"features": [],
+"name": "y",
+"watson": "CCGAAATTGGCCGTT"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "ACGTCAATGGCAAATTCAATT"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[6:16](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[6:16](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s1",
+[
+"[6:16](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": []
+},
+"site1": "ATGNNNaaTT",
+"site2": "CCNNaaTTGG",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "ACGTCAATGGCAAATTCAATT"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "ACGTCAATGGCAAATTCAATT"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[4:14](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[4:14](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s2",
+[
+"[4:14](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": [
+[
+8,
+9,
+2
+]
+]
+},
+"site1": "ATGNNNaaTT",
+"site2": "CCNNaaTTGG",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "x2",
+"watson": "ATGACCTTAATTGGAGGG"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "y2",
+"watson": "CTTATGTGTAATTTTGAGGG"
+}
+},
+{
+"annotate": {
+"value": []
+},
+"annotate_twice": {
+"value": []
+},
+"find": {
+"value": []
+},
+"fn": "overlap",
+"result": {
+"value": []
+},
+"site1": "ATGNNNaaTT",
+"site2": "CCNNaaTTGG",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "none",
+"watson": "CGTTTGCATTTTGTTGGCTAGGGGTTAAGT"
+},
+"y": {
+"circular": true,
+"features": [],
+"name": "y",
+"watson": "CCGAAATTGGCCGTT"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[6:13](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[6:13](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s1",
+[
+"[6:13](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": [
+[
+9,
+3,
+2
+]
+]
+},
+"site1": "AAAcgCG",
+"site2": "TTAcgATGA",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "GAACTGAAACGCGAGCCC"
+},
+"y": {
+"circular": true,
+"features": [],
+"name": "y",
+"watson": "TTACGATGAGGCTA"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[0:9](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[0:9](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s2",
+[
+"[0:9](+)",
+"[0:9](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": [
+[
+3,
+9,
+2
+]
+]
+},
+"site1": "AAAcgCG",
+"site2": "TTAcgATGA",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": true,
+"features": [],
+"name": "y",
+"watson": "TTACGATGAGGCTA"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "GAACTGAAACGCGAGCCC"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[6:13](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[6:13](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s1",
+[
+"[6:13](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": []
+},
+"site1": "AAAcgCG",
+"site2": "TTAcgATGA",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "GAACTGAAACGCGAGCCC"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "GAACTGAAACGCGAGCCC"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[4:13](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[4:13](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s2",
+[
+"[4:13](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": [
+[
+7,
+6,
+2
+]
+]
+},
+"site1": "AAAcgCG",
+"site2": "TTAcgATGA",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "x2",
+"watson": "GCAGTTACGATGACGTA"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "y2",
+"watson": "GCGAAACGCGAGTCGTA"
+}
+},
+{
+"annotate": {
+"value": []
+},
+"annotate_twice": {
+"value": []
+},
+"find": {
+"value": []
+},
+"fn": "overlap",
+"result": {
+"value": []
+},
+"site1": "AAAcgCG",
+"site2": "TTAcgATGA",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "none",
+"watson": "ATCAGGAGCGCAATGAGACCTGACCTTGCC"
+},
+"y": {
+"circular": true,
+"features": [],
+"name": "y",
+"watson": "TTACGATGAGGCTA"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[6:13](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[6:13](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s1",
+[
+"[6:13](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": [
+[
+8,
+2,
+2
+]
+]
+},
+"site1": "AAaaTTC",
+"site2": "CCaaTTC",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "CAGCGTAAAATTCTTTGT"
+},
+"y": {
+"circular": true,
+"features": [],
+"name": "y",
+"watson": "CCAATTCCCCCG"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[0:7](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[0:7](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s2",
+[
+"[0:7](+)",
+"[0:7](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": [
+[
+2,
+8,
+2
+]
+]
+},
+"site1": "AAaaTTC",
+"site2": "CCaaTTC",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": true,
+"features": [],
+"name": "y",
+"watson": "CCAATTCCCCCG"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "CAGCGTAAAATTCTTTGT"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[6:13](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[6:13](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s1",
+[
+"[6:13](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": []
+},
+"site1": "AAaaTTC",
+"site2": "CCaaTTC",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "CAGCGTAAAATTCTTTGT"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "CAGCGTAAAATTCTTTGT"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[4:11](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[4:11](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s2",
+[
+"[4:11](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": [
+[
+6,
+5,
+2
+]
+]
+},
+"site1": "AAaaTTC",
+"site2": "CCaaTTC",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "x2",
+"watson": "TCCACCAATTCCATT"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "y2",
+"watson": "GTGAAAATTCCGCTCTC"
+}
+},
+{
+"annotate": {
+"value": []
+},
+"annotate_twice": {
+"value": []
+},
+"find": {
+"value": []
+},
+"fn": "overlap",
+"result": {
+"value": []
+},
+"site1": "AAaaTTC",
+"site2": "CCaaTTC",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "none",
+"watson": "GTGGGGCCCTAAGAAGCACTGGCAGTCGAT"
+},
+"y": {
+"circular": true,
+"features": [],
+"name": "y",
+"watson": "CCAATTCCCCCG"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[6:13](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[6:13](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s1",
+[
+"[6:13](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": [
+[
+8,
+2,
+2
+]
+]
+},
+"site1": "GAccACC",
+"site2": "TCccAAC",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "TATGAGGACCACCAATAC"
+},
+"y": {
+"circular": true,
+"features": [],
+"name": "y",
+"watson": "TCCCAACGGGAT"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[0:7](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[0:7](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s2",
+[
+"[0:7](+)",
+"[0:7](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": [
+[
+2,
+8,
+2
+]
+]
+},
+"site1": "GAccACC",
+"site2": "TCccAAC",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": true,
+"features": [],
+"name": "y",
+"watson": "TCCCAACGGGAT"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "TATGAGGACCACCAATAC"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[6:13](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[6:13](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s1",
+[
+"[6:13](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": []
+},
+"site1": "GAccACC",
+"site2": "TCccAAC",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "TATGAGGACCACCAATAC"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "x",
+"watson": "TATGAGGACCACCAATAC"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[4:11](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[4:11](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s2",
+[
+"[4:11](+)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": [
+[
+6,
+5,
+2
+]
+]
+},
+"site1": "GAccACC",
+"site2": "TCccAAC",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "x2",
+"watson": "TCAATCCCAACCAAA"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "y2",
+"watson": "CGTGACCACCGCACCGG"
+}
+},
+{
+"annotate": {
+"value": []
+},
+"annotate_twice": {
+"value": []
+},
+"find": {
+"value": []
+},
+"fn": "overlap",
+"result": {
+"value": []
+},
+"site1": "GAccACC",
+"site2": "TCccAAC",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "none",
+"watson": "TCATGGTTGTAGATGACTAAGACATGACCA"
+},
+"y": {
+"circular": true,
+"features": [],
+"name": "y",
+"watson": "TCCCAACGGGAT"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "join{[27:33](+), [0:7](+)}",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "join{[27:33](+), [0:7](+)}",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s1",
+[
+"join{[27:33](+), [0:7](+)}"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": [
+[
+3,
+5,
+2
+]
+]
+},
+"site1": "ATGCCCTAAaaTT",
+"site2": "AAaaTTTTTTTCCCT",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": true,
+"features": [],
+"name": "across",
+"watson": "TAAaaTTGATCCGATTTTGCATATCTAATGCCC"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "y",
+"watson": "AGCAAAATTTTTTTCCCTTCA"
+}
+},
+{
+"annotate": {
+"value": [
+{
+"loc": "[5:18](-)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"annotate_twice": {
+"value": [
+{
+"loc": "[5:18](-)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"find": {
+"value": [
+[
+"s1",
+[
+"[5:18](-)"
+]
+]
+]
+},
+"fn": "overlap",
+"result": {
+"value": []
+},
+"site1": "ATGCCCTAAaaTT",
+"site2": "AAaaTTTTTTTCCCT",
+"untouched": {
+"value": []
+},
+"x": {
+"circular": false,
+"features": [],
+"name": "rc",
+"watson": "AACCAAATTTTAGGGCATGTTAT"
+},
+"y": {
+"circular": false,
+"features": [],
+"name": "y",
+"watson": "CGGAAAATTTTTTTCCCTGCT"
+}
+},
+{
+"fn": "annotate_existing",
+"result": {
+"value": [
+{
+"loc": "[5:18](+)",
+"qualifiers": {
+"label": [
+"site1"
+]
+},
+"type": "protein_bind"
+}
+]
+},
+"site1": "ATGCCCTAAaaTT",
+"site2": "AAaaTTTTTTTCCCT",
+"x": {
+"circular": false,
+"features": [],
+"name": "already",
+"watson": "CCTATATGCCCTAAAATTTCTGC"
+}
+}
+],
+"regex": [
+{
+"fn": "compute_regex_site",
+"result": {
+"value": "(?i)ATAACTTCGTATA[GATC][GATC][GATC]TA[GATC][GATC][GATC]TATACGAAGTTAT"
+},
+"site": "ATAACTTCGTATANNNTANNNTATACGAAGTTAT"
+},
+{
+"fn": "compute_regex_site",
+"result": {
+"value": "(?i)C[ACT][AT][ACG]T[AT]TGTACAAAAAA[GATC][GATC][GATC]G"
+},
+"site": "CHWVTWTgtacaaaAAANNNG"
+},
+{
+"fn": "compute_regex_site",
+"result": {
+"value": "(?i)ATGCCCTAAAATT"
+},
+"site": "ATGCCCTAAaaTT"
+},
+{
+"fn": "compute_regex_site",
+"result": {
+"value": "(?i)ACGT"
+},
+"site": "acgt"
+},
+{
+"fn": "compute_regex_site",
+"result": {
+"value": "(?i)ACGT[GATC]"
+},
+"site": "ACGTN"
+},
+{
+"fn": "compute_regex_site",
+"result": {
+"value": "(?i)[GATC][GATC][GATC][GATC]"
+},
+"site": "NNNN"
+},
+{
+"fn": "compute_regex_site",
+"result": {
+"value": "(?i)[AG][CT][AC][GT][CG][AT][ACT][CGT][ACG][AGT]"
+},
+"site": "RYMKSWHBVD"
+},
+{
+"fn": "compute_regex_site",
+"result": {
+"value": "(?i)ATGCCCTAAAATTTTTTTCCCT"
+},
+"site": "ATGCCCTAAaaTTTTTTTCCCT"
+},
+{
+"fn": "compute_regex_site",
+"result": {
+"value": "(?i)[GATC]"
+},
+"site": "X"
+},
+{
+"fn": "compute_regex_site",
+"result": {
+"value": "(?i)"
+},
+"site": ""
+},
+{
+"fn": "compute_regex_site",
+"result": {
+"value": "(?i)GATC"
+},
+"site": "gatc"
+},
+{
+"fn": "dseqrecord_finditer",
+"pattern": "(?i)[AT][AT][AC][AC][CG]TTCGTATA[GATC][GATC][GATC]TA[GATC][GATC][GATC]TATACGAA[CG][GT][GT][AT][AT]",
+"result": {
+"value": [
+[
+3,
+37,
+"ATAACTTCGTATAGCATACATTATACGAAGTTAT"
+]
+]
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "name",
+"watson": "aaaATAACTTCGTATAGCATACATTATACGAAGTTATccc"
+}
+},
+{
+"fn": "dseqrecord_finditer",
+"pattern": "(?i)[AT][AT][AC][AC][CG]TTCGTATA[GATC][GATC][GATC]TA[GATC][GATC][GATC]TATACGAA[CG][GT][GT][AT][AT]",
+"result": {
+"value": [
+[
+3,
+37,
+"ATAACTTCGTATAGCATACATTATACGAAGTTAT"
+]
+]
+},
+"seq": {
+"circular": true,
+"features": [],
+"name": "name",
+"watson": "aaaATAACTTCGTATAGCATACATTATACGAAGTTATccc"
+}
+},
+{
+"fn": "dseqrecord_finditer",
+"pattern": "(?i)[AT][AT][AC][AC][CG]TTCGTATA[GATC][GATC][GATC]TA[GATC][GATC][GATC]TATACGAA[CG][GT][GT][AT][AT]",
+"result": {
+"value": [
+[
+19,
+53,
+"ATAACTTCGTATAGCATACATTATACGAAGTTAT"
+]
+]
+},
+"seq": {
+"circular": true,
+"features": [],
+"name": "name",
+"watson": "TTATACGAAGTTATcccccATAACTTCGTATAGCATACA"
+}
+},
+{
+"fn": "dseqrecord_finditer",
+"pattern": "(?i)[AT][AT][AC][AC][CG]TTCGTATA[GATC][GATC][GATC]TA[GATC][GATC][GATC]TATACGAA[CG][GT][GT][AT][AT]",
+"result": {
+"value": []
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "name",
+"watson": "TTATACGAAGTTATcccccATAACTTCGTATAGCATACA"
+}
+},
+{
+"fn": "dseqrecord_finditer",
+"pattern": "(?i)ACGT",
+"result": {
+"value": [
+[
+0,
+4,
+"ACGT"
+],
+[
+4,
+8,
+"ACGT"
+],
+[
+8,
+12,
+"ACGT"
+]
+]
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "name",
+"watson": "ACGTACGTACGT"
+}
+},
+{
+"fn": "dseqrecord_finditer",
+"pattern": "(?i)ACGT",
+"result": {
+"value": [
+[
+0,
+4,
+"ACGT"
+],
+[
+4,
+8,
+"ACGT"
+],
+[
+8,
+12,
+"ACGT"
+],
+[
+12,
+16,
+"ACGT"
+]
+]
+},
+"seq": {
+"circular": true,
+"features": [],
+"name": "name",
+"watson": "ACGTACGTACGT"
+}
+},
+{
+"fn": "dseqrecord_finditer",
+"pattern": "(?i)[GATC]CGT",
+"result": {
+"value": [
+[
+0,
+4,
+"acgt"
+],
+[
+4,
+8,
+"ACGT"
+],
+[
+8,
+12,
+"acgt"
+]
+]
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "name",
+"watson": "acgtACGTacgt"
+}
+},
+{
+"fn": "dseqrecord_finditer",
+"pattern": "(?i)AAAAAAAA",
+"result": {
+"value": []
+},
+"seq": {
+"circular": false,
+"features": [],
+"name": "name",
+"watson": "AAAA"
+}
+},
+{
+"fn": "dseqrecord_finditer",
+"pattern": "(?i)AAAAAAAA",
+"result": {
+"value": [
+[
+0,
+8,
+"AAAAAAAA"
+]
+]
+},
+"seq": {
+"circular": true,
+"features": [],
+"name": "name",
+"watson": "AAAA"
+}
+},
+{
+"fn": "dseqrecord_finditer",
+"pattern": "(?i)TTT",
+"result": {
+"value": [
+[
+0,
+3,
+"TTT"
+],
+[
+3,
+6,
+"TTT"
+],
+[
+6,
+9,
+"TTT"
+]
+]
+},
+"seq": {
+"circular": true,
+"features": [],
+"name": "name",
+"watson": "TTTTTT"
+}
+}
+],
+"tables": [
+{
+"name": "loxP",
+"result": {
+"value": {
+"LOXP_SEQUENCE": "ATAACTTCGTATAGCATACATTATACGAAGTTAT",
+"ambiguous_base_dict": {
+"A": "A",
+"AC": "M",
+"ACG": "V",
+"ACGT": "N",
+"ACT": "H",
+"AG": "R",
+"AGT": "D",
+"AT": "W",
+"C": "C",
+"CG": "S",
+"CGT": "B",
+"CT": "Y",
+"G": "G",
+"GT": "K",
+"N": "N",
+"T": "T"
+},
+"loxP_consensus": "WWMMSTTCGTATANNNTANNNTATACGAASKKWW",
+"loxP_dict": {
+"lox66": "ATAACTTCGTATANNNTANNNTATACGAACGGTA",
+"lox71": "TACCGTTCGTATANNNTANNNTATACGAAGTTAT",
+"loxP": "ATAACTTCGTATANNNTANNNTATACGAAGTTAT",
+"loxP_mutant": "TACCGTTCGTATANNNTANNNTATACGAACGGTA"
+},
+"loxP_regex": [
+"(?i)[AT][AT][AC][AC][CG]TTCGTATA[GATC][GATC][GATC]TA[GATC][GATC][GATC]TATACGAA[CG][GT][GT][AT][AT]",
+"(?i)[AT][AT][AC][AC][CG]TTCGTATA[GATC][GATC][GATC]TA[GATC][GATC][GATC]TATACGAA[CG][GT][GT][AT][AT]"
+],
+"loxP_sequences": [
+"ATAACTTCGTATANNNTANNNTATACGAAGTTAT",
+"ATAACTTCGTATANNNTANNNTATACGAACGGTA",
+"TACCGTTCGTATANNNTANNNTATACGAAGTTAT"
+],
+"regex_dict": {
+"lox66": {
+"forward_regex": "(?i)ATAACTTCGTATA[GATC][GATC][GATC]TA[GATC][GATC][GATC]TATACGAACGGTA",
+"reverse_regex": "(?i)TACCGTTCGTATA[GATC][GATC][GATC]TA[GATC][GATC][GATC]TATACGAAGTTAT"
+},
+"lox71": {
+"forward_regex": "(?i)TACCGTTCGTATA[GATC][GATC][GATC]TA[GATC][GATC][GATC]TATACGAAGTTAT",
+"reverse_regex": "(?i)ATAACTTCGTATA[GATC][GATC][GATC]TA[GATC][GATC][GATC]TATACGAACGGTA"
+},
+"loxP": {
+"forward_regex": "(?i)ATAACTTCGTATA[GATC][GATC][GATC]TA[GATC][GATC][GATC]TATACGAAGTTAT",
+"reverse_regex": null
+},
+"loxP_mutant": {
+"forward_regex": "(?i)TACCGTTCGTATA[GATC][GATC][GATC]TA[GATC][GATC][GATC]TATACGAACGGTA",
+"reverse_regex": null
+}
+}
+}
+}
+},
+{
+"name": "gateway",
+"result": {
+"value": {
+"BP": {
+"conservative": [
+[
+"CHWVTWTgtacaaaAAANNNG",
+"AAAWWAWKRWTTTWWTTTGACTGATAGTGACCTGTTCGTTGCAACAMATTGATRAGCAATGCTTTYTTATAATGCCMASTTTgtacaaaAAAGYWGAACGAGAARCGTAAARTGATATAAATATCAATATATTAAATTAGAYTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATSCAGTCACTATGAAYCAACTACTTAGATGGTATTAGTGACCTGTA",
+"attB1",
+"attP1",
+""
+],
+[
+"CHWVTWTgtacaagAAANNNG",
+"AAAWWAWKRWTTTWWTTTGACTGATAGTGACCTGTTCGTTGCAACAMATTGATRAGCAATGCTTTYTTATAATGCCMASTTTgtacaagAAAGYWGAACGAGAARCGTAAARTGATATAAATATCAATATATTAAATTAGAYTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATSCAGTCACTATGAAYCAACTACTTAGATGGTATTAGTGACCTGTA",
+"attB2",
+"attP2",
+""
+],
+[
+"CHWVTWTgtataatAAANNNG",
+"AAAWWAWKRWTTTWWTTTGACTGATAGTGACCTGTTCGTTGCAACAMATTGATRAGCAATGCTTTYTTATAATGCCMASTTTgtataatAAAGYWGAACGAGAARCGTAAARTGATATAAATATCAATATATTAAATTAGAYTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATSCAGTCACTATGAAYCAACTACTTAGATGGTATTAGTGACCTGTA",
+"attB3",
+"attP3",
+""
+],
+[
+"CHWVTWTgtatagaAAANNNG",
+"AAAWWAWKRWTTTWWTTTGACTGATAGTGACCTGTTCGTTGCAACAMATTGATRAGCAATGCTTTYTTATAATGCCMASTTTgtatagaAAAGYWGAACGAGAARCGTAAARTGATATAAATATCAATATATTAAATTAGAYTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATSCAGTCACTATGAAYCAACTACTTAGATGGTATTAGTGACCTGTA",
+"attB4",
+"attP4",
+""
+],
+[
+"CHWVTWTgtatacaAAANNNG",
+"AAAWWAWKRWTTTWWTTTGACTGATAGTGACCTGTTCGTTGCAACAMATTGATRAGCAATGCTTTYTTATAATGCCMASTTTgtatacaAAAGYWGAACGAGAARCGTAAARTGATATAAATATCAATATATTAAATTAGAYTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATSCAGTCACTATGAAYCAACTACTTAGATGGTATTAGTGACCTGTA",
+"attB5",
+"attP5",
+""
+]
+],
+"greedy": [
+[
+"CHWVTWTgtacaaaAAANNNG",
+"VAAWWAWKRWTTTWWTTYGACTGATAGTGACCTGTWCGTYGMAACAVATTGATRAGCAATKMTTTYYTATAWTGHCMASTWTgtacaaaAAAGYWGARCGAGAARCGTAARRTGATATAAATATCAATATATTAAATTAGAYTTTGCATAAAAAACAGACTACATAATRCTGTAARACACAACATATBCAGTCV",
+"attB1",
+"attP1",
+""
+],
+[
+"CHWVTWTgtacaagAAANNNG",
+"VAAWWAWKRWTTTWWTTYGACTGATAGTGACCTGTWCGTYGMAACAVATTGATRAGCAATKMTTTYYTATAWTGHCMASTWTgtacaagAAAGYWGARCGAGAARCGTAARRTGATATAAATATCAATATATTAAATTAGAYTTTGCATAAAAAACAGACTACATAATRCTGTAARACACAACATATBCAGTCV",
+"attB2",
+"attP2",
+""
+],
+[
+"CHWVTWTgtataatAAANNNG",
+"VAAWWAWKRWTTTWWTTYGACTGATAGTGACCTGTWCGTYGMAACAVATTGATRAGCAATKMTTTYYTATAWTGHCMASTWTgtataatAAAGYWGARCGAGAARCGTAARRTGATATAAATATCAATATATTAAATTAGAYTTTGCATAAAAAACAGACTACATAATRCTGTAARACACAACATATBCAGTCV",
+"attB3",
+"attP3",
+""
+],
+[
+"CHWVTWTgtatagaAAANNNG",
+"VAAWWAWKRWTTTWWTTYGACTGATAGTGACCTGTWCGTYGMAACAVATTGATRAGCAATKMTTTYYTATAWTGHCMASTWTgtatagaAAAGYWGARCGAGAARCGTAARRTGATATAAATATCAATATATTAAATTAGAYTTTGCATAAAAAACAGACTACATAATRCTGTAARACACAACATATBCAGTCV",
+"attB4",
+"attP4",
+""
+],
+[
+"CHWVTWTgtatacaAAANNNG",
+"VAAWWAWKRWTTTWWTTYGACTGATAGTGACCTGTWCGTYGMAACAVATTGATRAGCAATKMTTTYYTATAWTGHCMASTWTgtatacaAAAGYWGARCGAGAARCGTAARRTGATATAAATATCAATATATTAAATTAGAYTTTGCATAAAAAACAGACTACATAATRCTGTAARACACAACATATBCAGTCV",
+"attB5",
+"attP5",
+""
+]
+]
+},
+"LR": {
+"conservative": [
+[
+"VAAWWAWKRWTTTWWTTYGACTGATAGTGACCTGTWCGTYGMAACAVATTGATRAGCAATKMTTTYYTATAWTGHCMASTWTgtacaaaAAANNNG",
+"CHWVTWTgtacaaaAAAGYWGARCGAGAARCGTAARRTGATATAAATATCAATATATTAAATTAGAYTTTGCATAAAAAACAGACTACATAATRCTGTAARACACAACATATBCAGTCV",
+"attL1",
+"attR1",
+""
+],
+[
+"VAAWWAWKRWTTTWWTTYGACTGATAGTGACCTGTWCGTYGMAACAVATTGATRAGCAATKMTTTYYTATAWTGHCMASTWTgtacaagAAANNNG",
+"CHWVTWTgtacaagAAAGYWGARCGAGAARCGTAARRTGATATAAATATCAATATATTAAATTAGAYTTTGCATAAAAAACAGACTACATAATRCTGTAARACACAACATATBCAGTCV",
+"attL2",
+"attR2",
+""
+],
+[
+"VAAWWAWKRWTTTWWTTYGACTGATAGTGACCTGTWCGTYGMAACAVATTGATRAGCAATKMTTTYYTATAWTGHCMASTWTgtataatAAANNNG",
+"CHWVTWTgtataatAAAGYWGARCGAGAARCGTAARRTGATATAAATATCAATATATTAAATTAGAYTTTGCATAAAAAACAGACTACATAATRCTGTAARACACAACATATBCAGTCV",
+"attL3",
+"attR3",
+""
+],
+[
+"VAAWWAWKRWTTTWWTTYGACTGATAGTGACCTGTWCGTYGMAACAVATTGATRAGCAATKMTTTYYTATAWTGHCMASTWTgtatagaAAANNNG",
+"CHWVTWTgtatagaAAAGYWGARCGAGAARCGTAARRTGATATAAATATCAATATATTAAATTAGAYTTTGCATAAAAAACAGACTACATAATRCTGTAARACACAACATATBCAGTCV",
+"attL4",
+"attR4",
+""
+],
+[
+"VAAWWAWKRWTTTWWTTYGACTGATAGTGACCTGTWCGTYGMAACAVATTGATRAGCAATKMTTTYYTATAWTGHCMASTWTgtatacaAAANNNG",
+"CHWVTWTgtatacaAAAGYWGARCGAGAARCGTAARRTGATATAAATATCAATATATTAAATTAGAYTTTGCATAAAAAACAGACTACATAATRCTGTAARACACAACATATBCAGTCV",
+"attL5",
+"attR5",
+""
+]
+],
+"greedy": [
+[
+"VAAWWAWKRWTTTWWTTYGACTGATAGTGACCTGTWCGTYGMAACAVATTGATRAGCAATKMTTTYYTATAWTGHCMASTWTgtacaaaAAANNNG",
+"CHWVTWTgtacaaaAAAGYWGARCGAGAARCGTAARRTGATATAAATATCAATATATTAAATTAGAYTTTGCATAAAAAACAGACTACATAATRCTGTAARACACAACATATBCAGTCV",
+"attL1",
+"attR1",
+""
+],
+[
+"VAAWWAWKRWTTTWWTTYGACTGATAGTGACCTGTWCGTYGMAACAVATTGATRAGCAATKMTTTYYTATAWTGHCMASTWTgtacaagAAANNNG",
+"CHWVTWTgtacaagAAAGYWGARCGAGAARCGTAARRTGATATAAATATCAATATATTAAATTAGAYTTTGCATAAAAAACAGACTACATAATRCTGTAARACACAACATATBCAGTCV",
+"attL2",
+"attR2",
+""
+],
+[
+"VAAWWAWKRWTTTWWTTYGACTGATAGTGACCTGTWCGTYGMAACAVATTGATRAGCAATKMTTTYYTATAWTGHCMASTWTgtataatAAANNNG",
+"CHWVTWTgtataatAAAGYWGARCGAGAARCGTAARRTGATATAAATATCAATATATTAAATTAGAYTTTGCATAAAAAACAGACTACATAATRCTGTAARACACAACATATBCAGTCV",
+"attL3",
+"attR3",
+""
+],
+[
+"VAAWWAWKRWTTTWWTTYGACTGATAGTGACCTGTWCGTYGMAACAVATTGATRAGCAATKMTTTYYTATAWTGHCMASTWTgtatagaAAANNNG",
+"CHWVTWTgtatagaAAAGYWGARCGAGAARCGTAARRTGATATAAATATCAATATATTAAATTAGAYTTTGCATAAAAAACAGACTACATAATRCTGTAARACACAACATATBCAGTCV",
+"attL4",
+"attR4",
+""
+],
+[
+"VAAWWAWKRWTTTWWTTYGACTGATAGTGACCTGTWCGTYGMAACAVATTGATRAGCAATKMTTTYYTATAWTGHCMASTWTgtatacaAAANNNG",
+"CHWVTWTgtatacaAAAGYWGARCGAGAARCGTAARRTGATATAAATATCAATATATTAAATTAGAYTTTGCATAAAAAACAGACTACATAATRCTGTAARACACAACATATBCAGTCV",
+"attL5",
+"attR5",
+""
+]
+]
+}
+}
+}
+},
+{
+"name": "cas9",
+"result": {
+"value": {
+"fst3": -3,
+"fst5": 17,
+"ovhg": 0,
+"pam": ".GG",
+"scaffold": "GTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGG",
+"size": 20
+}
+}
+}
+]
+}

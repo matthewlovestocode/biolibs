@@ -11,9 +11,9 @@
  * measured from its atoms, its atoms rebuilt from the angles, and the angles recovered from a distance
  * plot plus the chirality signs a plot cannot carry.
  *
- * Not ported at all: `ic_rebuild` and the PIC format, `PICIO`, `SCADIO`, `HSExposure`, `ResidueDepth`,
- * `FragmentMapper`, `cealign`, `PDBMLParser`, `binary_cif`/MMTF, and the four that need an external
- * program or the internet (`DSSP`, `NACCESS`, `PDBList`, `alphafold_db`).
+ * Not ported at all: `ic_rebuild` and the PIC format, `PICIO`, `SCADIO`, `FragmentMapper`, `cealign`
+ * (whose work is done by a C++ extension, `ccealign`), `PDBMLParser`, `binary_cif`/MMTF, and the four that
+ * need an external program or the internet (`DSSP`, `NACCESS`, `PDBList`, `alphafold_db`).
  *
  * - `exceptions.ts`: `PDBConstructionException` and friends
  * - `entity.ts`, `atom.ts`, `residue.ts`, `chain.ts`: the hierarchy — `Entity`, `Atom`, `Residue`,
@@ -30,6 +30,11 @@
  *   `KDTree`, `NeighborSearch`, `unfoldEntities`, `ShrakeRupley`
  * - `pdb-data.ts`, `aa-codes.ts`: the residue-name tables (generated from `Bio.Data.PDBData`) and
  *   `isAa` / `isNucleic`
+ * - `property-map.ts`, `hs-exposure.ts`: `AbstractPropertyMap` and the three measures of how buried a
+ *   residue is — `HSExposureCA`, `HSExposureCB`, `ExposureCN`
+ * - `structure-alignment.ts`, `qcprot.ts`, `dice.ts`: `StructureAlignment`, which matches the residues of
+ *   two structures through an alignment of their sequences; `QCPSuperimposer`, which superimposes without a
+ *   singular value decomposition; and `extract`, one stretch of one chain on its own
  * - `pyformat.ts`: the Python `%`-format helpers the writers need to line up their columns
  * - `internal-coords/`: a chain as bond lengths, angles and dihedrals, and back again
  *
@@ -56,6 +61,11 @@ export * from "./mmcifio.js";
 export * from "./vectors.js";
 export * from "./rotations.js";
 export * from "./homog.js";
+export * from "./property-map.js";
+export * from "./hs-exposure.js";
+export * from "./structure-alignment.js";
+export * from "./dice.js";
+export * from "./qcprot.js";
 export * from "./pdb-data.js";
 export * from "./aa-codes.js";
 export * from "./polypeptide.js";

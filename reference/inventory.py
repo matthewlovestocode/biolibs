@@ -21,6 +21,19 @@ PNS = importlib.import_module('Bio.PDB.NeighborSearch')
 PKD = importlib.import_module('Bio.PDB.kdtrees')
 PSel = importlib.import_module('Bio.PDB.Selection')
 PSup = importlib.import_module('Bio.PDB.Superimposer')
+PAPM = importlib.import_module('Bio.PDB.AbstractPropertyMap')
+PHSE = importlib.import_module('Bio.PDB.HSExposure')
+PSA = importlib.import_module('Bio.PDB.StructureAlignment')
+PDice = importlib.import_module('Bio.PDB.Dice')
+PQCP = importlib.import_module('Bio.PDB.qcprot')
+SCOPMod = importlib.import_module('Bio.SCOP')
+SCOPSub = {n: importlib.import_module('Bio.SCOP.' + n) for n in ('Cla', 'Des', 'Dom', 'Hie', 'Raf', 'Residues')}
+PhenMod = importlib.import_module('Bio.phenotype')
+PhenMicro = importlib.import_module('Bio.phenotype.phen_micro')
+PhenFit = importlib.import_module('Bio.phenotype.pm_fitting')
+CAlign = importlib.import_module('Bio.codonalign')
+CASeq = importlib.import_module('Bio.codonalign.codonseq')
+CAAln = importlib.import_module('Bio.codonalign.codonalignment')
 SVDMod = importlib.import_module('Bio.SVDSuperimposer')
 AIMod = importlib.import_module('Bio.Align.AlignInfo')
 PBT = importlib.import_module('Bio.Phylo.BaseTree')
@@ -187,6 +200,55 @@ inv = {
   "Bio.PDB.kdtrees": {"classes": {c: members(getattr(PKD, c)) for c in ("KDTree", "Point", "Neighbor")}},
   "Bio.PDB.Selection": {"functions": funcs(PSel)},
   "Bio.PDB.SASA": {"classes": {"ShrakeRupley": members(PSASA.ShrakeRupley)}},
+  # The three shapes a property map answers in, and the three measures of how buried a residue is.
+  # `own` keeps the dunders a port has to match but not `__len__`, which a property map does define.
+  "Bio.PDB.AbstractPropertyMap": {"classes": {c: {**own(getattr(PAPM, c)),
+                                                 **({"__len__": _sig(getattr(PAPM, c).__len__)} if "__len__" in vars(getattr(PAPM, c)) else {})}
+                                              for c in ("AbstractPropertyMap", "AbstractResiduePropertyMap", "AbstractAtomPropertyMap")}},
+  "Bio.PDB.HSExposure": {"classes": {c: own(getattr(PHSE, c)) for c in ("HSExposureCA", "HSExposureCB", "ExposureCN")}},
+  # Comparing two structures: the residue mapping, the superposition it rests on, and cutting one up.
+  "Bio.PDB.StructureAlignment": {"classes": {"StructureAlignment": own(PSA.StructureAlignment)}},
+  "Bio.PDB.qcprot": {"functions": funcs(PQCP), "classes": {"QCPSuperimposer": own(PQCP.QCPSuperimposer)}},
+  "Bio.PDB.Dice": {"functions": funcs(PDice), "classes": {"ChainSelector": own(PDice.ChainSelector)}},
+  # Codon alignments. `own` reads `vars(cls)`, where a classmethod is not callable and `__add__` is not
+  # one of the dunders it keeps, so the two constructors and the addition are asked for by name.
+  "Bio.codonalign": {"functions": funcs(CAlign)},
+  "Bio.codonalign.codonseq": {"functions": funcs(CASeq),
+                              "classes": {"CodonSeq": {**own(CASeq.CodonSeq),
+                                                       "from_seq": _sig(CASeq.CodonSeq.from_seq)}}},
+  "Bio.codonalign.codonalignment": {"functions": funcs(CAAln),
+                                    "classes": {"CodonAlignment": {**own(CAAln.CodonAlignment),
+                                                                   "__add__": _sig(CAAln.CodonAlignment.__add__),
+                                                                   "from_msa": _sig(CAAln.CodonAlignment.from_msa)}}},
+  # The SCOP hierarchy. `Domain` lists only what it defines, since everything it inherits is on `Node`;
+  # the records and the two index classes are plain or subclass `dict`, so they are listed the same way.
+  "Bio.SCOP": {"functions": funcs(SCOPMod),
+               "classes": {"Scop": members(SCOPMod.Scop), "Node": members(SCOPMod.Node),
+                           "Domain": own(SCOPMod.Domain), "Astral": members(SCOPMod.Astral)}},
+  "Bio.SCOP.Cla": {"functions": funcs(SCOPSub["Cla"]),
+                   "classes": {"Record": own(SCOPSub["Cla"].Record), "Index": own(SCOPSub["Cla"].Index)}},
+  "Bio.SCOP.Des": {"functions": funcs(SCOPSub["Des"]), "classes": {"Record": own(SCOPSub["Des"].Record)}},
+  "Bio.SCOP.Dom": {"functions": funcs(SCOPSub["Dom"]), "classes": {"Record": own(SCOPSub["Dom"].Record)}},
+  "Bio.SCOP.Hie": {"functions": funcs(SCOPSub["Hie"]), "classes": {"Record": own(SCOPSub["Hie"].Record)}},
+  "Bio.SCOP.Raf": {"functions": funcs(SCOPSub["Raf"]),
+                   "classes": {"SeqMap": members(SCOPSub["Raf"].SeqMap), "Res": own(SCOPSub["Raf"].Res),
+                               "SeqMapIndex": own(SCOPSub["Raf"].SeqMapIndex)}},
+  "Bio.SCOP.Residues": {"classes": {"Residues": own(SCOPSub["Residues"].Residues)}},
+  # Phenotype Microarray data. `as_handle` is Bio.File's, re-exported, so only this module's own three
+  # functions are listed; the two records list what they define, which is every operator they support.
+  "Bio.phenotype": {"functions": {n: v for n, v in funcs(PhenMod).items() if n != "as_handle"}},
+  "Bio.phenotype.phen_micro": {"functions": funcs(PhenMicro),
+                               "classes": {"PlateRecord": {**own(PhenMicro.PlateRecord),
+                                                           **{n: _sig(getattr(PhenMicro.PlateRecord, n))
+                                                              for n in ("__setitem__", "__delitem__",
+                                                                        "__len__", "__add__", "__sub__")}},
+                                           "WellRecord": {**own(PhenMicro.WellRecord),
+                                                          **{n: _sig(getattr(PhenMicro.WellRecord, n))
+                                                             for n in ("__setitem__", "__len__",
+                                                                       "__add__", "__sub__")}},
+                                           "JsonWriter": own(PhenMicro.JsonWriter)}},
+  "Bio.phenotype.pm_fitting": {"functions": {n: v for n, v in funcs(PhenFit).items()
+                                             if n not in ("curve_fit", "trapezoid")}},
   "Bio.Restriction": {"classes": {**{c: members(getattr(RR, c)) for c in ("FormattedSeq", "RestrictionType", "AbstractCut", "NoCut", "OneCut", "TwoCuts", "Meth_Dep", "Meth_Undep", "Palindromic",
                                   "NonPalindromic", "Unknown", "Blunt", "Ov5", "Ov3", "Defined", "Ambiguous", "NotDefined", "Commercially_available", "Not_available", "RestrictionBatch", "Analysis")},
                                   "PrintFormat": members(RPF.PrintFormat)}},

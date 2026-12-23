@@ -18,16 +18,20 @@ biolibs is a set of small, dependency-free TypeScript libraries for bioinformati
 | `@biolibs/searchio` | `Bio.SearchIO`: the object model — `QueryResult`, `Hit`, `HSP`, `HSPFragment` — and `parse`, `read`, `write`, `convert`, `toDict` over every format Biopython reads (BLAST, BLAT, HMMER, Exonerate, FASTA, HHsuite, Infernal, InterProScan); and `index` over the fifteen of them Biopython indexes; `index_db` is not ported | [searchio.md](searchio.md) |
 | `@biolibs/entrez` | `Bio.Entrez`: the eight NCBI E-utilities, with the requests, rate limit and retries Biopython uses, and `read` and `parse` with the `Bio.Entrez.Parser` behind them — NCBI's XML read by its DTD, over a stand-in for expat. Fetches text for `seqio` to parse | [entrez.md](entrez.md) |
 | `@biolibs/opencloning` | `pydna.opencloning_models`: a cloning plan in the OpenCloning data model — written, sent, and checked by replaying every step. Steps it cannot run are carried as data | [opencloning.md](opencloning.md) |
-| `@biolibs/assembly2` | `pydna.assembly2`, `pydna.primer`: the assembly engine — Gibson, In-Fusion, fusion PCR, in-vivo assembly, ligation, Golden Gate and PCR, with the provenance each product carries. Recombination is not ported | [assembly2.md](assembly2.md) |
+| `@biolibs/assembly2` | `pydna.assembly2`, `pydna.primer`: the assembly engine — Gibson, In-Fusion, fusion PCR, in-vivo assembly, ligation, Golden Gate and PCR, plus the reactions a recombinase decides: Gateway, Cre-lox, homologous recombination and CRISPR, with the provenance each product carries | [assembly2.md](assembly2.md) |
+| `@biolibs/recombination` | `pydna.recombinase`, `pydna.cre_lox`, `pydna.gateway`, `pydna.crispr`, `pydna.sequence_regex`: site-specific recombination — Cre on lox sites, the Gateway clonase on att sites, any recombinase given its two sites, and Cas9 aimed by a guide RNA. Nothing is left out | [recombination.md](recombination.md) |
 | `@biolibs/bgzf` | `Bio.bgzf`: BGZF read at any virtual offset, written as Biopython writes it, and listed block by block; a file is its bytes or a `BytesIO` | [bgzf.md](bgzf.md) |
 | `@biolibs/medline` | `Bio.Medline`: the tagged text PubMed exports, parsed into records keyed by mnemonic | [medline.md](medline.md) |
 | `@biolibs/expasy` | `Bio.ExPASy`: the flat files of ENZYME, PROSITE, the PROSITE documentation and Cellosaurus, each with `parse`, `read` and a `Record`. The functions that fetch from ExPASy, and `ScanProsite`, are not ported | [expasy.md](expasy.md) |
 | `@biolibs/kegg` | `Bio.KEGG`: compound, enzyme and gene entries parsed into records and written back in KEGG's layout. `REST`, `KGML` and `Map` are not ported | [kegg.md](kegg.md) |
 | `@biolibs/cluster` | `Bio.Cluster`: k-means, k-medians and k-medoids, hierarchical clustering, self-organising maps, PCA, and Cluster 3.0's data files, with the C library's random numbers made repeatable | [cluster.md](cluster.md) |
 | `@biolibs/pdblist` | `Bio.PDB.PDBList`: structure and assembly files fetched from the Protein Data Bank and unpacked, and the archive's lists of entries. Returns files for `pdb` to parse; the methods that keep a copy on disk are not applicable | [pdblist.md](pdblist.md) |
-| `@biolibs/pdb` | `Bio.PDB` first slice: `Structure`/`Model`/`Chain`/`Residue`/`Atom` (with disorder), `StructureBuilder`, PDB and mmCIF parsers (`PDBParser`, `MMCIFParser`, `MMCIF2Dict`), PDB header parsing, the `PDBIO`/`MMCIFIO` writers, `Vector`/rotation geometry, polypeptide building, superposition, neighbor search and surface areas | [pdb.md](pdb.md) |
+| `@biolibs/pdb` | `Bio.PDB`: `Structure`/`Model`/`Chain`/`Residue`/`Atom` (with disorder), `StructureBuilder`, PDB and mmCIF parsers (`PDBParser`, `MMCIFParser`, `MMCIF2Dict`), PDB header parsing, the `PDBIO`/`MMCIFIO` writers, `Vector`/rotation geometry, polypeptide building, superposition (by SVD and by quaternion), neighbor search, surface areas, internal coordinates, half-sphere exposure and the residue mapping between two structures | [pdb.md](pdb.md) |
+| `@biolibs/scop` | `Bio.SCOP`: the Structural Classification of Proteins — the CLA, DES, HIE and DOM files read into one tree and written back, `Astral`'s sequences and non-redundant subsets, ASTRAL's RAF sequence maps, and the domain definitions. The MySQL backend is an interface and the downloads are not ported | [scop.md](scop.md) |
+| `@biolibs/phenotype` | `Bio.phenotype`: Phenotype Microarray plates and wells — the PM CSV and opm JSON formats, indexing a plate by well, row and column, plate and well arithmetic, control-well subtraction, and sigmoid growth-curve fitting over a port of MINPACK. Reading from a file is replaced by reading text | [phenotype.md](phenotype.md) |
 | `@biolibs/motifs` | `Bio.motifs`: motifs, position matrices, scoring and thresholds, JASPAR, TRANSFAC and Cluster-Buster formats | [motifs.md](motifs.md) |
 | `@biolibs/restriction` | `Bio.Restriction`: 1,088 enzymes, cut sites, digests, `RestrictionBatch` and `Analysis` | [restriction.md](restriction.md) |
+| `@biolibs/codonalign` | `Bio.codonalign`: codon alignments — `CodonSeq` with its reading-frame table, `build()` threading a protein alignment back onto its nucleotides (frameshifts and all), dN/dS by NG86, LWL85, YN00 and maximum likelihood, and the McDonald-Kreitman test. Nothing is left out | [codonalign.md](codonalign.md) |
 | `@biolibs/phylo` | `Bio.Phylo`: `Tree`, `Clade`, `BranchColor` with the full search and editing API, Newick, Nexus and PhyloXML reading and writing, consensus trees and tree construction (UPGMA, neighbour joining, parsimony); NeXML and CDAO not yet ported | [phylo.md](phylo.md) |
 | `@biolibs/seqtools` | Bio.SeqUtils: GC, molecular weight, codon adaptation index, checksums, protein analysis, melting temperature | [seqtools.md](seqtools.md) |
 
@@ -82,6 +86,9 @@ core  <-- seq  <-- nexus  <-- seqio
   |         '---- seqtools
   +---- align
   +---- phylo
+  +---- codonalign  (also uses align and phylo)
+  +---- scop  (also uses pdb, seqio and seqrecord)
+  +---- phenotype
   +---- svdsuperimposer  <-- pdb  <-- seqio (pdb-atom, cif-atom, cif-seqres)
   +---- restriction  (also uses seq)
   +---- motifs  (also uses seq, align)

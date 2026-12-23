@@ -14,7 +14,9 @@ was made.
   [Why the order matters](#why-the-order-matters)
 - **No network, no file system, no dependencies outside `@biolibs`**
 
-Recombination — Gateway, Cre-lox, the recombinases and CRISPR — is **not ported**.
+- **The reactions a recombinase decides** — Gateway, Cre-lox, homologous recombination, any recombinase
+  given its sites, and CRISPR — on the same engine, taking their overlap finders from
+  [`@biolibs/recombination`](../recombination)
 
 ## What is verified
 
@@ -24,17 +26,18 @@ raises. The tests replay those recordings, in order.
 
 | Upstream module | Items at parity | Checklist |
 |---|---|---|
-| `pydna.assembly2` | **69 / 85** | [pydna.assembly2.md](../../docs/parity-pydna/pydna.assembly2.md) |
+| `pydna.assembly2` | **85 / 85** | [pydna.assembly2.md](../../docs/parity-pydna/pydna.assembly2.md) |
 | `pydna.primer` | **7 / 7** | [pydna.primer.md](../../docs/parity-pydna/pydna.primer.md) |
 | `pydna.utils` | **13 / 13** | [pydna.utils.md](../../docs/parity-pydna/pydna.utils.md) |
 
-**1,197 recorded cases** against pydna 5.5.16:
+**1,355 recorded cases** against pydna 5.5.16:
 
 | Cases | What they record |
 |---|---|
 | 502 | the helpers: locations on a circle, sticky ends, cuts, lists, and the printing of an assembly |
 | 283 | the seven cloning methods, over fragment sets that make circles, lines, insertions and nothing |
 | 198 | `Assembly` itself: the graph, the walks, the products, and what is refused |
+| 158 | the recombination reactions: the products, what is filtered out, and what each refuses |
 | 110 | the overlap finders, each on an ordered pair of fragments |
 | 46 | PCR, including mismatched primers, tails, circular templates and a template read the other way |
 | 39 | one fragment on its own: circularising, splicing and inverting |
@@ -42,10 +45,8 @@ raises. The tests replay those recordings, in order.
 
 Where the claim stops:
 
-- **Recombination is not ported.** The sixteen unverified items are `gateway_assembly`, the three
-  `cre_lox_*`, the four `recombinase_*`, `crispr_integration`, the three `homologous_recombination_*`,
-  the three `common_*` helpers they share, and `assembly_is_multi_site`. Joining fragments *by homology*
-  is ported, and is what `inVivoAssembly` does.
+- **Where a site is** is [`@biolibs/recombination`](../recombination)'s job, measured against pydna
+  separately. This package takes the overlap finders from it and runs the reactions.
 - **The provenance is the engine's half.** pydna's `source` also maps onto the
   [OpenCloning](https://opencloning.org) data model, which records where each input itself came from and
   serialises a whole project to JSON. That layer is not ported yet.
@@ -255,7 +256,11 @@ of products here.
 | `asm.G` | `assembly.graph` | a multigraph with networkx's ordering |
 | `product.source` | `product.source` | the engine's half of pydna's provenance |
 | `Primer(seq, footprint=12)` | `new Primer(seq, { footprint: 12 })` | |
-| `gateway_assembly`, `cre_lox_*`, `recombinase_*`, `crispr_integration`, `homologous_recombination_*` | not ported | |
+| `gateway_assembly(frags, reaction_type, greedy, circular_only, multi_site_only)` | `gatewayAssembly(fragments, reactionType, greedy?, circularOnly?, multiSiteOnly?)` | |
+| `cre_lox_integration(genome, inserts)`, `cre_lox_excision_or_inversion(genome)` | `creLoxIntegration(genome, inserts)`, `creLoxExcisionOrInversion(genome)` | `creLoxExcision` warns, as upstream |
+| `homologous_recombination_integration(genome, inserts, limit)` | `homologousRecombinationIntegration(genome, inserts, limit?)` | and `*ExcisionOrInversion` |
+| `recombinase_integration(genome, inserts, recombinase)`, `recombinase_assembly(frags, recombinase, circular_only)` | `recombinaseIntegration(genome, inserts, recombinase)`, `recombinaseAssembly(fragments, recombinase, circularOnly?)` | the recombinase comes from `@biolibs/recombination` |
+| `crispr_integration(genome, inserts, guides, limit)` | `crisprIntegration(genome, inserts, guides, limit?)` | guides are `Primer`s, as upstream |
 
 ## Testing
 

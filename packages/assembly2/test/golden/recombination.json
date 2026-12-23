@@ -1,0 +1,7287 @@
+{
+"crelox": [
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATaaaaa"
+},
+[
+{
+"circular": true,
+"features": [],
+"name": "plasmid",
+"watson": "ATAACTTCGTATAGCATACATTATACGAAGTTATbbbbb"
+}
+]
+],
+"fn": "cre_lox_integration",
+"kwargs": {},
+"result": {
+"value": [
+{
+"circular": false,
+"code": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATbbbbbATAACTTCGTATAGCATACATTATACGAAGTTATaaaaa",
+"crick": "tttttATAACTTCGTATAATGTATGCTATACGAAGTTATvvvvvATAACTTCGTATAATGTATGCTATACGAAGTTATgggggg",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[19:27]",
+"sequence": 0
+},
+{
+"left": "[13:21]",
+"rc": false,
+"right": "[13:21]",
+"sequence": 1
+},
+{
+"left": "[19:27]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "CreLoxRecombinationSource"
+},
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATbbbbbATAACTTCGTATAGCATACATTATACGAAGTTATaaaaa"
+}
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAACGGTAaaaaa"
+},
+[
+{
+"circular": true,
+"features": [],
+"name": "plasmid",
+"watson": "TACCGTTCGTATAGCATACATTATACGAAGTTATbbbbb"
+}
+]
+],
+"fn": "cre_lox_integration",
+"kwargs": {},
+"result": {
+"value": [
+{
+"circular": false,
+"code": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATbbbbbTACCGTTCGTATAGCATACATTATACGAACGGTAaaaaa",
+"crick": "tttttTACCGTTCGTATAATGTATGCTATACGAACGGTAvvvvvATAACTTCGTATAATGTATGCTATACGAAGTTATgggggg",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[19:27]",
+"sequence": 0
+},
+{
+"left": "[13:21]",
+"rc": false,
+"right": "[13:21]",
+"sequence": 1
+},
+{
+"left": "[19:27]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "CreLoxRecombinationSource"
+},
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATbbbbbTACCGTTCGTATAGCATACATTATACGAACGGTAaaaaa"
+}
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATaaaaa"
+},
+[
+{
+"circular": false,
+"features": [],
+"name": "linear",
+"watson": "ATAACTTCGTATAGCATACATTATACGAAGTTATbbbbb"
+}
+]
+],
+"fn": "cre_lox_integration",
+"kwargs": {},
+"result": {
+"value": []
+}
+},
+{
+"args": [
+{
+"circular": true,
+"features": [],
+"name": "circular",
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATaaaaa"
+},
+[
+{
+"circular": true,
+"features": [],
+"name": "plasmid",
+"watson": "ATAACTTCGTATAGCATACATTATACGAAGTTATbbbbb"
+}
+]
+],
+"fn": "cre_lox_integration",
+"kwargs": {},
+"result": {
+"exc": {
+"msg": "Genome must be linear for integration assembly, use in vivo assembly instead",
+"type": "ValueError"
+}
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATaaaaa"
+},
+[
+{
+"circular": false,
+"features": [],
+"name": "plain",
+"watson": "TCCATAGGCCAAATGACGAG"
+}
+]
+],
+"fn": "cre_lox_integration",
+"kwargs": {},
+"result": {
+"value": []
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATaaaaa"
+},
+[
+{
+"circular": true,
+"features": [],
+"name": "p1",
+"watson": "ATAACTTCGTATAGCATACATTATACGAAGTTATbbbbb"
+},
+{
+"circular": true,
+"features": [],
+"name": "p2",
+"watson": "ATAACTTCGTATAGCATACATTATACGAAGTTATccccc"
+}
+]
+],
+"fn": "cre_lox_integration",
+"kwargs": {},
+"result": {
+"value": [
+{
+"circular": false,
+"code": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATbbbbbATAACTTCGTATAGCATACATTATACGAAGTTATcccccATAACTTCGTATAGCATACATTATACGAAGTTATaaaaa",
+"crick": "tttttATAACTTCGTATAATGTATGCTATACGAAGTTATgggggATAACTTCGTATAATGTATGCTATACGAAGTTATvvvvvATAACTTCGTATAATGTATGCTATACGAAGTTATgggggg",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[19:27]",
+"sequence": 0
+},
+{
+"left": "[13:21]",
+"rc": false,
+"right": "[13:21]",
+"sequence": 1
+},
+{
+"left": "[13:21]",
+"rc": false,
+"right": "[13:21]",
+"sequence": 2
+},
+{
+"left": "[19:27]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "CreLoxRecombinationSource"
+},
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATbbbbbATAACTTCGTATAGCATACATTATACGAAGTTATcccccATAACTTCGTATAGCATACATTATACGAAGTTATaaaaa"
+},
+{
+"circular": false,
+"code": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATcccccATAACTTCGTATAGCATACATTATACGAAGTTATbbbbbATAACTTCGTATAGCATACATTATACGAAGTTATaaaaa",
+"crick": "tttttATAACTTCGTATAATGTATGCTATACGAAGTTATvvvvvATAACTTCGTATAATGTATGCTATACGAAGTTATgggggATAACTTCGTATAATGTATGCTATACGAAGTTATgggggg",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[19:27]",
+"sequence": 0
+},
+{
+"left": "[13:21]",
+"rc": false,
+"right": "[13:21]",
+"sequence": 2
+},
+{
+"left": "[13:21]",
+"rc": false,
+"right": "[13:21]",
+"sequence": 1
+},
+{
+"left": "[19:27]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "CreLoxRecombinationSource"
+},
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATcccccATAACTTCGTATAGCATACATTATACGAAGTTATbbbbbATAACTTCGTATAGCATACATTATACGAAGTTATaaaaa"
+}
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "integrated",
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATbbbbbATAACTTCGTATAGCATACATTATACGAAGTTATaaaaa"
+}
+],
+"fn": "cre_lox_excision_or_inversion",
+"kwargs": {},
+"result": {
+"value": [
+{
+"circular": true,
+"code": "GCATACATTATACGAAGTTATbbbbbATAACTTCGTATA",
+"crick": "TATACGAAGTTATvvvvvATAACTTCGTATAATGTATGC",
+"description": "description",
+"features": [],
+"id": "integrated",
+"name": "integrated",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[19:27]",
+"rc": false,
+"right": "[58:66]",
+"sequence": 0
+}
+],
+"type": "CreLoxRecombinationSource"
+},
+"watson": "GCATACATTATACGAAGTTATbbbbbATAACTTCGTATA"
+},
+{
+"circular": false,
+"code": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATaaaaa",
+"crick": "tttttATAACTTCGTATAATGTATGCTATACGAAGTTATgggggg",
+"description": "description",
+"features": [],
+"id": "integrated",
+"name": "integrated",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[19:27]",
+"sequence": 0
+},
+{
+"left": "[58:66]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "CreLoxRecombinationSource"
+},
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATaaaaa"
+}
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "integrated",
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATbbbbbATAACTTCGTATAGCATACATTATACGAAGTTATaaaaa"
+}
+],
+"fn": "cre_lox_excision",
+"kwargs": {},
+"result": {
+"value": [
+{
+"circular": true,
+"code": "GCATACATTATACGAAGTTATbbbbbATAACTTCGTATA",
+"crick": "TATACGAAGTTATvvvvvATAACTTCGTATAATGTATGC",
+"description": "description",
+"features": [],
+"id": "integrated",
+"name": "integrated",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[19:27]",
+"rc": false,
+"right": "[58:66]",
+"sequence": 0
+}
+],
+"type": "CreLoxRecombinationSource"
+},
+"watson": "GCATACATTATACGAAGTTATbbbbbATAACTTCGTATA"
+},
+{
+"circular": false,
+"code": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATaaaaa",
+"crick": "tttttATAACTTCGTATAATGTATGCTATACGAAGTTATgggggg",
+"description": "description",
+"features": [],
+"id": "integrated",
+"name": "integrated",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[19:27]",
+"sequence": 0
+},
+{
+"left": "[58:66]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "CreLoxRecombinationSource"
+},
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATaaaaa"
+}
+],
+"warnings": [
+[
+"DeprecationWarning",
+"`cre_lox_excision` is deprecated and will be removed in a future version; use `cre_lox_excision_or_inversion` instead."
+]
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "two_sites",
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATaaaaaATAACTTCGTATAGCATACATTATACGAAGTTATttttt"
+}
+],
+"fn": "cre_lox_excision_or_inversion",
+"kwargs": {},
+"result": {
+"value": [
+{
+"circular": true,
+"code": "GCATACATTATACGAAGTTATaaaaaATAACTTCGTATA",
+"crick": "TATACGAAGTTATtttttATAACTTCGTATAATGTATGC",
+"description": "description",
+"features": [],
+"id": "two_sites",
+"name": "two_sites",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[19:27]",
+"rc": false,
+"right": "[58:66]",
+"sequence": 0
+}
+],
+"type": "CreLoxRecombinationSource"
+},
+"watson": "GCATACATTATACGAAGTTATaaaaaATAACTTCGTATA"
+},
+{
+"circular": false,
+"code": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATttttt",
+"crick": "aaaaaATAACTTCGTATAATGTATGCTATACGAAGTTATgggggg",
+"description": "description",
+"features": [],
+"id": "two_sites",
+"name": "two_sites",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[19:27]",
+"sequence": 0
+},
+{
+"left": "[58:66]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "CreLoxRecombinationSource"
+},
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATttttt"
+}
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "two_sites",
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATaaaaaATAACTTCGTATAGCATACATTATACGAAGTTATttttt"
+}
+],
+"fn": "cre_lox_excision",
+"kwargs": {},
+"result": {
+"value": [
+{
+"circular": true,
+"code": "GCATACATTATACGAAGTTATaaaaaATAACTTCGTATA",
+"crick": "TATACGAAGTTATtttttATAACTTCGTATAATGTATGC",
+"description": "description",
+"features": [],
+"id": "two_sites",
+"name": "two_sites",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[19:27]",
+"rc": false,
+"right": "[58:66]",
+"sequence": 0
+}
+],
+"type": "CreLoxRecombinationSource"
+},
+"watson": "GCATACATTATACGAAGTTATaaaaaATAACTTCGTATA"
+},
+{
+"circular": false,
+"code": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATttttt",
+"crick": "aaaaaATAACTTCGTATAATGTATGCTATACGAAGTTATgggggg",
+"description": "description",
+"features": [],
+"id": "two_sites",
+"name": "two_sites",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[19:27]",
+"sequence": 0
+},
+{
+"left": "[58:66]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "CreLoxRecombinationSource"
+},
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATttttt"
+}
+],
+"warnings": [
+[
+"DeprecationWarning",
+"`cre_lox_excision` is deprecated and will be removed in a future version; use `cre_lox_excision_or_inversion` instead."
+]
+]
+}
+},
+{
+"args": [
+{
+"circular": true,
+"features": [],
+"name": "two_sites_c",
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATaaaaaATAACTTCGTATAGCATACATTATACGAAGTTATttttt"
+}
+],
+"fn": "cre_lox_excision_or_inversion",
+"kwargs": {},
+"result": {
+"value": [
+{
+"circular": true,
+"code": "GCATACATTATACGAAGTTATtttttccccccATAACTTCGTATA",
+"crick": "TATACGAAGTTATggggggaaaaaATAACTTCGTATAATGTATGC",
+"description": "description",
+"features": [],
+"id": "two_sites_c",
+"name": "two_sites_c",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[58:66]",
+"rc": false,
+"right": "[19:27]",
+"sequence": 0
+}
+],
+"type": "CreLoxRecombinationSource"
+},
+"watson": "GCATACATTATACGAAGTTATtttttccccccATAACTTCGTATA"
+},
+{
+"circular": true,
+"code": "GCATACATTATACGAAGTTATaaaaaATAACTTCGTATA",
+"crick": "TATACGAAGTTATtttttATAACTTCGTATAATGTATGC",
+"description": "description",
+"features": [],
+"id": "two_sites_c",
+"name": "two_sites_c",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[19:27]",
+"rc": false,
+"right": "[58:66]",
+"sequence": 0
+}
+],
+"type": "CreLoxRecombinationSource"
+},
+"watson": "GCATACATTATACGAAGTTATaaaaaATAACTTCGTATA"
+}
+]
+}
+},
+{
+"args": [
+{
+"circular": true,
+"features": [],
+"name": "two_sites_c",
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATaaaaaATAACTTCGTATAGCATACATTATACGAAGTTATttttt"
+}
+],
+"fn": "cre_lox_excision",
+"kwargs": {},
+"result": {
+"value": [
+{
+"circular": true,
+"code": "GCATACATTATACGAAGTTATtttttccccccATAACTTCGTATA",
+"crick": "TATACGAAGTTATggggggaaaaaATAACTTCGTATAATGTATGC",
+"description": "description",
+"features": [],
+"id": "two_sites_c",
+"name": "two_sites_c",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[58:66]",
+"rc": false,
+"right": "[19:27]",
+"sequence": 0
+}
+],
+"type": "CreLoxRecombinationSource"
+},
+"watson": "GCATACATTATACGAAGTTATtttttccccccATAACTTCGTATA"
+},
+{
+"circular": true,
+"code": "GCATACATTATACGAAGTTATaaaaaATAACTTCGTATA",
+"crick": "TATACGAAGTTATtttttATAACTTCGTATAATGTATGC",
+"description": "description",
+"features": [],
+"id": "two_sites_c",
+"name": "two_sites_c",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[19:27]",
+"rc": false,
+"right": "[58:66]",
+"sequence": 0
+}
+],
+"type": "CreLoxRecombinationSource"
+},
+"watson": "GCATACATTATACGAAGTTATaaaaaATAACTTCGTATA"
+}
+],
+"warnings": [
+[
+"DeprecationWarning",
+"`cre_lox_excision` is deprecated and will be removed in a future version; use `cre_lox_excision_or_inversion` instead."
+]
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "facing",
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATaaaaaATAACTTCGTATAATGTATGCTATACGAAGTTATttttt"
+}
+],
+"fn": "cre_lox_excision_or_inversion",
+"kwargs": {},
+"result": {
+"value": [
+{
+"circular": false,
+"code": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATtttttATAACTTCGTATAATGTATGCTATACGAAGTTATttttt",
+"crick": "aaaaaATAACTTCGTATAGCATACATTATACGAAGTTATaaaaaATAACTTCGTATAATGTATGCTATACGAAGTTATgggggg",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[19:27]",
+"sequence": 0
+},
+{
+"left": "[18:26]",
+"rc": true,
+"right": "[57:65]",
+"sequence": 0
+},
+{
+"left": "[58:66]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "CreLoxRecombinationSource"
+},
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATtttttATAACTTCGTATAATGTATGCTATACGAAGTTATttttt"
+}
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "facing",
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATaaaaaATAACTTCGTATAATGTATGCTATACGAAGTTATttttt"
+}
+],
+"fn": "cre_lox_excision",
+"kwargs": {},
+"result": {
+"value": [
+{
+"circular": false,
+"code": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATtttttATAACTTCGTATAATGTATGCTATACGAAGTTATttttt",
+"crick": "aaaaaATAACTTCGTATAGCATACATTATACGAAGTTATaaaaaATAACTTCGTATAATGTATGCTATACGAAGTTATgggggg",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[19:27]",
+"sequence": 0
+},
+{
+"left": "[18:26]",
+"rc": true,
+"right": "[57:65]",
+"sequence": 0
+},
+{
+"left": "[58:66]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "CreLoxRecombinationSource"
+},
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATtttttATAACTTCGTATAATGTATGCTATACGAAGTTATttttt"
+}
+],
+"warnings": [
+[
+"DeprecationWarning",
+"`cre_lox_excision` is deprecated and will be removed in a future version; use `cre_lox_excision_or_inversion` instead."
+]
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "one_site",
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATaaaaa"
+}
+],
+"fn": "cre_lox_excision_or_inversion",
+"kwargs": {},
+"result": {
+"value": []
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "one_site",
+"watson": "ccccccATAACTTCGTATAGCATACATTATACGAAGTTATaaaaa"
+}
+],
+"fn": "cre_lox_excision",
+"kwargs": {},
+"result": {
+"value": [],
+"warnings": [
+[
+"DeprecationWarning",
+"`cre_lox_excision` is deprecated and will be removed in a future version; use `cre_lox_excision_or_inversion` instead."
+]
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "none",
+"watson": "AGACGCATTGATAGTAGCCCCCCGGTTCCGCGCAGTTCTC"
+}
+],
+"fn": "cre_lox_excision_or_inversion",
+"kwargs": {},
+"result": {
+"value": []
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "none",
+"watson": "AGACGCATTGATAGTAGCCCCCCGGTTCCGCGCAGTTCTC"
+}
+],
+"fn": "cre_lox_excision",
+"kwargs": {},
+"result": {
+"value": [],
+"warnings": [
+[
+"DeprecationWarning",
+"`cre_lox_excision` is deprecated and will be removed in a future version; use `cre_lox_excision_or_inversion` instead."
+]
+]
+}
+}
+],
+"crispr": [
+{
+"genome": {
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcac"
+},
+"guides": [
+{
+"name": "guide",
+"primer": "ttcaatgcaaacagtaatga"
+}
+],
+"inserts": [
+{
+"circular": false,
+"features": [],
+"name": "insert",
+"watson": "aaccggttAAAAAAAAAttcaaagcac"
+}
+],
+"limit": 8,
+"result": {
+"value": [
+{
+"circular": false,
+"code": "aaccggttAAAAAAAAAttcaaagcac",
+"crick": "gtgctttgaaTTTTTTTTTaaccggtt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[0:8]",
+"sequence": 0
+},
+{
+"left": "[0:8]",
+"rc": false,
+"right": "[16:27]",
+"sequence": 1
+},
+{
+"left": "[34:45]",
+"rc": false,
+"right": null,
+"sequence": 0
+},
+{
+"left": null,
+"rc": null,
+"right": null,
+"sequence": 2
+}
+],
+"type": "CRISPRSource"
+},
+"watson": "aaccggttAAAAAAAAAttcaaagcac"
+}
+]
+}
+},
+{
+"genome": {
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcac"
+},
+"guides": [],
+"inserts": [
+{
+"circular": false,
+"features": [],
+"name": "insert",
+"watson": "aaccggttAAAAAAAAAttcaaagcac"
+}
+],
+"limit": 8,
+"result": {
+"exc": {
+"msg": "At least one guide RNA is required for CRISPR integration",
+"type": "ValueError"
+}
+}
+},
+{
+"genome": {
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcac"
+},
+"guides": [
+{
+"name": "absent",
+"primer": "acgtacgtacgtacgtacgt"
+}
+],
+"inserts": [
+{
+"circular": false,
+"features": [],
+"name": "insert",
+"watson": "aaccggttAAAAAAAAAttcaaagcac"
+}
+],
+"limit": 8,
+"result": {
+"exc": {
+"msg": "Could not find Cas9 cutsite in the target sequence using the guide: absent",
+"type": "ValueError"
+}
+}
+},
+{
+"genome": {
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcac"
+},
+"guides": [
+{
+"name": "guide",
+"primer": "ttcaatgcaaacagtaatga"
+},
+{
+"name": "guide2",
+"primer": "aaccggttcaatgcaaacag"
+}
+],
+"inserts": [
+{
+"circular": false,
+"features": [],
+"name": "insert",
+"watson": "aaccggttAAAAAAAAAttcaaagcac"
+}
+],
+"limit": 8,
+"result": {
+"exc": {
+"msg": "Could not find Cas9 cutsite in the target sequence using the guide: guide2",
+"type": "ValueError"
+}
+}
+},
+{
+"genome": {
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcac"
+},
+"guides": [
+{
+"name": "guide",
+"primer": "ttcaatgcaaacagtaatga"
+}
+],
+"inserts": [
+{
+"circular": false,
+"features": [],
+"name": "insert",
+"watson": "aaccggttAAAAAAAAAttcaaagcac"
+}
+],
+"limit": 20,
+"result": {
+"value": []
+}
+},
+{
+"genome": {
+"circular": true,
+"features": [],
+"name": "circular",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcac"
+},
+"guides": [
+{
+"name": "guide",
+"primer": "ttcaatgcaaacagtaatga"
+}
+],
+"inserts": [
+{
+"circular": false,
+"features": [],
+"name": "insert",
+"watson": "aaccggttAAAAAAAAAttcaaagcac"
+}
+],
+"limit": 8,
+"result": {
+"exc": {
+"msg": "Genome must be linear for integration assembly, use in vivo assembly instead",
+"type": "ValueError"
+}
+}
+},
+{
+"genome": {
+"circular": false,
+"features": [],
+"name": "two_sites",
+"watson": "aaaaAAGTCCGTTCGTTTTACCTGTTCAATGCAAACAGTAATGATGGcccATTACAGCATGGGAAGAAAGAttttttttAAGTCCGTTCGTTTTACCTGgggggggATTACAGCATGGGAAGAAAGAaaaa"
+},
+"guides": [
+{
+"name": "guide",
+"primer": "ttcaatgcaaacagtaatga"
+}
+],
+"inserts": [
+{
+"circular": false,
+"features": [],
+"name": "insert",
+"watson": "AAGTCCGTTCGTTTTACCTGaaaaaATTACAGCATGGGAAGAAAGA"
+}
+],
+"limit": 20,
+"result": {
+"value": [
+{
+"circular": false,
+"code": "aaaaAAGTCCGTTCGTTTTACCTGaaaaaATTACAGCATGGGAAGAAAGAaaaa",
+"crick": "ttttTCTTTCTTCCCATGCTGTAATtttttCAGGTAAAACGAACGGACTTtttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[4:24]",
+"sequence": 0
+},
+{
+"left": "[0:20]",
+"rc": false,
+"right": "[25:46]",
+"sequence": 1
+},
+{
+"left": "[106:127]",
+"rc": false,
+"right": null,
+"sequence": 0
+},
+{
+"left": null,
+"rc": null,
+"right": null,
+"sequence": 2
+}
+],
+"type": "CRISPRSource"
+},
+"watson": "aaaaAAGTCCGTTCGTTTTACCTGaaaaaATTACAGCATGGGAAGAAAGAaaaa"
+},
+{
+"circular": false,
+"code": "aaaaAAGTCCGTTCGTTTTACCTGaaaaaATTACAGCATGGGAAGAAAGAttttttttAAGTCCGTTCGTTTTACCTGgggggggATTACAGCATGGGAAGAAAGAaaaa",
+"crick": "ttttTCTTTCTTCCCATGCTGTAATcccccccCAGGTAAAACGAACGGACTTaaaaaaaaTCTTTCTTCCCATGCTGTAATtttttCAGGTAAAACGAACGGACTTtttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[4:24]",
+"sequence": 0
+},
+{
+"left": "[0:20]",
+"rc": false,
+"right": "[25:46]",
+"sequence": 1
+},
+{
+"left": "[50:71]",
+"rc": false,
+"right": null,
+"sequence": 0
+},
+{
+"left": null,
+"rc": null,
+"right": null,
+"sequence": 2
+}
+],
+"type": "CRISPRSource"
+},
+"watson": "aaaaAAGTCCGTTCGTTTTACCTGaaaaaATTACAGCATGGGAAGAAAGAttttttttAAGTCCGTTCGTTTTACCTGgggggggATTACAGCATGGGAAGAAAGAaaaa"
+}
+],
+"warnings": [
+[
+"UserWarning",
+"Some recombination products were discarded because they had off-target cuts"
+]
+]
+}
+},
+{
+"genome": {
+"circular": false,
+"features": [],
+"name": "twice",
+"watson": "aaccggttcaatgcaaacagtaatgatggatgacattcaaagcactttttaaccggttcaatgcaaacagtaatgatggatgacattcaaagcac"
+},
+"guides": [
+{
+"name": "guide",
+"primer": "ttcaatgcaaacagtaatga"
+}
+],
+"inserts": [
+{
+"circular": false,
+"features": [],
+"name": "insert",
+"watson": "aaccggttAAAAAAAAAttcaaagcac"
+}
+],
+"limit": 8,
+"result": {
+"exc": {
+"msg": "Some guides cut outside the repair region, please check the guides",
+"type": "ValueError"
+}
+}
+}
+],
+"gateway": [
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": false,
+"multi_site_only": false
+},
+"reaction": "BP",
+"result": {
+"value": [
+{
+"circular": false,
+"code": "aaaACAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc",
+"crick": "gggTACAGGTCACTAATACCATCTAAGTAGTTGATTCATAGTGACTGGATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGCTTCTCGTTCAGCTTTTTTGTACAAAGTTGTttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[11:18]",
+"sequence": 0
+},
+{
+"left": "[85:92]",
+"rc": false,
+"right": null,
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "aaaACAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+},
+{
+"circular": false,
+"code": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCAGAAGccc",
+"crick": "gggCTTCTGCTTTTTTGTACAAAGTTGGCATTATAAAAAAGCATTGCTCATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAATAAAATCATTATTTTttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[85:92]",
+"sequence": 1
+},
+{
+"left": "[11:18]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "GatewaySource"
+},
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCAGAAGccc"
+}
+]
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": false,
+"multi_site_only": true
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1\nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": false,
+"multi_site_only": false
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1\nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": false,
+"multi_site_only": true
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1\nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": true,
+"multi_site_only": false
+},
+"reaction": "BP",
+"result": {
+"value": [
+{
+"circular": false,
+"code": "aaaACAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc",
+"crick": "gggTACAGGTCACTAATACCATCTAAGTAGTTGATTCATAGTGACTGGATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGCTTCTCGTTCAGCTTTTTTGTACAAAGTTGTttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[11:18]",
+"sequence": 0
+},
+{
+"left": "[85:92]",
+"rc": false,
+"right": null,
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "aaaACAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+},
+{
+"circular": false,
+"code": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCAGAAGccc",
+"crick": "gggCTTCTGCTTTTTTGTACAAAGTTGGCATTATAAAAAAGCATTGCTCATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAATAAAATCATTATTTTttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[85:92]",
+"sequence": 1
+},
+{
+"left": "[11:18]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "GatewaySource"
+},
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCAGAAGccc"
+}
+]
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": true,
+"multi_site_only": true
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1\nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": true,
+"multi_site_only": false
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1\nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": true,
+"multi_site_only": true
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1\nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "r",
+"watson": "aaaACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "l",
+"watson": "aaaCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": false,
+"multi_site_only": false
+},
+"reaction": "LR",
+"result": {
+"value": [
+{
+"circular": false,
+"code": "aaaACAACTTTGTACAAAAAAGCAGGCTccc",
+"crick": "gggAGCCTGCTTTTTTGTACAAAGTTGTttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[11:18]",
+"sequence": 0
+},
+{
+"left": "[86:93]",
+"rc": false,
+"right": null,
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "aaaACAACTTTGTACAAAAAAGCAGGCTccc"
+},
+{
+"circular": false,
+"code": "aaaCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGccc",
+"crick": "gggCATAGTGACTGCATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGTTTCTCGTTCAGCTTTTTTGTACAAAGTTGGCATTATAAGAAAGCATTGCTTATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAAATAAAATCATTATTTGttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[86:93]",
+"sequence": 1
+},
+{
+"left": "[11:18]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "GatewaySource"
+},
+"watson": "aaaCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGccc"
+}
+]
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "r",
+"watson": "aaaACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "l",
+"watson": "aaaCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": false,
+"multi_site_only": true
+},
+"reaction": "LR",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for LR reaction.\n\nfragment 1: attB1, attR1\nfragment 2: attB1, attL1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "r",
+"watson": "aaaACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "l",
+"watson": "aaaCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": false,
+"multi_site_only": false
+},
+"reaction": "LR",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for LR reaction.\n\nfragment 1: attB1, attR1\nfragment 2: attB1, attL1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "r",
+"watson": "aaaACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "l",
+"watson": "aaaCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": false,
+"multi_site_only": true
+},
+"reaction": "LR",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for LR reaction.\n\nfragment 1: attB1, attR1\nfragment 2: attB1, attL1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "r",
+"watson": "aaaACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "l",
+"watson": "aaaCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": true,
+"multi_site_only": false
+},
+"reaction": "LR",
+"result": {
+"value": [
+{
+"circular": false,
+"code": "aaaACAACTTTGTACAAAAAAGCAGGCTccc",
+"crick": "gggAGCCTGCTTTTTTGTACAAAGTTGTttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[11:18]",
+"sequence": 0
+},
+{
+"left": "[86:93]",
+"rc": false,
+"right": null,
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "aaaACAACTTTGTACAAAAAAGCAGGCTccc"
+},
+{
+"circular": false,
+"code": "aaaCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGccc",
+"crick": "gggCATAGTGACTGCATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGTTTCTCGTTCAGCTTTTTTGTACAAAGTTGGCATTATAAGAAAGCATTGCTTATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAAATAAAATCATTATTTGttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[86:93]",
+"sequence": 1
+},
+{
+"left": "[11:18]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "GatewaySource"
+},
+"watson": "aaaCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGccc"
+}
+]
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "r",
+"watson": "aaaACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "l",
+"watson": "aaaCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": true,
+"multi_site_only": true
+},
+"reaction": "LR",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for LR reaction.\n\nfragment 1: attB1, attR1\nfragment 2: attB1, attL1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "r",
+"watson": "aaaACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "l",
+"watson": "aaaCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": true,
+"multi_site_only": false
+},
+"reaction": "LR",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for LR reaction.\n\nfragment 1: attB1, attR1\nfragment 2: attB1, attL1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "r",
+"watson": "aaaACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "l",
+"watson": "aaaCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": true,
+"multi_site_only": true
+},
+"reaction": "LR",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for LR reaction.\n\nfragment 1: attB1, attR1\nfragment 2: attB1, attL1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": false,
+"multi_site_only": false
+},
+"reaction": "BP",
+"result": {
+"value": [
+{
+"circular": false,
+"code": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCAGAAGccc",
+"crick": "gggCTTCTGCTTTTTTGTACAAAGTTGGCATTATAAAAAAGCATTGCTCATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAATAAAATCATTATTTTttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[85:92]",
+"sequence": 0
+},
+{
+"left": "[11:18]",
+"rc": false,
+"right": null,
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCAGAAGccc"
+},
+{
+"circular": false,
+"code": "aaaACAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc",
+"crick": "gggTACAGGTCACTAATACCATCTAAGTAGTTGATTCATAGTGACTGGATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGCTTCTCGTTCAGCTTTTTTGTACAAAGTTGTttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[11:18]",
+"sequence": 1
+},
+{
+"left": "[85:92]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "GatewaySource"
+},
+"watson": "aaaACAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+]
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": false,
+"multi_site_only": true
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1, attP1, attL1, attR1\nfragment 2: attB1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": false,
+"multi_site_only": false
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1, attP1, attL1, attR1\nfragment 2: attB1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": false,
+"multi_site_only": true
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1, attP1, attL1, attR1\nfragment 2: attB1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": true,
+"multi_site_only": false
+},
+"reaction": "BP",
+"result": {
+"value": [
+{
+"circular": false,
+"code": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCAGAAGccc",
+"crick": "gggCTTCTGCTTTTTTGTACAAAGTTGGCATTATAAAAAAGCATTGCTCATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAATAAAATCATTATTTTttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[85:92]",
+"sequence": 0
+},
+{
+"left": "[11:18]",
+"rc": false,
+"right": null,
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCAGAAGccc"
+},
+{
+"circular": false,
+"code": "aaaACAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc",
+"crick": "gggTACAGGTCACTAATACCATCTAAGTAGTTGATTCATAGTGACTGGATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGCTTCTCGTTCAGCTTTTTTGTACAAAGTTGTttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[11:18]",
+"sequence": 1
+},
+{
+"left": "[85:92]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "GatewaySource"
+},
+"watson": "aaaACAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+]
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": true,
+"multi_site_only": true
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1, attP1, attL1, attR1\nfragment 2: attB1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": true,
+"multi_site_only": false
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1, attP1, attL1, attR1\nfragment 2: attB1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": true,
+"multi_site_only": true
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1, attP1, attL1, attR1\nfragment 2: attB1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": true,
+"features": [],
+"name": "insert",
+"watson": "ccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgcccccc"
+},
+{
+"circular": true,
+"features": [],
+"name": "backbone",
+"watson": "tttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatg"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": false,
+"multi_site_only": false
+},
+"reaction": "LR",
+"result": {
+"value": [
+{
+"circular": true,
+"code": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT",
+"crick": "AAAGTTGTaaaaacatagtgactggatatgttgtgttttacagtattatgtagtctgttttttatgcaaaatctaatttaatatattgatatttatatcattttacgtttctcgttcagctttcttgtacaaagtggttttCATAGTGACTGCATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGTTTCTCGTTCAGCTTTTTTGTACAAAGTTGGCATTATAAGAAAGCATTGCTTATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAAATAAAATCATTATTTGggggggggggggcagctttcttgtacaaagttggcattataagaaagcattgcttatcaatttgttgcaacgaacaggtcactatcagtcaaaataaaatcattatttgggAGCCTGCTTTTTTGTAC",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[89:96]",
+"rc": false,
+"right": "[89:96]",
+"sequence": 0
+},
+{
+"left": "[13:20]",
+"rc": false,
+"right": "[13:20]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT"
+},
+{
+"circular": true,
+"code": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt",
+"crick": "aaagtggttttCATAGTGACTGCATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGTTTCTCGTTCAGCTTTTTTGTACAAAGTTGGCATTATAAGAAAGCATTGCTTATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAAATAAAATCATTATTTGggggggggggggcagctttcttgtac",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[191:198]",
+"rc": false,
+"right": "[89:96]",
+"sequence": 0
+},
+{
+"left": "[13:20]",
+"rc": false,
+"right": "[141:148]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt"
+},
+{
+"circular": true,
+"code": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT",
+"crick": "AAAGTTGTaaaaacatagtgactggatatgttgtgttttacagtattatgtagtctgttttttatgcaaaatctaatttaatatattgatatttatatcattttacgtttctcgttcagctttcttgtacaaagttggcattataagaaagcattgcttatcaatttgttgcaacgaacaggtcactatcagtcaaaataaaatcattatttgggAGCCTGCTTTTTTGTAC",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[89:96]",
+"rc": false,
+"right": "[191:198]",
+"sequence": 0
+},
+{
+"left": "[141:148]",
+"rc": false,
+"right": "[13:20]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT"
+},
+{
+"circular": true,
+"code": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt",
+"crick": "aaagtggttttCATAGTGACTGCATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGTTTCTCGTTCAGCTTTTTTGTACAAAGTTGTaaaaacatagtgactggatatgttgtgttttacagtattatgtagtctgttttttatgcaaaatctaatttaatatattgatatttatatcattttacgtttctcgttcagctttcttgtacaaagttggcattataagaaagcattgcttatcaatttgttgcaacgaacaggtcactatcagtcaaaataaaatcattatttgggAGCCTGCTTTTTTGTACAAAGTTGGCATTATAAGAAAGCATTGCTTATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAAATAAAATCATTATTTGggggggggggggcagctttcttgtac",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[191:198]",
+"rc": false,
+"right": "[191:198]",
+"sequence": 0
+},
+{
+"left": "[141:148]",
+"rc": false,
+"right": "[141:148]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt"
+}
+]
+}
+},
+{
+"frags": [
+{
+"circular": true,
+"features": [],
+"name": "insert",
+"watson": "ccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgcccccc"
+},
+{
+"circular": true,
+"features": [],
+"name": "backbone",
+"watson": "tttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatg"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": false,
+"multi_site_only": true
+},
+"reaction": "LR",
+"result": {
+"value": [
+{
+"circular": true,
+"code": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt",
+"crick": "aaagtggttttCATAGTGACTGCATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGTTTCTCGTTCAGCTTTTTTGTACAAAGTTGGCATTATAAGAAAGCATTGCTTATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAAATAAAATCATTATTTGggggggggggggcagctttcttgtac",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[191:198]",
+"rc": false,
+"right": "[89:96]",
+"sequence": 0
+},
+{
+"left": "[13:20]",
+"rc": false,
+"right": "[141:148]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt"
+},
+{
+"circular": true,
+"code": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT",
+"crick": "AAAGTTGTaaaaacatagtgactggatatgttgtgttttacagtattatgtagtctgttttttatgcaaaatctaatttaatatattgatatttatatcattttacgtttctcgttcagctttcttgtacaaagttggcattataagaaagcattgcttatcaatttgttgcaacgaacaggtcactatcagtcaaaataaaatcattatttgggAGCCTGCTTTTTTGTAC",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[89:96]",
+"rc": false,
+"right": "[191:198]",
+"sequence": 0
+},
+{
+"left": "[141:148]",
+"rc": false,
+"right": "[13:20]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT"
+}
+]
+}
+},
+{
+"frags": [
+{
+"circular": true,
+"features": [],
+"name": "insert",
+"watson": "ccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgcccccc"
+},
+{
+"circular": true,
+"features": [],
+"name": "backbone",
+"watson": "tttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatg"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": false,
+"multi_site_only": false
+},
+"reaction": "LR",
+"result": {
+"value": [
+{
+"circular": true,
+"code": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT",
+"crick": "AAAGTTGTaaaaacatagtgactggatatgttgtgttttacagtattatgtagtctgttttttatgcaaaatctaatttaatatattgatatttatatcattttacgtttctcgttcagctttcttgtacaaagtggttttCATAGTGACTGCATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGTTTCTCGTTCAGCTTTTTTGTACAAAGTTGGCATTATAAGAAAGCATTGCTTATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAAATAAAATCATTATTTGggggggggggggcagctttcttgtacaaagttggcattataagaaagcattgcttatcaatttgttgcaacgaacaggtcactatcagtcaaaataaaatcattatttgggAGCCTGCTTTTTTGTAC",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[89:96]",
+"rc": false,
+"right": "[89:96]",
+"sequence": 0
+},
+{
+"left": "[13:20]",
+"rc": false,
+"right": "[13:20]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT"
+},
+{
+"circular": true,
+"code": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt",
+"crick": "aaagtggttttCATAGTGACTGCATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGTTTCTCGTTCAGCTTTTTTGTACAAAGTTGGCATTATAAGAAAGCATTGCTTATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAAATAAAATCATTATTTGggggggggggggcagctttcttgtac",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[191:198]",
+"rc": false,
+"right": "[89:96]",
+"sequence": 0
+},
+{
+"left": "[13:20]",
+"rc": false,
+"right": "[141:148]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt"
+},
+{
+"circular": true,
+"code": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT",
+"crick": "AAAGTTGTaaaaacatagtgactggatatgttgtgttttacagtattatgtagtctgttttttatgcaaaatctaatttaatatattgatatttatatcattttacgtttctcgttcagctttcttgtacaaagttggcattataagaaagcattgcttatcaatttgttgcaacgaacaggtcactatcagtcaaaataaaatcattatttgggAGCCTGCTTTTTTGTAC",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[89:96]",
+"rc": false,
+"right": "[191:198]",
+"sequence": 0
+},
+{
+"left": "[141:148]",
+"rc": false,
+"right": "[13:20]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT"
+},
+{
+"circular": true,
+"code": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt",
+"crick": "aaagtggttttCATAGTGACTGCATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGTTTCTCGTTCAGCTTTTTTGTACAAAGTTGTaaaaacatagtgactggatatgttgtgttttacagtattatgtagtctgttttttatgcaaaatctaatttaatatattgatatttatatcattttacgtttctcgttcagctttcttgtacaaagttggcattataagaaagcattgcttatcaatttgttgcaacgaacaggtcactatcagtcaaaataaaatcattatttgggAGCCTGCTTTTTTGTACAAAGTTGGCATTATAAGAAAGCATTGCTTATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAAATAAAATCATTATTTGggggggggggggcagctttcttgtac",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[191:198]",
+"rc": false,
+"right": "[191:198]",
+"sequence": 0
+},
+{
+"left": "[141:148]",
+"rc": false,
+"right": "[141:148]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt"
+}
+]
+}
+},
+{
+"frags": [
+{
+"circular": true,
+"features": [],
+"name": "insert",
+"watson": "ccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgcccccc"
+},
+{
+"circular": true,
+"features": [],
+"name": "backbone",
+"watson": "tttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatg"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": false,
+"multi_site_only": true
+},
+"reaction": "LR",
+"result": {
+"value": [
+{
+"circular": true,
+"code": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt",
+"crick": "aaagtggttttCATAGTGACTGCATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGTTTCTCGTTCAGCTTTTTTGTACAAAGTTGGCATTATAAGAAAGCATTGCTTATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAAATAAAATCATTATTTGggggggggggggcagctttcttgtac",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[191:198]",
+"rc": false,
+"right": "[89:96]",
+"sequence": 0
+},
+{
+"left": "[13:20]",
+"rc": false,
+"right": "[141:148]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt"
+},
+{
+"circular": true,
+"code": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT",
+"crick": "AAAGTTGTaaaaacatagtgactggatatgttgtgttttacagtattatgtagtctgttttttatgcaaaatctaatttaatatattgatatttatatcattttacgtttctcgttcagctttcttgtacaaagttggcattataagaaagcattgcttatcaatttgttgcaacgaacaggtcactatcagtcaaaataaaatcattatttgggAGCCTGCTTTTTTGTAC",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[89:96]",
+"rc": false,
+"right": "[191:198]",
+"sequence": 0
+},
+{
+"left": "[141:148]",
+"rc": false,
+"right": "[13:20]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT"
+}
+]
+}
+},
+{
+"frags": [
+{
+"circular": true,
+"features": [],
+"name": "insert",
+"watson": "ccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgcccccc"
+},
+{
+"circular": true,
+"features": [],
+"name": "backbone",
+"watson": "tttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatg"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": true,
+"multi_site_only": false
+},
+"reaction": "LR",
+"result": {
+"value": [
+{
+"circular": true,
+"code": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT",
+"crick": "AAAGTTGTaaaaacatagtgactggatatgttgtgttttacagtattatgtagtctgttttttatgcaaaatctaatttaatatattgatatttatatcattttacgtttctcgttcagctttcttgtacaaagtggttttCATAGTGACTGCATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGTTTCTCGTTCAGCTTTTTTGTACAAAGTTGGCATTATAAGAAAGCATTGCTTATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAAATAAAATCATTATTTGggggggggggggcagctttcttgtacaaagttggcattataagaaagcattgcttatcaatttgttgcaacgaacaggtcactatcagtcaaaataaaatcattatttgggAGCCTGCTTTTTTGTAC",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[89:96]",
+"rc": false,
+"right": "[89:96]",
+"sequence": 0
+},
+{
+"left": "[13:20]",
+"rc": false,
+"right": "[13:20]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT"
+},
+{
+"circular": true,
+"code": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt",
+"crick": "aaagtggttttCATAGTGACTGCATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGTTTCTCGTTCAGCTTTTTTGTACAAAGTTGGCATTATAAGAAAGCATTGCTTATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAAATAAAATCATTATTTGggggggggggggcagctttcttgtac",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[191:198]",
+"rc": false,
+"right": "[89:96]",
+"sequence": 0
+},
+{
+"left": "[13:20]",
+"rc": false,
+"right": "[141:148]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt"
+},
+{
+"circular": true,
+"code": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT",
+"crick": "AAAGTTGTaaaaacatagtgactggatatgttgtgttttacagtattatgtagtctgttttttatgcaaaatctaatttaatatattgatatttatatcattttacgtttctcgttcagctttcttgtacaaagttggcattataagaaagcattgcttatcaatttgttgcaacgaacaggtcactatcagtcaaaataaaatcattatttgggAGCCTGCTTTTTTGTAC",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[89:96]",
+"rc": false,
+"right": "[191:198]",
+"sequence": 0
+},
+{
+"left": "[141:148]",
+"rc": false,
+"right": "[13:20]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT"
+},
+{
+"circular": true,
+"code": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt",
+"crick": "aaagtggttttCATAGTGACTGCATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGTTTCTCGTTCAGCTTTTTTGTACAAAGTTGTaaaaacatagtgactggatatgttgtgttttacagtattatgtagtctgttttttatgcaaaatctaatttaatatattgatatttatatcattttacgtttctcgttcagctttcttgtacaaagttggcattataagaaagcattgcttatcaatttgttgcaacgaacaggtcactatcagtcaaaataaaatcattatttgggAGCCTGCTTTTTTGTACAAAGTTGGCATTATAAGAAAGCATTGCTTATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAAATAAAATCATTATTTGggggggggggggcagctttcttgtac",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[191:198]",
+"rc": false,
+"right": "[191:198]",
+"sequence": 0
+},
+{
+"left": "[141:148]",
+"rc": false,
+"right": "[141:148]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt"
+}
+]
+}
+},
+{
+"frags": [
+{
+"circular": true,
+"features": [],
+"name": "insert",
+"watson": "ccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgcccccc"
+},
+{
+"circular": true,
+"features": [],
+"name": "backbone",
+"watson": "tttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatg"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": true,
+"multi_site_only": true
+},
+"reaction": "LR",
+"result": {
+"value": [
+{
+"circular": true,
+"code": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt",
+"crick": "aaagtggttttCATAGTGACTGCATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGTTTCTCGTTCAGCTTTTTTGTACAAAGTTGGCATTATAAGAAAGCATTGCTTATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAAATAAAATCATTATTTGggggggggggggcagctttcttgtac",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[191:198]",
+"rc": false,
+"right": "[89:96]",
+"sequence": 0
+},
+{
+"left": "[13:20]",
+"rc": false,
+"right": "[141:148]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt"
+},
+{
+"circular": true,
+"code": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT",
+"crick": "AAAGTTGTaaaaacatagtgactggatatgttgtgttttacagtattatgtagtctgttttttatgcaaaatctaatttaatatattgatatttatatcattttacgtttctcgttcagctttcttgtacaaagttggcattataagaaagcattgcttatcaatttgttgcaacgaacaggtcactatcagtcaaaataaaatcattatttgggAGCCTGCTTTTTTGTAC",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[89:96]",
+"rc": false,
+"right": "[191:198]",
+"sequence": 0
+},
+{
+"left": "[141:148]",
+"rc": false,
+"right": "[13:20]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT"
+}
+]
+}
+},
+{
+"frags": [
+{
+"circular": true,
+"features": [],
+"name": "insert",
+"watson": "ccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgcccccc"
+},
+{
+"circular": true,
+"features": [],
+"name": "backbone",
+"watson": "tttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatg"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": true,
+"multi_site_only": false
+},
+"reaction": "LR",
+"result": {
+"value": [
+{
+"circular": true,
+"code": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT",
+"crick": "AAAGTTGTaaaaacatagtgactggatatgttgtgttttacagtattatgtagtctgttttttatgcaaaatctaatttaatatattgatatttatatcattttacgtttctcgttcagctttcttgtacaaagtggttttCATAGTGACTGCATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGTTTCTCGTTCAGCTTTTTTGTACAAAGTTGGCATTATAAGAAAGCATTGCTTATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAAATAAAATCATTATTTGggggggggggggcagctttcttgtacaaagttggcattataagaaagcattgcttatcaatttgttgcaacgaacaggtcactatcagtcaaaataaaatcattatttgggAGCCTGCTTTTTTGTAC",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[89:96]",
+"rc": false,
+"right": "[89:96]",
+"sequence": 0
+},
+{
+"left": "[13:20]",
+"rc": false,
+"right": "[13:20]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT"
+},
+{
+"circular": true,
+"code": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt",
+"crick": "aaagtggttttCATAGTGACTGCATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGTTTCTCGTTCAGCTTTTTTGTACAAAGTTGGCATTATAAGAAAGCATTGCTTATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAAATAAAATCATTATTTGggggggggggggcagctttcttgtac",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[191:198]",
+"rc": false,
+"right": "[89:96]",
+"sequence": 0
+},
+{
+"left": "[13:20]",
+"rc": false,
+"right": "[141:148]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt"
+},
+{
+"circular": true,
+"code": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT",
+"crick": "AAAGTTGTaaaaacatagtgactggatatgttgtgttttacagtattatgtagtctgttttttatgcaaaatctaatttaatatattgatatttatatcattttacgtttctcgttcagctttcttgtacaaagttggcattataagaaagcattgcttatcaatttgttgcaacgaacaggtcactatcagtcaaaataaaatcattatttgggAGCCTGCTTTTTTGTAC",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[89:96]",
+"rc": false,
+"right": "[191:198]",
+"sequence": 0
+},
+{
+"left": "[141:148]",
+"rc": false,
+"right": "[13:20]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT"
+},
+{
+"circular": true,
+"code": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt",
+"crick": "aaagtggttttCATAGTGACTGCATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGTTTCTCGTTCAGCTTTTTTGTACAAAGTTGTaaaaacatagtgactggatatgttgtgttttacagtattatgtagtctgttttttatgcaaaatctaatttaatatattgatatttatatcattttacgtttctcgttcagctttcttgtacaaagttggcattataagaaagcattgcttatcaatttgttgcaacgaacaggtcactatcagtcaaaataaaatcattatttgggAGCCTGCTTTTTTGTACAAAGTTGGCATTATAAGAAAGCATTGCTTATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAAATAAAATCATTATTTGggggggggggggcagctttcttgtac",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[191:198]",
+"rc": false,
+"right": "[191:198]",
+"sequence": 0
+},
+{
+"left": "[141:148]",
+"rc": false,
+"right": "[141:148]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt"
+}
+]
+}
+},
+{
+"frags": [
+{
+"circular": true,
+"features": [],
+"name": "insert",
+"watson": "ccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgcccccc"
+},
+{
+"circular": true,
+"features": [],
+"name": "backbone",
+"watson": "tttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatg"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": true,
+"multi_site_only": true
+},
+"reaction": "LR",
+"result": {
+"value": [
+{
+"circular": true,
+"code": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt",
+"crick": "aaagtggttttCATAGTGACTGCATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGTTTCTCGTTCAGCTTTTTTGTACAAAGTTGGCATTATAAGAAAGCATTGCTTATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAAATAAAATCATTATTTGggggggggggggcagctttcttgtac",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[191:198]",
+"rc": false,
+"right": "[89:96]",
+"sequence": 0
+},
+{
+"left": "[13:20]",
+"rc": false,
+"right": "[141:148]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt"
+},
+{
+"circular": true,
+"code": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT",
+"crick": "AAAGTTGTaaaaacatagtgactggatatgttgtgttttacagtattatgtagtctgttttttatgcaaaatctaatttaatatattgatatttatatcattttacgtttctcgttcagctttcttgtacaaagttggcattataagaaagcattgcttatcaatttgttgcaacgaacaggtcactatcagtcaaaataaaatcattatttgggAGCCTGCTTTTTTGTAC",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[89:96]",
+"rc": false,
+"right": "[191:198]",
+"sequence": 0
+},
+{
+"left": "[141:148]",
+"rc": false,
+"right": "[13:20]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT"
+}
+]
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": false,
+"multi_site_only": false
+},
+"reaction": "LR",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for LR reaction.\n\nfragment 1: attB1\nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": false,
+"multi_site_only": true
+},
+"reaction": "LR",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for LR reaction.\n\nfragment 1: attB1\nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": false,
+"multi_site_only": false
+},
+"reaction": "LR",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for LR reaction.\n\nfragment 1: attB1\nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": false,
+"multi_site_only": true
+},
+"reaction": "LR",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for LR reaction.\n\nfragment 1: attB1\nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": true,
+"multi_site_only": false
+},
+"reaction": "LR",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for LR reaction.\n\nfragment 1: attB1\nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": true,
+"multi_site_only": true
+},
+"reaction": "LR",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for LR reaction.\n\nfragment 1: attB1\nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": true,
+"multi_site_only": false
+},
+"reaction": "LR",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for LR reaction.\n\nfragment 1: attB1\nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": true,
+"multi_site_only": true
+},
+"reaction": "LR",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for LR reaction.\n\nfragment 1: attB1\nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "plain",
+"watson": "AAAACGAGAGAATAGGACGTGAATATAATC"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": false,
+"multi_site_only": false
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: \nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "plain",
+"watson": "AAAACGAGAGAATAGGACGTGAATATAATC"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": false,
+"multi_site_only": true
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: \nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "plain",
+"watson": "AAAACGAGAGAATAGGACGTGAATATAATC"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": false,
+"multi_site_only": false
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: \nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "plain",
+"watson": "AAAACGAGAGAATAGGACGTGAATATAATC"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": false,
+"multi_site_only": true
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: \nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "plain",
+"watson": "AAAACGAGAGAATAGGACGTGAATATAATC"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": true,
+"multi_site_only": false
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: \nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "plain",
+"watson": "AAAACGAGAGAATAGGACGTGAATATAATC"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": true,
+"multi_site_only": true
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: \nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "plain",
+"watson": "AAAACGAGAGAATAGGACGTGAATATAATC"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": true,
+"multi_site_only": false
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: \nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "plain",
+"watson": "AAAACGAGAGAATAGGACGTGAATATAATC"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": true,
+"multi_site_only": true
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: \nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": false,
+"multi_site_only": false
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": false,
+"multi_site_only": true
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": false,
+"multi_site_only": false
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": false,
+"multi_site_only": true
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": true,
+"multi_site_only": false
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": true,
+"multi_site_only": true
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": true,
+"multi_site_only": false
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": true,
+"multi_site_only": true
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "twice",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGcccACAACTTTGTACAAAAAAGCAGAAGggg"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": false,
+"multi_site_only": false
+},
+"reaction": "BP",
+"result": {
+"value": [
+{
+"circular": false,
+"code": "aaaACAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc",
+"crick": "gggTACAGGTCACTAATACCATCTAAGTAGTTGATTCATAGTGACTGGATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGCTTCTCGTTCAGCTTTTTTGTACAAAGTTGTttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[11:18]",
+"sequence": 0
+},
+{
+"left": "[85:92]",
+"rc": false,
+"right": null,
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "aaaACAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+},
+{
+"circular": false,
+"code": "aaaACAACTTTGTACAAAAAAGCAGAAGcccACAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc",
+"crick": "gggTACAGGTCACTAATACCATCTAAGTAGTTGATTCATAGTGACTGGATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGCTTCTCGTTCAGCTTTTTTGTACAAAGTTGTgggCTTCTGCTTTTTTGTACAAAGTTGTttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[39:46]",
+"sequence": 0
+},
+{
+"left": "[85:92]",
+"rc": false,
+"right": null,
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGcccACAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+},
+{
+"circular": false,
+"code": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCAGAAGggg",
+"crick": "cccCTTCTGCTTTTTTGTACAAAGTTGGCATTATAAAAAAGCATTGCTCATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAATAAAATCATTATTTTttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[85:92]",
+"sequence": 1
+},
+{
+"left": "[39:46]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "GatewaySource"
+},
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCAGAAGggg"
+},
+{
+"circular": false,
+"code": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCAGAAGcccACAACTTTGTACAAAAAAGCAGAAGggg",
+"crick": "cccCTTCTGCTTTTTTGTACAAAGTTGTgggCTTCTGCTTTTTTGTACAAAGTTGGCATTATAAAAAAGCATTGCTCATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAATAAAATCATTATTTTttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[85:92]",
+"sequence": 1
+},
+{
+"left": "[11:18]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "GatewaySource"
+},
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCAGAAGcccACAACTTTGTACAAAAAAGCAGAAGggg"
+}
+]
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "twice",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGcccACAACTTTGTACAAAAAAGCAGAAGggg"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": false,
+"multi_site_only": true
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1\nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "twice",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGcccACAACTTTGTACAAAAAAGCAGAAGggg"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": false,
+"multi_site_only": false
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1\nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "twice",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGcccACAACTTTGTACAAAAAAGCAGAAGggg"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": false,
+"multi_site_only": true
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1\nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "twice",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGcccACAACTTTGTACAAAAAAGCAGAAGggg"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": true,
+"multi_site_only": false
+},
+"reaction": "BP",
+"result": {
+"value": [
+{
+"circular": false,
+"code": "aaaACAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc",
+"crick": "gggTACAGGTCACTAATACCATCTAAGTAGTTGATTCATAGTGACTGGATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGCTTCTCGTTCAGCTTTTTTGTACAAAGTTGTttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[11:18]",
+"sequence": 0
+},
+{
+"left": "[85:92]",
+"rc": false,
+"right": null,
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "aaaACAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+},
+{
+"circular": false,
+"code": "aaaACAACTTTGTACAAAAAAGCAGAAGcccACAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc",
+"crick": "gggTACAGGTCACTAATACCATCTAAGTAGTTGATTCATAGTGACTGGATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGCTTCTCGTTCAGCTTTTTTGTACAAAGTTGTgggCTTCTGCTTTTTTGTACAAAGTTGTttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[39:46]",
+"sequence": 0
+},
+{
+"left": "[85:92]",
+"rc": false,
+"right": null,
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGcccACAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+},
+{
+"circular": false,
+"code": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCAGAAGggg",
+"crick": "cccCTTCTGCTTTTTTGTACAAAGTTGGCATTATAAAAAAGCATTGCTCATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAATAAAATCATTATTTTttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[85:92]",
+"sequence": 1
+},
+{
+"left": "[39:46]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "GatewaySource"
+},
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCAGAAGggg"
+},
+{
+"circular": false,
+"code": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCAGAAGcccACAACTTTGTACAAAAAAGCAGAAGggg",
+"crick": "cccCTTCTGCTTTTTTGTACAAAGTTGTgggCTTCTGCTTTTTTGTACAAAGTTGGCATTATAAAAAAGCATTGCTCATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAATAAAATCATTATTTTttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[85:92]",
+"sequence": 1
+},
+{
+"left": "[11:18]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "GatewaySource"
+},
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCAGAAGcccACAACTTTGTACAAAAAAGCAGAAGggg"
+}
+]
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "twice",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGcccACAACTTTGTACAAAAAAGCAGAAGggg"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": false,
+"greedy": true,
+"multi_site_only": true
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1\nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "twice",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGcccACAACTTTGTACAAAAAAGCAGAAGggg"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": true,
+"multi_site_only": false
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1\nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "twice",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGcccACAACTTTGTACAAAAAAGCAGAAGggg"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kwargs": {
+"circular_only": true,
+"greedy": true,
+"multi_site_only": true
+},
+"reaction": "BP",
+"result": {
+"exc": {
+"msg": "Inputs are not compatible for BP reaction.\n\nfragment 1: attB1\nfragment 2: attB1, attP1, attL1, attR1",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+}
+],
+"kwargs": {},
+"reaction": "PB",
+"result": {
+"exc": {
+"msg": "Invalid reaction type: PB, can only be BP or LR",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+}
+],
+"kwargs": {},
+"reaction": "bp",
+"result": {
+"exc": {
+"msg": "Invalid reaction type: bp, can only be BP or LR",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+}
+],
+"kwargs": {},
+"reaction": "",
+"result": {
+"exc": {
+"msg": "Invalid reaction type: , can only be BP or LR",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+}
+],
+"kwargs": {},
+"reaction": "LRR",
+"result": {
+"exc": {
+"msg": "Invalid reaction type: LRR, can only be BP or LR",
+"type": "ValueError"
+}
+}
+},
+{
+"frags": [
+{
+"circular": true,
+"features": [
+[
+6,
+106,
+1,
+"misc_feature",
+"left_site"
+],
+[
+0,
+6,
+1,
+"gene",
+"before"
+]
+],
+"name": "insert",
+"watson": "ccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgcccccc"
+},
+{
+"circular": true,
+"features": [],
+"name": "backbone",
+"watson": "tttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatg"
+}
+],
+"kwargs": {
+"multi_site_only": true
+},
+"reaction": "LR",
+"result": {
+"value": [
+{
+"circular": true,
+"code": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt",
+"crick": "aaagtggttttCATAGTGACTGCATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGTTTCTCGTTCAGCTTTTTTGTACAAAGTTGGCATTATAAGAAAGCATTGCTTATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAAATAAAATCATTATTTGggggggggggggcagctttcttgtac",
+"description": "description",
+"features": [
+{
+"loc": "[20:26](+)",
+"qualifiers": {
+"label": [
+"before"
+]
+},
+"type": "gene"
+}
+],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[191:198]",
+"rc": false,
+"right": "[89:96]",
+"sequence": 0
+},
+{
+"left": "[13:20]",
+"rc": false,
+"right": "[141:148]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "gtacaagaaagctgccccccccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccacttt"
+},
+{
+"circular": true,
+"code": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT",
+"crick": "AAAGTTGTaaaaacatagtgactggatatgttgtgttttacagtattatgtagtctgttttttatgcaaaatctaatttaatatattgatatttatatcattttacgtttctcgttcagctttcttgtacaaagttggcattataagaaagcattgcttatcaatttgttgcaacgaacaggtcactatcagtcaaaataaaatcattatttgggAGCCTGCTTTTTTGTAC",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[89:96]",
+"rc": false,
+"right": "[191:198]",
+"sequence": 0
+},
+{
+"left": "[141:148]",
+"rc": false,
+"right": "[13:20]",
+"sequence": 1
+}
+],
+"type": "GatewaySource"
+},
+"watson": "GTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatgtttttACAACTTT"
+}
+]
+}
+}
+],
+"helpers": [
+{
+"assembly": [
+[
+1,
+2,
+"[89:96]",
+"[13:20]"
+],
+[
+2,
+1,
+"[13:20]",
+"[89:96]"
+]
+],
+"fn": "assembly_is_multi_site",
+"frags": [
+{
+"circular": true,
+"features": [],
+"name": "insert",
+"watson": "ccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgcccccc"
+},
+{
+"circular": true,
+"features": [],
+"name": "backbone",
+"watson": "tttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatg"
+}
+],
+"kind": "circular",
+"reaction": "LR",
+"result": {
+"value": false
+}
+},
+{
+"assembly": [
+[
+1,
+2,
+"[89:96]",
+"[13:20]"
+],
+[
+2,
+1,
+"[141:148]",
+"[191:198]"
+]
+],
+"fn": "assembly_is_multi_site",
+"frags": [
+{
+"circular": true,
+"features": [],
+"name": "insert",
+"watson": "ccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgcccccc"
+},
+{
+"circular": true,
+"features": [],
+"name": "backbone",
+"watson": "tttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatg"
+}
+],
+"kind": "circular",
+"reaction": "LR",
+"result": {
+"value": true
+}
+},
+{
+"assembly": [
+[
+1,
+2,
+"[191:198]",
+"[141:148]"
+],
+[
+2,
+1,
+"[13:20]",
+"[89:96]"
+]
+],
+"fn": "assembly_is_multi_site",
+"frags": [
+{
+"circular": true,
+"features": [],
+"name": "insert",
+"watson": "ccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgcccccc"
+},
+{
+"circular": true,
+"features": [],
+"name": "backbone",
+"watson": "tttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatg"
+}
+],
+"kind": "circular",
+"reaction": "LR",
+"result": {
+"value": true
+}
+},
+{
+"assembly": [
+[
+1,
+2,
+"[191:198]",
+"[141:148]"
+],
+[
+2,
+1,
+"[141:148]",
+"[191:198]"
+]
+],
+"fn": "assembly_is_multi_site",
+"frags": [
+{
+"circular": true,
+"features": [],
+"name": "insert",
+"watson": "ccccccCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAAAAAGCAGGCTcccaaataatgattttattttgactgatagtgacctgttcgttgcaacaaattgataagcaatgctttcttataatgccaactttgtacaagaaagctgcccccc"
+},
+{
+"circular": true,
+"features": [],
+"name": "backbone",
+"watson": "tttttACAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATGCAGTCACTATGaaaaccactttgtacaagaaagctgaacgagaaacgtaaaatgatataaatatcaatatattaaattagattttgcataaaaaacagactacataatactgtaaaacacaacatatccagtcactatg"
+}
+],
+"kind": "circular",
+"reaction": "LR",
+"result": {
+"value": false
+}
+},
+{
+"assembly": [
+[
+1,
+2,
+"[11:18]",
+"[85:92]"
+]
+],
+"fn": "assembly_is_multi_site",
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kind": "linear",
+"reaction": "BP",
+"result": {
+"value": false
+}
+},
+{
+"assembly": [
+[
+2,
+1,
+"[85:92]",
+"[11:18]"
+]
+],
+"fn": "assembly_is_multi_site",
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "aaaACAACTTTGTACAAAAAAGCAGAAGccc"
+},
+{
+"circular": false,
+"features": [],
+"name": "p",
+"watson": "aaaAAAATAATGATTTTATTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAGCGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAccc"
+}
+],
+"kind": "linear",
+"reaction": "BP",
+"result": {
+"value": false
+}
+},
+{
+"assembly": [],
+"fn": "assembly_is_multi_site",
+"frags": [],
+"kind": "empty",
+"reaction": "LR",
+"result": {
+"value": false
+}
+},
+{
+"fn": "common_function_integration_products",
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+},
+{
+"circular": false,
+"features": [],
+"name": "insert",
+"watson": "AAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTG"
+}
+],
+"limit": 20,
+"result": {
+"value": [
+{
+"circular": false,
+"code": "aaaaaaAAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTGaaaaaa",
+"crick": "ttttttCAGGTAAAACGAACGGACTTccccCAGGTAAAACGAACGGACTTtttttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[6:26]",
+"sequence": 0
+},
+{
+"left": "[0:20]",
+"rc": false,
+"right": "[24:44]",
+"sequence": 1
+},
+{
+"left": "[31:51]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "AssemblySource"
+},
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTGaaaaaa"
+},
+{
+"circular": false,
+"code": "aaaaaaAAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa",
+"crick": "ttttttCAGGTAAAACGAACGGACTTgggggCAGGTAAAACGAACGGACTTccccCAGGTAAAACGAACGGACTTtttttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[6:26]",
+"sequence": 0
+},
+{
+"left": "[0:20]",
+"rc": false,
+"right": "[24:44]",
+"sequence": 1
+},
+{
+"left": "[6:26]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "AssemblySource"
+},
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+},
+{
+"circular": false,
+"code": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTGaaaaaa",
+"crick": "ttttttCAGGTAAAACGAACGGACTTccccCAGGTAAAACGAACGGACTTgggggCAGGTAAAACGAACGGACTTtttttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[31:51]",
+"sequence": 0
+},
+{
+"left": "[0:20]",
+"rc": false,
+"right": "[24:44]",
+"sequence": 1
+},
+{
+"left": "[31:51]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "AssemblySource"
+},
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+]
+}
+},
+{
+"fn": "common_function_integration_products",
+"frags": [
+{
+"circular": true,
+"features": [],
+"name": "circular",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+},
+{
+"circular": false,
+"features": [],
+"name": "insert",
+"watson": "AAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTG"
+}
+],
+"limit": 20,
+"result": {
+"exc": {
+"msg": "Genome must be linear for integration assembly, use in vivo assembly instead",
+"type": "ValueError"
+}
+}
+},
+{
+"fn": "common_function_integration_products",
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+],
+"limit": 20,
+"result": {
+"value": [
+{
+"circular": false,
+"code": "aaaaaaAAGTCCGTTCGTTTTACCTGaaaaaa",
+"crick": "ttttttCAGGTAAAACGAACGGACTTtttttt",
+"description": "description",
+"features": [],
+"id": "genome",
+"name": "genome",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[6:26]",
+"sequence": 0
+},
+{
+"left": "[31:51]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "AssemblySource"
+},
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+]
+}
+},
+{
+"fn": "common_function_integration_products",
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "insert",
+"watson": "AAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTG"
+},
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+],
+"limit": 20,
+"result": {
+"value": [
+{
+"circular": false,
+"code": "AAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTG",
+"crick": "CAGGTAAAACGAACGGACTTgggggCAGGTAAAACGAACGGACTT",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[0:20]",
+"sequence": 0
+},
+{
+"left": "[6:26]",
+"rc": false,
+"right": "[31:51]",
+"sequence": 1
+},
+{
+"left": "[24:44]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "AssemblySource"
+},
+"watson": "AAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTG"
+},
+{
+"circular": false,
+"code": "AAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTG",
+"crick": "CAGGTAAAACGAACGGACTTccccCAGGTAAAACGAACGGACTTgggggCAGGTAAAACGAACGGACTT",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[0:20]",
+"sequence": 0
+},
+{
+"left": "[6:26]",
+"rc": false,
+"right": "[31:51]",
+"sequence": 1
+},
+{
+"left": "[0:20]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "AssemblySource"
+},
+"watson": "AAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTG"
+},
+{
+"circular": false,
+"code": "AAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTG",
+"crick": "CAGGTAAAACGAACGGACTTgggggCAGGTAAAACGAACGGACTTccccCAGGTAAAACGAACGGACTT",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[24:44]",
+"sequence": 0
+},
+{
+"left": "[6:26]",
+"rc": false,
+"right": "[31:51]",
+"sequence": 1
+},
+{
+"left": "[24:44]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "AssemblySource"
+},
+"watson": "AAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTG"
+}
+]
+}
+},
+{
+"fn": "common_function_excision_or_inversion_products",
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+],
+"limit": 20,
+"result": {
+"value": [
+{
+"circular": true,
+"code": "AAGTCCGTTCGTTTTACCTGccccc",
+"crick": "gggggCAGGTAAAACGAACGGACTT",
+"description": "description",
+"features": [],
+"id": "genome",
+"name": "genome",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[6:26]",
+"rc": false,
+"right": "[31:51]",
+"sequence": 0
+}
+],
+"type": "AssemblySource"
+},
+"watson": "AAGTCCGTTCGTTTTACCTGccccc"
+},
+{
+"circular": false,
+"code": "aaaaaaAAGTCCGTTCGTTTTACCTGaaaaaa",
+"crick": "ttttttCAGGTAAAACGAACGGACTTtttttt",
+"description": "description",
+"features": [],
+"id": "genome",
+"name": "genome",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[6:26]",
+"sequence": 0
+},
+{
+"left": "[31:51]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "AssemblySource"
+},
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+]
+}
+},
+{
+"fn": "common_function_excision_or_inversion_products",
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "inverted",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccCAGGTAAAACGAACGGACTTaaaaaa"
+}
+],
+"limit": 20,
+"result": {
+"value": [
+{
+"circular": false,
+"code": "aaaaaaAAGTCCGTTCGTTTTACCTGgggggCAGGTAAAACGAACGGACTTaaaaaa",
+"crick": "ttttttAAGTCCGTTCGTTTTACCTGcccccCAGGTAAAACGAACGGACTTtttttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[6:26]",
+"sequence": 0
+},
+{
+"left": "[6:26]",
+"rc": true,
+"right": "[31:51]",
+"sequence": 0
+},
+{
+"left": "[31:51]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "AssemblySource"
+},
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGgggggCAGGTAAAACGAACGGACTTaaaaaa"
+}
+]
+}
+},
+{
+"fn": "common_function_excision_or_inversion_products",
+"frags": [
+{
+"circular": false,
+"features": [],
+"name": "none",
+"watson": "AGAATGTCCTCGCGTAGCGACCACCCGACTGCGCCTGAGT"
+}
+],
+"limit": 20,
+"result": {
+"value": []
+}
+},
+{
+"fn": "common_function_excision_or_inversion_products",
+"frags": [
+{
+"circular": true,
+"features": [],
+"name": "circular",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+],
+"limit": 20,
+"result": {
+"value": []
+}
+}
+],
+"homologous": [
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+},
+[
+{
+"circular": false,
+"features": [],
+"name": "insert",
+"watson": "AAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTG"
+}
+]
+],
+"fn": "homologous_recombination_integration",
+"kwargs": {
+"limit": 20
+},
+"result": {
+"value": [
+{
+"circular": false,
+"code": "aaaaaaAAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTGaaaaaa",
+"crick": "ttttttCAGGTAAAACGAACGGACTTccccCAGGTAAAACGAACGGACTTtttttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[6:26]",
+"sequence": 0
+},
+{
+"left": "[0:20]",
+"rc": false,
+"right": "[24:44]",
+"sequence": 1
+},
+{
+"left": "[31:51]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "HomologousRecombinationSource"
+},
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTGaaaaaa"
+},
+{
+"circular": false,
+"code": "aaaaaaAAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa",
+"crick": "ttttttCAGGTAAAACGAACGGACTTgggggCAGGTAAAACGAACGGACTTccccCAGGTAAAACGAACGGACTTtttttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[6:26]",
+"sequence": 0
+},
+{
+"left": "[0:20]",
+"rc": false,
+"right": "[24:44]",
+"sequence": 1
+},
+{
+"left": "[6:26]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "HomologousRecombinationSource"
+},
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+},
+{
+"circular": false,
+"code": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTGaaaaaa",
+"crick": "ttttttCAGGTAAAACGAACGGACTTccccCAGGTAAAACGAACGGACTTgggggCAGGTAAAACGAACGGACTTtttttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[31:51]",
+"sequence": 0
+},
+{
+"left": "[0:20]",
+"rc": false,
+"right": "[24:44]",
+"sequence": 1
+},
+{
+"left": "[31:51]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "HomologousRecombinationSource"
+},
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+},
+[
+{
+"circular": false,
+"features": [],
+"name": "insert1",
+"watson": "AAGTCCGTTCGTTTTACCTGggggATTACAGCATGGGAAGAAAGA"
+},
+{
+"circular": false,
+"features": [],
+"name": "insert2",
+"watson": "ATTACAGCATGGGAAGAAAGAccccAAGTCCGTTCGTTTTACCTG"
+}
+]
+],
+"fn": "homologous_recombination_integration",
+"kwargs": {
+"limit": 20
+},
+"result": {
+"value": [
+{
+"circular": false,
+"code": "aaaaaaAAGTCCGTTCGTTTTACCTGggggATTACAGCATGGGAAGAAAGAccccAAGTCCGTTCGTTTTACCTGaaaaaa",
+"crick": "ttttttCAGGTAAAACGAACGGACTTggggTCTTTCTTCCCATGCTGTAATccccCAGGTAAAACGAACGGACTTtttttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[6:26]",
+"sequence": 0
+},
+{
+"left": "[0:20]",
+"rc": false,
+"right": "[24:45]",
+"sequence": 1
+},
+{
+"left": "[0:21]",
+"rc": false,
+"right": "[21:45]",
+"sequence": 2
+},
+{
+"left": "[27:51]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "HomologousRecombinationSource"
+},
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGggggATTACAGCATGGGAAGAAAGAccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+},
+{
+"circular": false,
+"code": "aaaaaaAAGTCCGTTCGTTTTACCTGggggATTACAGCATGGGAAGAAAGAccccAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa",
+"crick": "ttttttCAGGTAAAACGAACGGACTTgggggCAGGTAAAACGAACGGACTTggggTCTTTCTTCCCATGCTGTAATccccCAGGTAAAACGAACGGACTTtttttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[6:26]",
+"sequence": 0
+},
+{
+"left": "[0:20]",
+"rc": false,
+"right": "[24:45]",
+"sequence": 1
+},
+{
+"left": "[0:21]",
+"rc": false,
+"right": "[25:45]",
+"sequence": 2
+},
+{
+"left": "[6:26]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "HomologousRecombinationSource"
+},
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGggggATTACAGCATGGGAAGAAAGAccccAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+},
+{
+"circular": false,
+"code": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGggggATTACAGCATGGGAAGAAAGAccccAAGTCCGTTCGTTTTACCTGaaaaaa",
+"crick": "ttttttCAGGTAAAACGAACGGACTTggggTCTTTCTTCCCATGCTGTAATccccCAGGTAAAACGAACGGACTTgggggCAGGTAAAACGAACGGACTTtttttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[31:51]",
+"sequence": 0
+},
+{
+"left": "[0:20]",
+"rc": false,
+"right": "[24:45]",
+"sequence": 1
+},
+{
+"left": "[0:21]",
+"rc": false,
+"right": "[21:45]",
+"sequence": 2
+},
+{
+"left": "[27:51]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "HomologousRecombinationSource"
+},
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGggggATTACAGCATGGGAAGAAAGAccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+},
+[
+{
+"circular": false,
+"features": [],
+"name": "insert",
+"watson": "AAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTG"
+}
+]
+],
+"fn": "homologous_recombination_integration",
+"kwargs": {
+"limit": 40
+},
+"result": {
+"value": []
+}
+},
+{
+"args": [
+{
+"circular": true,
+"features": [],
+"name": "circular",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+},
+[
+{
+"circular": false,
+"features": [],
+"name": "insert",
+"watson": "AAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTG"
+}
+]
+],
+"fn": "homologous_recombination_integration",
+"kwargs": {
+"limit": 20
+},
+"result": {
+"exc": {
+"msg": "Genome must be linear for integration assembly, use in vivo assembly instead",
+"type": "ValueError"
+}
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "nothing",
+"watson": "GTGGAAAGAACTTTCTTTCGGTCTGAGTCATCAACTCCCG"
+},
+[
+{
+"circular": false,
+"features": [],
+"name": "insert",
+"watson": "AAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTG"
+}
+]
+],
+"fn": "homologous_recombination_integration",
+"kwargs": {
+"limit": 20
+},
+"result": {
+"value": []
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+},
+[
+{
+"circular": false,
+"features": [],
+"name": "one_arm",
+"watson": "AAGTCCGTTCGTTTTACCTGgggg"
+}
+]
+],
+"fn": "homologous_recombination_integration",
+"kwargs": {
+"limit": 20
+},
+"result": {
+"value": []
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+],
+"fn": "homologous_recombination_excision_or_inversion",
+"kwargs": {
+"limit": 20
+},
+"result": {
+"value": [
+{
+"circular": true,
+"code": "AAGTCCGTTCGTTTTACCTGccccc",
+"crick": "gggggCAGGTAAAACGAACGGACTT",
+"description": "description",
+"features": [],
+"id": "genome",
+"name": "genome",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[6:26]",
+"rc": false,
+"right": "[31:51]",
+"sequence": 0
+}
+],
+"type": "HomologousRecombinationSource"
+},
+"watson": "AAGTCCGTTCGTTTTACCTGccccc"
+},
+{
+"circular": false,
+"code": "aaaaaaAAGTCCGTTCGTTTTACCTGaaaaaa",
+"crick": "ttttttCAGGTAAAACGAACGGACTTtttttt",
+"description": "description",
+"features": [],
+"id": "genome",
+"name": "genome",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[6:26]",
+"sequence": 0
+},
+{
+"left": "[31:51]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "HomologousRecombinationSource"
+},
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+],
+"fn": "homologous_recombination_excision",
+"kwargs": {
+"limit": 20
+},
+"result": {
+"value": [
+{
+"circular": true,
+"code": "AAGTCCGTTCGTTTTACCTGccccc",
+"crick": "gggggCAGGTAAAACGAACGGACTT",
+"description": "description",
+"features": [],
+"id": "genome",
+"name": "genome",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[6:26]",
+"rc": false,
+"right": "[31:51]",
+"sequence": 0
+}
+],
+"type": "HomologousRecombinationSource"
+},
+"watson": "AAGTCCGTTCGTTTTACCTGccccc"
+},
+{
+"circular": false,
+"code": "aaaaaaAAGTCCGTTCGTTTTACCTGaaaaaa",
+"crick": "ttttttCAGGTAAAACGAACGGACTTtttttt",
+"description": "description",
+"features": [],
+"id": "genome",
+"name": "genome",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[6:26]",
+"sequence": 0
+},
+{
+"left": "[31:51]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "HomologousRecombinationSource"
+},
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+],
+"warnings": [
+[
+"DeprecationWarning",
+"`homologous_recombination_excision` is deprecated and will be removed in a future version; use `homologous_recombination_excision_or_inversion` instead."
+]
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+],
+"fn": "homologous_recombination_excision_or_inversion",
+"kwargs": {
+"limit": 20
+},
+"result": {
+"value": [
+{
+"circular": true,
+"code": "AAGTCCGTTCGTTTTACCTGccccc",
+"crick": "gggggCAGGTAAAACGAACGGACTT",
+"description": "description",
+"features": [],
+"id": "genome",
+"name": "genome",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[6:26]",
+"rc": false,
+"right": "[31:51]",
+"sequence": 0
+}
+],
+"type": "HomologousRecombinationSource"
+},
+"watson": "AAGTCCGTTCGTTTTACCTGccccc"
+},
+{
+"circular": false,
+"code": "aaaaaaAAGTCCGTTCGTTTTACCTGaaaaaa",
+"crick": "ttttttCAGGTAAAACGAACGGACTTtttttt",
+"description": "description",
+"features": [],
+"id": "genome",
+"name": "genome",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[6:26]",
+"sequence": 0
+},
+{
+"left": "[31:51]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "HomologousRecombinationSource"
+},
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+],
+"fn": "homologous_recombination_excision",
+"kwargs": {
+"limit": 20
+},
+"result": {
+"value": [
+{
+"circular": true,
+"code": "AAGTCCGTTCGTTTTACCTGccccc",
+"crick": "gggggCAGGTAAAACGAACGGACTT",
+"description": "description",
+"features": [],
+"id": "genome",
+"name": "genome",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[6:26]",
+"rc": false,
+"right": "[31:51]",
+"sequence": 0
+}
+],
+"type": "HomologousRecombinationSource"
+},
+"watson": "AAGTCCGTTCGTTTTACCTGccccc"
+},
+{
+"circular": false,
+"code": "aaaaaaAAGTCCGTTCGTTTTACCTGaaaaaa",
+"crick": "ttttttCAGGTAAAACGAACGGACTTtttttt",
+"description": "description",
+"features": [],
+"id": "genome",
+"name": "genome",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[6:26]",
+"sequence": 0
+},
+{
+"left": "[31:51]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "HomologousRecombinationSource"
+},
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+],
+"warnings": [
+[
+"DeprecationWarning",
+"`homologous_recombination_excision` is deprecated and will be removed in a future version; use `homologous_recombination_excision_or_inversion` instead."
+]
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+],
+"fn": "homologous_recombination_excision_or_inversion",
+"kwargs": {
+"limit": 40
+},
+"result": {
+"value": []
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+],
+"fn": "homologous_recombination_excision",
+"kwargs": {
+"limit": 40
+},
+"result": {
+"value": [],
+"warnings": [
+[
+"DeprecationWarning",
+"`homologous_recombination_excision` is deprecated and will be removed in a future version; use `homologous_recombination_excision_or_inversion` instead."
+]
+]
+}
+},
+{
+"args": [
+{
+"circular": true,
+"features": [],
+"name": "circular",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+],
+"fn": "homologous_recombination_excision_or_inversion",
+"kwargs": {
+"limit": 20
+},
+"result": {
+"value": []
+}
+},
+{
+"args": [
+{
+"circular": true,
+"features": [],
+"name": "circular",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+],
+"fn": "homologous_recombination_excision",
+"kwargs": {
+"limit": 20
+},
+"result": {
+"value": [],
+"warnings": [
+[
+"DeprecationWarning",
+"`homologous_recombination_excision` is deprecated and will be removed in a future version; use `homologous_recombination_excision_or_inversion` instead."
+]
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "nothing",
+"watson": "GTGGAAAGAACTTTCTTTCGGTCTGAGTCATCAACTCCCG"
+}
+],
+"fn": "homologous_recombination_excision_or_inversion",
+"kwargs": {
+"limit": 20
+},
+"result": {
+"value": []
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "nothing",
+"watson": "GTGGAAAGAACTTTCTTTCGGTCTGAGTCATCAACTCCCG"
+}
+],
+"fn": "homologous_recombination_excision",
+"kwargs": {
+"limit": 20
+},
+"result": {
+"value": [],
+"warnings": [
+[
+"DeprecationWarning",
+"`homologous_recombination_excision` is deprecated and will be removed in a future version; use `homologous_recombination_excision_or_inversion` instead."
+]
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+],
+"fn": "homologous_recombination_excision_or_inversion",
+"kwargs": {
+"limit": 20
+},
+"result": {
+"value": [
+{
+"circular": true,
+"code": "AAGTCCGTTCGTTTTACCTGccccc",
+"crick": "gggggCAGGTAAAACGAACGGACTT",
+"description": "description",
+"features": [],
+"id": "genome",
+"name": "genome",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[6:26]",
+"rc": false,
+"right": "[31:51]",
+"sequence": 0
+}
+],
+"type": "HomologousRecombinationSource"
+},
+"watson": "AAGTCCGTTCGTTTTACCTGccccc"
+},
+{
+"circular": false,
+"code": "aaaaaaAAGTCCGTTCGTTTTACCTGaaaaaa",
+"crick": "ttttttCAGGTAAAACGAACGGACTTtttttt",
+"description": "description",
+"features": [],
+"id": "genome",
+"name": "genome",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[6:26]",
+"sequence": 0
+},
+{
+"left": "[31:51]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "HomologousRecombinationSource"
+},
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+],
+"fn": "homologous_recombination_excision",
+"kwargs": {
+"limit": 20
+},
+"result": {
+"value": [
+{
+"circular": true,
+"code": "AAGTCCGTTCGTTTTACCTGccccc",
+"crick": "gggggCAGGTAAAACGAACGGACTT",
+"description": "description",
+"features": [],
+"id": "genome",
+"name": "genome",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[6:26]",
+"rc": false,
+"right": "[31:51]",
+"sequence": 0
+}
+],
+"type": "HomologousRecombinationSource"
+},
+"watson": "AAGTCCGTTCGTTTTACCTGccccc"
+},
+{
+"circular": false,
+"code": "aaaaaaAAGTCCGTTCGTTTTACCTGaaaaaa",
+"crick": "ttttttCAGGTAAAACGAACGGACTTtttttt",
+"description": "description",
+"features": [],
+"id": "genome",
+"name": "genome",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[6:26]",
+"sequence": 0
+},
+{
+"left": "[31:51]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "HomologousRecombinationSource"
+},
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+],
+"warnings": [
+[
+"DeprecationWarning",
+"`homologous_recombination_excision` is deprecated and will be removed in a future version; use `homologous_recombination_excision_or_inversion` instead."
+]
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "inverted",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccCAGGTAAAACGAACGGACTTaaaaaa"
+}
+],
+"fn": "homologous_recombination_excision_or_inversion",
+"kwargs": {
+"limit": 20
+},
+"result": {
+"value": [
+{
+"circular": false,
+"code": "aaaaaaAAGTCCGTTCGTTTTACCTGgggggCAGGTAAAACGAACGGACTTaaaaaa",
+"crick": "ttttttAAGTCCGTTCGTTTTACCTGcccccCAGGTAAAACGAACGGACTTtttttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[6:26]",
+"sequence": 0
+},
+{
+"left": "[6:26]",
+"rc": true,
+"right": "[31:51]",
+"sequence": 0
+},
+{
+"left": "[31:51]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "HomologousRecombinationSource"
+},
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGgggggCAGGTAAAACGAACGGACTTaaaaaa"
+}
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [
+[
+6,
+26,
+1,
+"misc_feature",
+"left_arm"
+],
+[
+31,
+51,
+1,
+"misc_feature",
+"right_arm"
+],
+[
+26,
+31,
+1,
+"gene",
+"looped_out"
+]
+],
+"name": "featured",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+],
+"fn": "homologous_recombination_excision_or_inversion",
+"kwargs": {
+"limit": 20
+},
+"result": {
+"value": [
+{
+"circular": true,
+"code": "AAGTCCGTTCGTTTTACCTGccccc",
+"crick": "gggggCAGGTAAAACGAACGGACTT",
+"description": "description",
+"features": [
+{
+"loc": "[0:20](+)",
+"qualifiers": {
+"label": [
+"left_arm"
+]
+},
+"type": "misc_feature"
+},
+{
+"loc": "[0:20](+)",
+"qualifiers": {
+"label": [
+"right_arm"
+]
+},
+"type": "misc_feature"
+},
+{
+"loc": "[20:25](+)",
+"qualifiers": {
+"label": [
+"looped_out"
+]
+},
+"type": "gene"
+}
+],
+"id": "featured",
+"name": "featured",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[6:26]",
+"rc": false,
+"right": "[31:51]",
+"sequence": 0
+}
+],
+"type": "HomologousRecombinationSource"
+},
+"watson": "AAGTCCGTTCGTTTTACCTGccccc"
+},
+{
+"circular": false,
+"code": "aaaaaaAAGTCCGTTCGTTTTACCTGaaaaaa",
+"crick": "ttttttCAGGTAAAACGAACGGACTTtttttt",
+"description": "description",
+"features": [
+{
+"loc": "[6:26](+)",
+"qualifiers": {
+"label": [
+"left_arm"
+]
+},
+"type": "misc_feature"
+},
+{
+"loc": "[6:26](+)",
+"qualifiers": {
+"label": [
+"right_arm"
+]
+},
+"type": "misc_feature"
+}
+],
+"id": "featured",
+"name": "featured",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[6:26]",
+"sequence": 0
+},
+{
+"left": "[31:51]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "HomologousRecombinationSource"
+},
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGaaaaaa"
+}
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+},
+[]
+],
+"fn": "homologous_recombination_integration",
+"kwargs": {
+"limit": 20
+},
+"result": {
+"exc": {
+"msg": "Inserts must be a non-empty list of Dseqrecord objects",
+"type": "ValueError"
+}
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "aaaaaaAAGTCCGTTCGTTTTACCTGcccccAAGTCCGTTCGTTTTACCTGaaaaaa"
+},
+[
+{
+"circular": false,
+"features": [],
+"name": "insert",
+"watson": "AAGTCCGTTCGTTTTACCTGggggAAGTCCGTTCGTTTTACCTG"
+},
+{
+"circular": false,
+"features": [],
+"name": "other",
+"watson": "GTATTTCATC"
+}
+]
+],
+"fn": "homologous_recombination_integration",
+"kwargs": {
+"limit": 20
+},
+"result": {
+"value": []
+}
+},
+{
+"bad": "genome_not_a_record",
+"fn": "common_handle_insertion_fragments",
+"result": {
+"exc": {
+"msg": "Genome must be a Dseqrecord object",
+"type": "ValueError"
+}
+}
+},
+{
+"bad": "inserts_not_a_list",
+"fn": "common_handle_insertion_fragments",
+"result": {
+"exc": {
+"msg": "Inserts must be a list of Dseqrecord objects",
+"type": "ValueError"
+}
+}
+},
+{
+"bad": "inserts_not_records",
+"fn": "common_handle_insertion_fragments",
+"result": {
+"exc": {
+"msg": "Inserts must be a list of Dseqrecord objects",
+"type": "ValueError"
+}
+}
+},
+{
+"bad": "inserts_empty",
+"fn": "common_handle_insertion_fragments",
+"result": {
+"exc": {
+"msg": "Inserts must be a non-empty list of Dseqrecord objects",
+"type": "ValueError"
+}
+}
+}
+],
+"recombinase": [
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "ccccccATGCCCTAAAACTaaaaa"
+},
+[
+{
+"circular": true,
+"features": [],
+"name": "insert",
+"watson": "CAAATTTTTTTCCCTbbbbb"
+}
+]
+],
+"fn": "recombinase_integration",
+"kwargs": {},
+"recombinase": "simple",
+"result": {
+"value": [
+{
+"circular": false,
+"code": "ccccccATGCCCTAAAATTTTTTTCCCTbbbbbCAAACTaaaaa",
+"crick": "tttttAGTTTGvvvvvAGGGAAAAAAATTTTAGGGCATgggggg",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[15:17]",
+"sequence": 0
+},
+{
+"left": "[2:4]",
+"rc": false,
+"right": "[2:4]",
+"sequence": 1
+},
+{
+"left": "[15:17]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "RecombinaseSource"
+},
+"watson": "ccccccATGCCCTAAAATTTTTTTCCCTbbbbbCAAACTaaaaa"
+}
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "ccccccATGAAGTAAAAA"
+},
+[
+{
+"circular": true,
+"features": [],
+"name": "insert",
+"watson": "ATGAAGTAbbbbb"
+}
+]
+],
+"fn": "recombinase_integration",
+"kwargs": {},
+"recombinase": "same",
+"result": {
+"value": [
+{
+"circular": false,
+"code": "ccccccATGAAGTAbbbbbATGAAGTAAAAA",
+"crick": "TTTTTACTTCATvvvvvTACTTCATgggggg",
+"description": "description",
+"features": [
+{
+"loc": "[6:14](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[19:27](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[6:14](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[19:27](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[9:11]",
+"sequence": 0
+},
+{
+"left": "[3:5]",
+"rc": false,
+"right": "[3:5]",
+"sequence": 1
+},
+{
+"left": "[9:11]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "RecombinaseSource"
+},
+"watson": "ccccccATGAAGTAbbbbbATGAAGTAAAAA"
+}
+]
+}
+},
+{
+"args": [
+{
+"circular": true,
+"features": [],
+"name": "circular",
+"watson": "ccccccATGCCCTAAAACTaaaaa"
+},
+[
+{
+"circular": true,
+"features": [],
+"name": "insert",
+"watson": "CAAATTTTTTTCCCTbbbbb"
+}
+]
+],
+"fn": "recombinase_integration",
+"kwargs": {},
+"recombinase": "simple",
+"result": {
+"exc": {
+"msg": "Genome must be linear for integration assembly, use in vivo assembly instead",
+"type": "ValueError"
+}
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "plain",
+"watson": "AGCAAGCCTGCACGCGGAATAAGGATCTAC"
+},
+[
+{
+"circular": true,
+"features": [],
+"name": "insert",
+"watson": "CAAATTTTTTTCCCTbbbbb"
+}
+]
+],
+"fn": "recombinase_integration",
+"kwargs": {},
+"recombinase": "simple",
+"result": {
+"value": []
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "gggAAAATTCTtttGACCACCTttt"
+},
+[
+{
+"circular": true,
+"features": [],
+"name": "insert",
+"watson": "CCAATTCbbbbb"
+}
+]
+],
+"fn": "recombinase_integration",
+"kwargs": {},
+"recombinase": "pair",
+"result": {
+"value": [
+{
+"circular": false,
+"code": "gggAAAATTCbbbbbCCAATTCTtttGACCACCTttt",
+"crick": "aaaAGGTGGTCaaaAGAATTGGvvvvvGAATTTTccc",
+"description": "description",
+"features": [
+{
+"loc": "[3:10](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[15:22](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[26:33](+)",
+"qualifiers": {
+"label": [
+"s3"
+]
+},
+"type": "protein_bind"
+}
+],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[5:7]",
+"sequence": 0
+},
+{
+"left": "[2:4]",
+"rc": false,
+"right": "[2:4]",
+"sequence": 1
+},
+{
+"left": "[5:7]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "RecombinaseSource"
+},
+"watson": "gggAAAATTCbbbbbCCAATTCTtttGACCACCTttt"
+}
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "ccccccATGCCCTAAAACTaaaaa"
+}
+],
+"fn": "recombinase_excision_or_inversion",
+"kwargs": {},
+"recombinase": "simple",
+"result": {
+"value": []
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "ccccccATGCCCTAAAACTaaaaa"
+}
+],
+"fn": "recombinase_excision",
+"kwargs": {},
+"recombinase": "simple",
+"result": {
+"value": [],
+"warnings": [
+[
+"DeprecationWarning",
+"`recombinase_excision` is deprecated and will be removed in a future version; use `recombinase_excision_or_inversion` instead."
+]
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "ccccccATGAAGTAAAAA"
+}
+],
+"fn": "recombinase_excision_or_inversion",
+"kwargs": {},
+"recombinase": "same",
+"result": {
+"value": []
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "ccccccATGAAGTAAAAA"
+}
+],
+"fn": "recombinase_excision",
+"kwargs": {},
+"recombinase": "same",
+"result": {
+"value": [],
+"warnings": [
+[
+"DeprecationWarning",
+"`recombinase_excision` is deprecated and will be removed in a future version; use `recombinase_excision_or_inversion` instead."
+]
+]
+}
+},
+{
+"args": [
+{
+"circular": true,
+"features": [],
+"name": "circular",
+"watson": "ccccccATGCCCTAAAACTaaaaa"
+}
+],
+"fn": "recombinase_excision_or_inversion",
+"kwargs": {},
+"recombinase": "simple",
+"result": {
+"value": []
+}
+},
+{
+"args": [
+{
+"circular": true,
+"features": [],
+"name": "circular",
+"watson": "ccccccATGCCCTAAAACTaaaaa"
+}
+],
+"fn": "recombinase_excision",
+"kwargs": {},
+"recombinase": "simple",
+"result": {
+"value": [],
+"warnings": [
+[
+"DeprecationWarning",
+"`recombinase_excision` is deprecated and will be removed in a future version; use `recombinase_excision_or_inversion` instead."
+]
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "plain",
+"watson": "AGCAAGCCTGCACGCGGAATAAGGATCTAC"
+}
+],
+"fn": "recombinase_excision_or_inversion",
+"kwargs": {},
+"recombinase": "simple",
+"result": {
+"value": []
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "plain",
+"watson": "AGCAAGCCTGCACGCGGAATAAGGATCTAC"
+}
+],
+"fn": "recombinase_excision",
+"kwargs": {},
+"recombinase": "simple",
+"result": {
+"value": [],
+"warnings": [
+[
+"DeprecationWarning",
+"`recombinase_excision` is deprecated and will be removed in a future version; use `recombinase_excision_or_inversion` instead."
+]
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "gggAAAATTCTtttGACCACCTttt"
+}
+],
+"fn": "recombinase_excision_or_inversion",
+"kwargs": {},
+"recombinase": "pair",
+"result": {
+"value": []
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "genome",
+"watson": "gggAAAATTCTtttGACCACCTttt"
+}
+],
+"fn": "recombinase_excision",
+"kwargs": {},
+"recombinase": "pair",
+"result": {
+"value": [],
+"warnings": [
+[
+"DeprecationWarning",
+"`recombinase_excision` is deprecated and will be removed in a future version; use `recombinase_excision_or_inversion` instead."
+]
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "both",
+"watson": "ccccccATGCCCTAAAACTaaaaaCAAATTTTTTTCCCTggggg"
+}
+],
+"fn": "recombinase_excision_or_inversion",
+"kwargs": {},
+"recombinase": "simple",
+"result": {
+"value": [
+{
+"circular": true,
+"code": "AACTaaaaaCA",
+"crick": "TGtttttAGTT",
+"description": "description",
+"features": [],
+"id": "both",
+"name": "both",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[15:17]",
+"rc": false,
+"right": "[26:28]",
+"sequence": 0
+}
+],
+"type": "RecombinaseSource"
+},
+"watson": "AACTaaaaaCA"
+},
+{
+"circular": false,
+"code": "ccccccATGCCCTAAAATTTTTTTCCCTggggg",
+"crick": "cccccAGGGAAAAAAATTTTAGGGCATgggggg",
+"description": "description",
+"features": [],
+"id": "both",
+"name": "both",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[15:17]",
+"sequence": 0
+},
+{
+"left": "[26:28]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "RecombinaseSource"
+},
+"watson": "ccccccATGCCCTAAAATTTTTTTCCCTggggg"
+}
+]
+}
+},
+{
+"args": [
+{
+"circular": false,
+"features": [],
+"name": "both_same",
+"watson": "ccccccATGAAGTAaaaaaATGAAGTAggggg"
+}
+],
+"fn": "recombinase_excision_or_inversion",
+"kwargs": {},
+"recombinase": "same",
+"result": {
+"value": [
+{
+"circular": true,
+"code": "AAGTAaaaaaATG",
+"crick": "CATtttttTACTT",
+"description": "description",
+"features": [
+{
+"loc": "join{[10:13](+), [0:5](+)}",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "join{[10:13](+), [0:5](+)}",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+],
+"id": "both_same",
+"name": "both_same",
+"ovhg": 0,
+"source": {
+"circular": true,
+"input": [
+{
+"left": "[9:11]",
+"rc": false,
+"right": "[22:24]",
+"sequence": 0
+}
+],
+"type": "RecombinaseSource"
+},
+"watson": "AAGTAaaaaaATG"
+},
+{
+"circular": false,
+"code": "ccccccATGAAGTAggggg",
+"crick": "cccccTACTTCATgggggg",
+"description": "description",
+"features": [
+{
+"loc": "[6:14](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[6:14](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+],
+"id": "both_same",
+"name": "both_same",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[9:11]",
+"sequence": 0
+},
+{
+"left": "[22:24]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "RecombinaseSource"
+},
+"watson": "ccccccATGAAGTAggggg"
+}
+]
+}
+},
+{
+"args": [
+[
+{
+"circular": false,
+"features": [],
+"name": "a",
+"watson": "aaaATGCCCTAAAACTtt"
+},
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "tataCAAATTTTTTTCCCTaaa"
+}
+]
+],
+"fn": "recombinase_assembly",
+"kwargs": {
+"circular_only": false
+},
+"recombinase": "simple",
+"result": {
+"value": [
+{
+"circular": false,
+"code": "aaaATGCCCTAAAATTTTTTTCCCTaaa",
+"crick": "tttAGGGAAAAAAATTTTAGGGCATttt",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[12:14]",
+"sequence": 0
+},
+{
+"left": "[6:8]",
+"rc": false,
+"right": null,
+"sequence": 1
+}
+],
+"type": "RecombinaseSource"
+},
+"watson": "aaaATGCCCTAAAATTTTTTTCCCTaaa"
+},
+{
+"circular": false,
+"code": "tataCAAACTtt",
+"crick": "aaAGTTTGtata",
+"description": "description",
+"features": [],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[6:8]",
+"sequence": 1
+},
+{
+"left": "[12:14]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "RecombinaseSource"
+},
+"watson": "tataCAAACTtt"
+}
+]
+}
+},
+{
+"args": [
+[
+{
+"circular": false,
+"features": [],
+"name": "a",
+"watson": "aaaATGAAGTAtt"
+},
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "tataATGAAGTAaaa"
+}
+]
+],
+"fn": "recombinase_assembly",
+"kwargs": {
+"circular_only": false
+},
+"recombinase": "same",
+"result": {
+"value": [
+{
+"circular": false,
+"code": "aaaATGAAGTAaaa",
+"crick": "tttTACTTCATttt",
+"description": "description",
+"features": [
+{
+"loc": "[3:11](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[3:11](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[6:8]",
+"sequence": 0
+},
+{
+"left": "[7:9]",
+"rc": false,
+"right": null,
+"sequence": 1
+}
+],
+"type": "RecombinaseSource"
+},
+"watson": "aaaATGAAGTAaaa"
+},
+{
+"circular": false,
+"code": "tataATGAAGTAtt",
+"crick": "aaTACTTCATtata",
+"description": "description",
+"features": [
+{
+"loc": "[4:12](+)",
+"qualifiers": {
+"label": [
+"s1"
+]
+},
+"type": "protein_bind"
+},
+{
+"loc": "[4:12](+)",
+"qualifiers": {
+"label": [
+"s2"
+]
+},
+"type": "protein_bind"
+}
+],
+"id": "id",
+"name": "name",
+"ovhg": 0,
+"source": {
+"circular": false,
+"input": [
+{
+"left": null,
+"rc": false,
+"right": "[7:9]",
+"sequence": 1
+},
+{
+"left": "[6:8]",
+"rc": false,
+"right": null,
+"sequence": 0
+}
+],
+"type": "RecombinaseSource"
+},
+"watson": "tataATGAAGTAtt"
+}
+]
+}
+},
+{
+"args": [
+[
+{
+"circular": false,
+"features": [],
+"name": "a",
+"watson": "aaaATGCCCTAAAACTtt"
+},
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "tataCAAATTTTTTTCCCTaaa"
+}
+]
+],
+"fn": "recombinase_assembly",
+"kwargs": {
+"circular_only": true
+},
+"recombinase": "simple",
+"result": {
+"value": []
+}
+},
+{
+"args": [
+[
+{
+"circular": false,
+"features": [],
+"name": "a",
+"watson": "aaaATGAAGTAtt"
+},
+{
+"circular": false,
+"features": [],
+"name": "b",
+"watson": "tataATGAAGTAaaa"
+}
+]
+],
+"fn": "recombinase_assembly",
+"kwargs": {
+"circular_only": true
+},
+"recombinase": "same",
+"result": {
+"value": []
+}
+},
+{
+"args": [
+[
+{
+"circular": false,
+"features": [],
+"name": "none",
+"watson": "TAGGGAACGAGACAAGCCTA"
+}
+]
+],
+"fn": "recombinase_assembly",
+"kwargs": {},
+"recombinase": "simple",
+"result": {
+"value": []
+}
+}
+]
+}
