@@ -3,3 +3,4 @@ dist
 *.tsbuildinfo
 reference/.venv
 coverage
+notes
